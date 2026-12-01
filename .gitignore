@@ -1,0 +1,26 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Raw dataset files (terlalu besar untuk GitHub; unduh ulang dari https://web.njit.edu/~wangj/LSTMpredict/)
+data/raw/*.zip
+data/raw/C/*.csv
+data/raw/M/*.csv
+data/raw/M5/*.csv
+
+# Model checkpoints (opsional: simpan bobot besar di luar Git atau gunakan Git LFS)
+results/*.pt
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
