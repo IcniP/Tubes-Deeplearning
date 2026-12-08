@@ -1,26 +1,75 @@
-"""Arsitektur PyTorch SolarFlareNet (Fig. 3), 4 Varian Ablation Study (Table 6), dan SolarFlareNetPlus (Eksperimen 3)."""
+"""Arsitektur PyTorch SolarFlareNet terbaru selaras Notebook 03 (SequenceBatchNorm1d, Conv1D + GELU,
+residual LSTM, 4 x FlareTransformerBlock 4-head, concat [last, mean] temporal pooling, head 64->32->2),
+beserta dukungan 4 varian Ablation Study (Table 6) dan SolarFlareNetPlus (tahap pendahuluan).
+
+Penanggung Jawab Modul (Commit PIC): M Farisi Suyitno (123140152)
+"""
+
+from typing import Optional
 
 import torch
 import torch.nn as nn
 
 
-class SequenceBatchNorm(nn.Module):
-    """Wrapper BatchNorm1d untuk tensor sequence berbentuk (batch, seq_len, features)."""
+class SequenceBatchNorm1d(nn.Module):
+    """Wrapper BatchNorm1d untuk tensor sekuens berbentuk `(batch, seq_len, channels)`."""
 
-    def __init__(self, num_features: int):
+    def __init__(self, num_channels: int):
         super().__init__()
-        self.bn = nn.BatchNorm1d(num_features)
+        self.bn = nn.BatchNorm1d(num_channels)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        # (B, L, C) -> (B, C, L) -> BN -> (B, L, C)
         return self.bn(x.transpose(1, 2)).transpose(1, 2)
 
 
+# Alias kompatibilitas tahap pendahuluan
+SequenceBatchNorm = SequenceBatchNorm1d
+
+
+class FlareTransformerBlock(nn.Module):
+    """
+    Transformer Encoder Block (TEB) adaptasi Notebook 03 berbasis Figure 3 paper Abduallah et al. (2023):
+    Dropout -> Multi-Head Attention (4 heads) + Residual -> BN1 -> Conv1D(k=3) + GELU -> LSTM + Dropout + Residual -> BN2.
+    """
+
+    def __init__(
+        self,
+        embed_dim: int = 32,
+        num_heads: int = 4,
+        dropout: float = 0.25,
+        kernel_size: int = 3,
+    ):
+        super().__init__()
+        self.drop_attn = nn.Dropout(dropout)
+        self.mha = nn.MultiheadAttention(
+            embed_dim=embed_dim,
+            num_heads=num_heads,
+            dropout=dropout,
+            batch_first=True,
+        )
+        self.bn1 = SequenceBatchNorm1d(embed_dim)
+        self.conv = nn.Conv1d(
+            embed_dim,
+            embed_dim,
+            kernel_size=kernel_size,
+            padding=kernel_size // 2,
+        )
+        self.act = nn.GELU()
+        self.lstm = nn.LSTM(embed_dim, embed_dim, num_layers=1, batch_first=True)
+        self.drop_ffn = nn.Dropout(dropout)
+        self.bn2 = SequenceBatchNorm1d(embed_dim)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        h = self.drop_attn(x)
+        attn_out, _ = self.mha(h, h, h, need_weights=False)
+        h = self.bn1(x + attn_out)
+        c_out = self.act(self.conv(h.transpose(1, 2))).transpose(1, 2)
+        l_out, _ = self.lstm(c_out)
+        return self.bn2(h + self.drop_ffn(l_out))
+
+
 class TransformerEncoderBlock(nn.Module):
-    """
-    Satu blok Transformer Encoder Block (TEB) sesuai Figure 3 & halaman 8 Abduallah et al. (2023):
-    Dropout -> Multi-Head Attention (4 heads) -> Batch Normalization -> Conv1D -> LSTM.
-    """
+    """Blok TEB versi tahap pendahuluan (ReLU, tanpa residual pasca-LSTM — kompatibilitas arsip Notebook 01)."""
 
     def __init__(
         self,
@@ -39,7 +88,7 @@ class TransformerEncoderBlock(nn.Module):
             dropout=dropout,
             batch_first=True,
         )
-        self.bn = SequenceBatchNorm(d_model)
+        self.bn = SequenceBatchNorm1d(d_model)
         self.conv1d = nn.Conv1d(
             in_channels=d_model,
             out_channels=d_model,
@@ -60,7 +109,6 @@ class TransformerEncoderBlock(nn.Module):
         if self.use_residual:
             attn_out = attn_out + x
         h = self.bn(attn_out)
-        # Conv1D membutuhkan (B, C, L)
         h = self.act(self.conv1d(h.transpose(1, 2))).transpose(1, 2)
         h, _ = self.lstm(h)
         return h
@@ -68,111 +116,126 @@ class TransformerEncoderBlock(nn.Module):
 
 class SolarFlareNet(nn.Module):
     """
-    Reimplementasi SolarFlareNet (Abduallah et al., 2023, Scientific Reports, Fig. 3):
-        Input (B, m, F)
-        -> Batch Normalization
-        -> Conv1D                  [dihapus pada SolarFlareNet-Conv & -ConvL]
-        -> LSTM + Regularization   [dihapus pada SolarFlareNet-L & -ConvL]
-        -> Batch Normalization
-        -> 4 x Transformer Encoder Block (TEB)  [dihapus pada SolarFlareNet-T]
-        -> Dropout -> Dense -> Dropout -> Dense (2 logits) -> Softmax (saat inferensi)
+    Arsitektur SolarFlareNet adaptasi Notebook 03 (berbasis Abduallah et al., 2023, Figure 3):
+        Input `(B, m=10, F)`
+        -> `SequenceBatchNorm1d(F)`
+        -> `Conv1D(F -> embed_dim, k=3, pad=1)` + `GELU`   [diganti proyeksi linear bila `use_conv=False`]
+        -> `LSTM(embed_dim -> embed_dim)` + `Dropout` + Residual -> `mid_bn`   [dilewati bila `use_lstm=False`]
+        -> `4 x FlareTransformerBlock` (4 heads)           [dilewati bila `num_blocks=0`]
+        -> Concat `[h[:, -1, :], h.mean(dim=1)]` `(B, 2*embed_dim)`
+        -> `Dropout -> Linear(2*embed_dim, embed_dim) -> GELU -> Dropout -> Linear(embed_dim, 2)`
+
+    Catatan kompatibilitas:
+    - Pemanggilan default `SolarFlareNet(input_dim=..., embed_dim=32, num_heads=4, num_blocks=4, dropout=0.25)`
+      menghasilkan struktur layer dan nama kunci `state_dict` yang 100% identik dengan Notebook 03.
+    - Argumen opsional `num_features`, `d_model`, `num_tebs`, `use_conv`, `use_lstm`, `pooling_mode`,
+      `residual_lstm`, dan `activation` memungkinkan pemakaian ulang untuk studi ablasi Table 6.
     """
 
     def __init__(
         self,
-        num_features: int = 9,
-        d_model: int = 64,
+        input_dim: Optional[int] = None,
+        embed_dim: int = 32,
         num_heads: int = 4,
-        num_tebs: int = 4,
-        dropout: float = 0.2,
+        num_blocks: int = 4,
+        dropout: float = 0.25,
+        *,
+        num_features: Optional[int] = None,
+        d_model: Optional[int] = None,
+        num_tebs: Optional[int] = None,
         use_conv: bool = True,
         use_lstm: bool = True,
+        pooling_mode: str = "concat_last_mean",
+        residual_lstm: bool = True,
+        activation: str = "gelu",
+        legacy_mode: bool = False,
     ):
         super().__init__()
-        self.use_conv = use_conv
-        self.use_lstm = use_lstm
-        self.num_tebs = num_tebs
+        in_dim = input_dim if input_dim is not None else (num_features if num_features is not None else 9)
+        dim = d_model if d_model is not None else embed_dim
+        blocks = num_tebs if num_tebs is not None else num_blocks
 
-        # 1. Input Batch Normalization
-        self.input_bn = SequenceBatchNorm(num_features)
+        if legacy_mode:
+            pooling_mode = "last"
+            residual_lstm = False
+            activation = "relu"
 
-        # 2. Conv1D atau proyeksi linear jika Conv1D dihilangkan (ablation -Conv / -ConvL)
-        if use_conv:
-            self.conv1d = nn.Conv1d(
-                in_channels=num_features,
-                out_channels=d_model,
-                kernel_size=3,
-                padding=1,
-            )
-            self.conv_act = nn.ReLU()
+        self.input_dim = int(in_dim)
+        self.embed_dim = int(dim)
+        self.num_heads = int(num_heads)
+        self.num_blocks = int(blocks)
+        self.dropout = float(dropout)
+        self.use_conv = bool(use_conv)
+        self.use_lstm = bool(use_lstm)
+        self.pooling_mode = str(pooling_mode)
+        self.residual_lstm = bool(residual_lstm)
+        self.activation = str(activation).lower()
+
+        act_cls = nn.GELU if self.activation == "gelu" else nn.ReLU
+
+        self.input_bn = SequenceBatchNorm1d(self.input_dim)
+        if self.use_conv:
+            self.conv1d = nn.Conv1d(self.input_dim, self.embed_dim, kernel_size=3, padding=1)
+            self.conv_act = act_cls()
         else:
-            self.input_proj = nn.Linear(num_features, d_model)
+            self.input_proj = nn.Linear(self.input_dim, self.embed_dim)
 
-        # 3. LSTM + Regularization (Dropout + L2 weight decay pada optimizer)
-        if use_lstm:
-            self.lstm = nn.LSTM(
-                input_size=d_model,
-                hidden_size=d_model,
-                num_layers=1,
-                batch_first=True,
+        if self.use_lstm:
+            self.lstm = nn.LSTM(self.embed_dim, self.embed_dim, num_layers=1, batch_first=True)
+            self.lstm_drop = nn.Dropout(self.dropout)
+
+        self.mid_bn = SequenceBatchNorm1d(self.embed_dim)
+        if self.activation == "gelu":
+            self.tebs = nn.ModuleList(
+                [FlareTransformerBlock(self.embed_dim, self.num_heads, self.dropout) for _ in range(self.num_blocks)]
             )
-            self.lstm_dropout = nn.Dropout(dropout)
+        else:
+            self.tebs = nn.ModuleList(
+                [
+                    TransformerEncoderBlock(self.embed_dim, self.num_heads, self.dropout)
+                    for _ in range(self.num_blocks)
+                ]
+            )
 
-        # 4. Batch Normalization sebelum TEBs
-        self.mid_bn = SequenceBatchNorm(d_model)
-
-        # 5. Stack of Transformer Encoder Blocks (default: 4 TEBs)
-        self.tebs = nn.ModuleList(
-            [
-                TransformerEncoderBlock(
-                    d_model=d_model,
-                    num_heads=num_heads,
-                    dropout=dropout,
-                )
-                for _ in range(num_tebs)
-            ]
-        )
-
-        # 6. Classifier Head (Dropout -> Dense -> Dropout -> Dense)
+        head_in_dim = self.embed_dim * 2 if self.pooling_mode == "concat_last_mean" else self.embed_dim
         self.head = nn.Sequential(
-            nn.Dropout(dropout),
-            nn.Linear(d_model, d_model),
-            nn.ReLU(),
-            nn.Dropout(dropout),
-            nn.Linear(d_model, 2),
+            nn.Dropout(self.dropout),
+            nn.Linear(head_in_dim, self.embed_dim),
+            act_cls(),
+            nn.Dropout(self.dropout),
+            nn.Linear(self.embed_dim, 2),
         )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         h = self.input_bn(x)
-
         if self.use_conv:
             h = self.conv_act(self.conv1d(h.transpose(1, 2))).transpose(1, 2)
         else:
             h = self.input_proj(h)
 
         if self.use_lstm:
-            h, _ = self.lstm(h)
-            h = self.lstm_dropout(h)
+            l_out, _ = self.lstm(h)
+            if self.residual_lstm:
+                h = self.mid_bn(h + self.lstm_drop(l_out))
+            else:
+                h = self.mid_bn(self.lstm_drop(l_out))
+        else:
+            h = self.mid_bn(h)
 
-        h = self.mid_bn(h)
+        for block in self.tebs:
+            h = block(h)
 
-        for teb in self.tebs:
-            h = teb(h)
-
-        # Ambil representasi langkah waktu terakhir x_t
-        last_hidden = h[:, -1, :]
-        logits = self.head(last_hidden)
-        return logits
+        if self.pooling_mode == "concat_last_mean":
+            pooled = torch.cat([h[:, -1, :], h.mean(dim=1)], dim=-1)
+        else:
+            pooled = h[:, -1, :]
+        return self.head(pooled)
 
 
 class SolarFlareNetPlus(nn.Module):
     """
-    Eksperimen 3 (Peningkatan Arsitektur): SolarFlareNet+
-    Modifikasi berbasis hipotesis untuk meningkatkan TSS & stabilitas gradien:
-    1. Multi-scale Conv1D (kernel 3 & 5) untuk menangkap evolusi magnetik cepat dan lambat.
-    2. Bidirectional LSTM untuk konteks temporal dua arah dalam jendela m=10.
-    3. Residual LayerNorm + Transformer Encoder Blocks.
-    4. Learned Attention Pooling atas seluruh m=10 langkah waktu (menggantikan hanya timestep terakhir).
+    Varian Eksperimen Pendahuluan (SolarFlareNet+):
+    Multi-scale Conv1D (k=3, 5) + BiLSTM + Pre-LN Transformer + Learned Attention Pooling.
     """
 
     def __init__(
@@ -184,7 +247,7 @@ class SolarFlareNetPlus(nn.Module):
         dropout: float = 0.25,
     ):
         super().__init__()
-        self.input_bn = SequenceBatchNorm(num_features)
+        self.input_bn = SequenceBatchNorm1d(num_features)
         half_d = d_model // 2
         self.conv_k3 = nn.Conv1d(num_features, half_d, kernel_size=3, padding=1)
         self.conv_k5 = nn.Conv1d(num_features, d_model - half_d, kernel_size=5, padding=2)
@@ -211,7 +274,6 @@ class SolarFlareNetPlus(nn.Module):
         )
         self.transformer = nn.TransformerEncoder(encoder_layer, num_layers=num_tebs)
 
-        # Attention Pooling agar model dapat menimbang langkah waktu paling informatif
         self.attn_pool = nn.Sequential(
             nn.Linear(d_model, d_model // 2),
             nn.Tanh(),
@@ -238,7 +300,6 @@ class SolarFlareNetPlus(nn.Module):
         h = self.norm1(h_conv + self.drop1(h_lstm))
         h = self.transformer(h)
 
-        # Weighted attention pooling over sequence length m
         weights = torch.softmax(self.attn_pool(h), dim=1)
         pooled = torch.sum(h * weights, dim=1)
         return self.head(pooled)
@@ -247,23 +308,88 @@ class SolarFlareNetPlus(nn.Module):
 def build_model(
     variant: str,
     num_features: int = 9,
-    d_model: int = 64,
+    d_model: int = 32,
     num_heads: int = 4,
     num_tebs: int = 4,
-    dropout: float = 0.2,
+    dropout: float = 0.25,
+    legacy_mode: bool = False,
 ) -> nn.Module:
-    """Factory function untuk SolarFlareNet, 4 varian ablation (Table 6), dan SolarFlareNetPlus."""
+    """Factory function untuk SolarFlareNet (NB03 / legacy), 4 varian ablasi Table 6, dan SolarFlareNetPlus."""
+    act = "relu" if legacy_mode else "gelu"
+    pool = "last" if legacy_mode else "concat_last_mean"
+    res_lstm = not legacy_mode
+
     if variant == "SolarFlareNet":
-        return SolarFlareNet(num_features, d_model, num_heads, num_tebs, dropout, use_conv=True, use_lstm=True)
-    elif variant == "SolarFlareNet-Conv":
-        return SolarFlareNet(num_features, d_model, num_heads, num_tebs, dropout, use_conv=False, use_lstm=True)
-    elif variant == "SolarFlareNet-L":
-        return SolarFlareNet(num_features, d_model, num_heads, num_tebs, dropout, use_conv=True, use_lstm=False)
-    elif variant == "SolarFlareNet-ConvL":
-        return SolarFlareNet(num_features, d_model, num_heads, num_tebs, dropout, use_conv=False, use_lstm=False)
-    elif variant == "SolarFlareNet-T":
-        return SolarFlareNet(num_features, d_model, num_heads, 0, dropout, use_conv=True, use_lstm=True)
-    elif variant == "SolarFlareNetPlus":
-        return SolarFlareNetPlus(num_features, d_model, num_heads, num_tebs, dropout=max(dropout, 0.25))
-    else:
-        raise ValueError(f"Varian model tidak dikenal: {variant}")
+        return SolarFlareNet(
+            input_dim=num_features,
+            embed_dim=d_model,
+            num_heads=num_heads,
+            num_blocks=num_tebs,
+            dropout=dropout,
+            use_conv=True,
+            use_lstm=True,
+            pooling_mode=pool,
+            residual_lstm=res_lstm,
+            activation=act,
+        )
+    if variant == "SolarFlareNet-Conv":
+        return SolarFlareNet(
+            input_dim=num_features,
+            embed_dim=d_model,
+            num_heads=num_heads,
+            num_blocks=num_tebs,
+            dropout=dropout,
+            use_conv=False,
+            use_lstm=True,
+            pooling_mode=pool,
+            residual_lstm=res_lstm,
+            activation=act,
+        )
+    if variant == "SolarFlareNet-L":
+        return SolarFlareNet(
+            input_dim=num_features,
+            embed_dim=d_model,
+            num_heads=num_heads,
+            num_blocks=num_tebs,
+            dropout=dropout,
+            use_conv=True,
+            use_lstm=False,
+            pooling_mode=pool,
+            residual_lstm=res_lstm,
+            activation=act,
+        )
+    if variant == "SolarFlareNet-ConvL":
+        return SolarFlareNet(
+            input_dim=num_features,
+            embed_dim=d_model,
+            num_heads=num_heads,
+            num_blocks=num_tebs,
+            dropout=dropout,
+            use_conv=False,
+            use_lstm=False,
+            pooling_mode=pool,
+            residual_lstm=res_lstm,
+            activation=act,
+        )
+    if variant == "SolarFlareNet-T":
+        return SolarFlareNet(
+            input_dim=num_features,
+            embed_dim=d_model,
+            num_heads=num_heads,
+            num_blocks=0,
+            dropout=dropout,
+            use_conv=True,
+            use_lstm=True,
+            pooling_mode=pool,
+            residual_lstm=res_lstm,
+            activation=act,
+        )
+    if variant == "SolarFlareNetPlus":
+        return SolarFlareNetPlus(
+            num_features=num_features,
+            d_model=d_model,
+            num_heads=num_heads,
+            num_tebs=num_tebs,
+            dropout=max(dropout, 0.25),
+        )
+    raise ValueError(f"Varian model tidak dikenal: {variant}")
