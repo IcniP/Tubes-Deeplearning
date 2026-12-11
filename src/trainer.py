@@ -128,7 +128,16 @@ def train_and_evaluate(
     )
 
     use_amp = device.type == "cuda"
-    scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
+    use_bf16 = use_amp and torch.cuda.is_bf16_supported()
+    amp_dtype = torch.bfloat16 if use_bf16 else torch.float16
+    if use_amp and not use_bf16:
+        scaler = (
+            torch.amp.GradScaler("cuda", enabled=True)
+            if hasattr(torch.amp, "GradScaler")
+            else torch.cuda.amp.GradScaler(enabled=True)
+        )
+    else:
+        scaler = None
 
     history = {"train_loss": [], "val_tss": [], "val_bacc": [], "val_bs": []}
     best_val_tss = -1.0
@@ -146,15 +155,27 @@ def train_and_evaluate(
             y_batch = y_batch.to(device, non_blocking=True)
 
             optimizer.zero_grad(set_to_none=True)
-            with torch.amp.autocast("cuda", enabled=use_amp):
+            if use_amp:
+                with torch.amp.autocast(device_type="cuda", dtype=amp_dtype, enabled=True):
+                    logits = model(x_batch)
+                    loss = criterion(logits, y_batch)
+
+                if scaler is not None:
+                    scaler.scale(loss).backward()
+                    scaler.unscale_(optimizer)
+                    torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+                    scaler.step(optimizer)
+                    scaler.update()
+                else:
+                    loss.backward()
+                    torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+                    optimizer.step()
+            else:
                 logits = model(x_batch)
                 loss = criterion(logits, y_batch)
-
-            scaler.scale(loss).backward()
-            scaler.unscale_(optimizer)
-            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
-            scaler.step(optimizer)
-            scaler.update()
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+                optimizer.step()
 
             bs = y_batch.size(0)
             running_loss += loss.item() * bs

@@ -194,26 +194,32 @@ def prepare_dataloaders(
 
     aug_train_counts = {"neg": int((y_train == 0).sum()), "pos": int((y_train == 1).sum())}
 
+    use_pin = torch.cuda.is_available()
+    use_persistent = num_workers > 0
+
     train_loader = DataLoader(
         SolarFlareSequenceDataset(X_train, y_train),
         batch_size=batch_size,
         shuffle=True,
         num_workers=num_workers,
-        pin_memory=torch.cuda.is_available(),
+        pin_memory=use_pin,
+        persistent_workers=use_persistent,
     )
     val_loader = DataLoader(
         SolarFlareSequenceDataset(X_val, y_val),
         batch_size=batch_size * 2,
         shuffle=False,
         num_workers=num_workers,
-        pin_memory=torch.cuda.is_available(),
+        pin_memory=use_pin,
+        persistent_workers=use_persistent,
     )
     test_loader = DataLoader(
         SolarFlareSequenceDataset(X_test, y_test),
         batch_size=batch_size * 2,
         shuffle=False,
         num_workers=num_workers,
-        pin_memory=torch.cuda.is_available(),
+        pin_memory=use_pin,
+        persistent_workers=use_persistent,
     )
 
     return {
