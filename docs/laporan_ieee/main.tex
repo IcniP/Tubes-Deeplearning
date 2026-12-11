@@ -1,0 +1,332 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\IEEEoverridecommandlockouts
+% ============================================================================
+% Template Laporan Tugas Besar Pembelajaran Mendalam (IF25-40401)
+% Teknik Informatika - Institut Teknologi Sumatera (ITERA)
+% Mengacu pada format IEEE Conference A4 + footer + Video YouTube + Pernyataan
+% ============================================================================
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[hidelinks]{hyperref}
+
+% Running footer di bagian bawah setiap halaman (termasuk halaman pertama)
+\makeatletter
+\def\ps@IEEEtitlepagestyle{%
+  \def\@oddhead{}%
+  \def\@evenhead{}%
+  \def\@oddfoot{\hfil\normalfont\footnotesize Makalah IF25-40401 Pembelajaran Mendalam, Semester Ganjil Tahun 2026/2027\hfil}%
+  \def\@evenfoot{\@oddfoot}%
+}
+\def\ps@headings{%
+  \def\@oddhead{}%
+  \def\@evenhead{}%
+  \def\@oddfoot{\hfil\normalfont\footnotesize Makalah IF25-40401 Pembelajaran Mendalam, Semester Ganjil Tahun 2026/2027\hfil}%
+  \def\@evenfoot{\@oddfoot}%
+}
+\makeatother
+\pagestyle{headings}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+% CATATAN TEMPLATE: Dilarang menggunakan simbol, karakter khusus, atau rumus matematika pada Judul dan Abstrak.
+\title{Reimplementasi dan Optimasi SolarFlareNet untuk Prediksi Solar Flare Berbasis Transformer\\
+{\large Penanganan Class Imbalance dan Transformasi Fitur Non-Linear pada Parameter Magnetik SHARP}}
+
+% ============================================================================
+% GANTI NAMA, NIM, DAN EMAIL ANGGOTA KELOMPOK (3-5 MAHASISWA) DI BAWAH INI
+% Sesuai aturan template: afiliasi yang sama tidak perlu diulang per penulis.
+% ============================================================================
+\author{
+\IEEEauthorblockN{Nama Anggota 1 - NIM1, Nama Anggota 2 - NIM2, Nama Anggota 3 - NIM3, Nama Anggota 4 - NIM4}
+\IEEEauthorblockA{Program Studi Teknik Informatika\\
+Fakultas Teknologi Industri\\
+Institut Teknologi Sumatera, Jalan Terusan Ryacudu, Lampung Selatan\\
+E-mail: email1@student.itera.ac.id, email2@student.itera.ac.id, email3@student.itera.ac.id, email4@student.itera.ac.id}
+}
+
+\maketitle
+
+\begin{abstract}
+Solar flare merupakan ledakan energi magnetik di atmosfer Matahari yang berpotensi mengganggu komunikasi radio frekuensi tinggi, navigasi satelit, dan jaringan listrik di Bumi. Penelitian ini mereimplementasikan kerangka kerja deep learning berbasis Transformer, yakni SolarFlareNet oleh Abduallah et al. pada tahun 2023, menggunakan PyTorch untuk memprediksi kemunculan solar flare kelas C ke atas, M ke atas, dan M5.0 ke atas dalam rentang 24 jam ke depan. Eksperimen dilakukan pada dataset publik NJIT oleh Liu et al. pada tahun 2019 yang terdiri atas 155.739 sampel deret waktu parameter magnetik Space-weather HMI Active Region Patches (SHARP) dengan pemisahan ketat berbasis Active Region (AR) tanpa kebocoran data. Selain mereproduksi arsitektur dasar Conv1D, LSTM, dan empat Transformer Encoder Block beserta kalibrasi probabilistik Isotonic Regression dan studi ablasi, kami menjalankan eksperimen tambahan berupa perbandingan skema pembobotan kelas (Inverse-Balanced, Power-Balanced, dan Focal Loss dengan Gaussian White Noise) serta transformasi fitur non-linear (Signed Log1p dan Yeo-Johnson). Hasil eksperimen menunjukkan bahwa kalibrasi Isotonic Regression secara konsisten memperbaiki Brier Score (BS) dan Brier Skill Score (BSS) pada seluruh kelas, dengan BSS kelas C ke atas mencapai 0,3897 atau 95,3 persen dari target paper. Skema Inverse-Balanced meningkatkan True Skill Statistics (TSS) kelas M ke atas hingga 0,7634 atau 96,39 persen dari rujukan Liu et al., sedangkan transformasi Yeo-Johnson menaikkan TSS kelas M ke atas menjadi 0,7464 dan kelas M5.0 ke atas menjadi 0,5865 sekaligus menekan proporsi outlier fitur dari 9,89 persen menjadi di bawah 1,4 persen.
+\end{abstract}
+
+\begin{IEEEkeywords}
+solar flare prediction; SolarFlareNet; Transformer; LSTM; SHARP parameters; class imbalance; isotonic calibration
+\end{IEEEkeywords}
+
+\section{Pendahuluan}
+\textit{Solar flare} adalah pelepasan energi magnetik secara tiba-tiba pada wilayah aktif Matahari atau \textit{Active Region} (AR) yang diklasifikasikan ke dalam lima kelas intensitas fluks sinar-X GOES, yaitu A, B, C, M, dan X \cite{abduallah2023solarflarenet}. \textit{Flare} berintensitas tinggi ($\geq$M dan $\geq$M5.0) sering disertai \textit{coronal mass ejection} (CME) yang memicu gangguan cuaca antariksa (\textit{space weather}) terhadap infrastruktur teknologi di Bumi \cite{bobra2015solar}.
+
+Pendekatan prediksi modern memanfaatkan deret waktu parameter magnetik fotosfer dari instrumen SDO/HMI dalam produk data \textit{Space-weather HMI Active Region Patches} (SHARP) \cite{bobra2014sharp}. Liu et al. \cite{liu2019lstm} mempelopori pemodelan deret waktu parameter SHARP menggunakan \textit{Long Short-Term Memory} (LSTM) untuk prediksi 24 jam ke depan. Selanjutnya, Abduallah et al. \cite{abduallah2023solarflarenet} memperkenalkan \textit{SolarFlareNet}, arsitektur hibrida yang memadukan \textit{1D Convolutional Neural Network} (Conv1D), LSTM, dan empat \textit{Transformer Encoder Blocks} (TEB) yang dilengkapi kalibrasi probabilistik \textit{Isotonic Regression}.
+
+Penelitian ini bertujuan untuk: (1) mereimplementasikan secara utuh metode dan arsitektur \textit{SolarFlareNet} beserta studi ablasinya menggunakan PyTorch pada dataset publik NJIT \cite{liu2019lstm}; (2) mengevaluasi capaian kinerja deterministik dan probabilistik terhadap angka rujukan paper; serta (3) menjalankan eksperimen peningkatan kinerja melalui variasi pembobotan \textit{class imbalance} dan transformasi fitur non-linear untuk mengatasi distribusi fitur SHARP yang menceng (\textit{right-skewed}) serta ketimpangan kelas ekstrem. Kode sumber lengkap dan peta paper ke kode (\texttt{PAPER\_TO\_CODE.md}) tersedia pada repositori GitHub kelompok kami.\footnote{\url{https://github.com/IcniP/Tubes-Deeplearning}}
+
+\section{Metodologi}
+
+\subsection{Dataset dan Pembagian Berbasis Active Region}
+Dataset yang digunakan berasal dari repositori publik \textit{Institute for Space Weather Sciences} NJIT \cite{liu2019lstm} yang mencakup pengamatan \textit{flare} GOES periode Mei 2010 hingga Mei 2018 dengan kadens 1 jam. Terdapat tiga tugas klasifikasi biner terpisah untuk prediksi 24 jam ke depan, yakni kelas $\geq$C, $\geq$M, dan $\geq$M5.0.
+
+\begin{table}[htbp]
+\caption{Ringkasan Distribusi Dataset NJIT per Kelas dan Split (0 NaN/Inf, 0 Overlap NOAA AR)}
+\label{tab:eda}
+\centering
+\scriptsize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\textbf{Kelas} & \textbf{Split} & \textbf{Total} & \textbf{Positif} & \textbf{Negatif} & \textbf{Pos (\%)} & \textbf{Neg:Pos} \\
+\midrule
+\multirow{3}{*}{$\geq$C}  & Train & 84.577 & 18.266 & 66.311 & 21,60 & 3,63 \\
+                          & Val   & 26.473 &  7.055 & 19.418 & 26,65 & 2,75 \\
+                          & Test  & 44.689 &  8.732 & 35.957 & 19,54 & 4,12 \\
+\midrule
+\multirow{3}{*}{$\geq$M}  & Train & 84.577 &  2.710 & 81.867 &  3,20 & 30,21 \\
+                          & Val   & 26.473 &  1.347 & 25.126 &  5,09 & 18,65 \\
+                          & Test  & 44.689 &  1.278 & 43.411 &  2,86 & 33,97 \\
+\midrule
+\multirow{3}{*}{$\geq$M5} & Train & 84.577 &    633 & 83.944 &  0,75 & 132,61 \\
+                          & Val   & 26.473 &    292 & 26.181 &  1,10 & 89,66 \\
+                          & Test  & 44.689 &    180 & 44.509 &  0,40 & 247,27 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sesuai protokol pada \cite{abduallah2023solarflarenet}, seluruh sampel dari satu nomor NOAA AR hanya berada pada satu partisi (690 AR pada \textit{train}, 179 AR pada \textit{validation}, dan 388 AR pada \textit{test}) dengan \textit{overlap} AR sebesar 0 sehingga mencegah \textit{data leakage}. Tabel~\ref{tab:eda} memperlihatkan ketimpangan kelas yang sangat tajam, terutama pada kelas $\geq$M5.0 dengan rasio negatif terhadap positif mencapai 132,61:1 pada data latih dan 247,27:1 pada data uji.
+
+\subsection{Pra-pemrosesan, Transformasi Non-Linear, dan Augmentasi}
+Sesuai Tabel~4 paper \textit{SolarFlareNet} \cite{abduallah2023solarflarenet}, digunakan 9 parameter magnetik SHARP utama: \texttt{TOTUSJH}, \texttt{TOTUSJZ}, \texttt{USFLUX}, \texttt{MEANALP}, \texttt{R\_VALUE}, \texttt{TOTPOT}, \texttt{SAVNCPP}, \texttt{AREA\_ACR}, dan \texttt{ABSNJZH}. Pada \textit{baseline}, setiap fitur $p_i^k$ dinormalisasi menggunakan \textit{Min-Max Normalization} (hanya di-\textit{fit} pada data latih) seperti pada (1):
+\begin{equation}
+q_i^k = \frac{p_i^k - \min_i}{\max_i - \min_i}
+\label{eq:minmax}
+\end{equation}
+
+Analisis distribusi awal menunjukkan bahwa 8 dari 9 parameter SHARP memiliki kemencengan positif yang kuat (\textit{skewness} hingga 3,63 pada \texttt{ABSNJZH} dan 3,60 pada \texttt{TOTUSJZ}) serta proporsi \textit{outlier} \textit{boxplot} mencapai 9,89\%. Oleh karena itu, kami membandingkan tiga skema transformasi sebelum penskalaan \textit{Min-Max}: (1) \textit{Min-Max} linear standar, (2) \textit{Signed Log1p} ($\operatorname{sign}(x)\ln(1+|x|)$), dan (3) transformasi daya \textit{Yeo-Johnson} \cite{yeo2000new}.
+
+Data kemudian disusun menjadi deret waktu berpanjang $m=10$ langkah berturut-turut $[x_{t-9}, \dots, x_t]$ per NOAA AR. Untuk langkah awal AR yang riwayatnya kurang dari 10, diterapkan \textit{left zero-padding} setelah normalisasi agar nilai nol sintetis tidak memengaruhi statistik penskalaan \cite{abduallah2023solarflarenet}. Untuk menangani ketimpangan kelas saat pelatihan, diterapkan augmentasi \textit{Gaussian White Noise} (GWN) dengan rata-rata 0 dan simpangan baku 5\% dari simpangan baku fitur hanya pada kelas minoritas (positif), sementara data validasi dan uji dibiarkan asli.
+
+\subsection{Arsitektur SolarFlareNet dan Varian Ablasi}
+\textit{SolarFlareNet} \cite{abduallah2023solarflarenet} menerima tensor masukan berdimensi $(B, m=10, F=9)$ dan memprosesnya melalui urutan: \textit{Batch Normalization} (BN) $\rightarrow$ \textit{Conv1D} ($k=3$, $d_{\text{model}}=64$, ReLU) $\rightarrow$ \textit{LSTM} + \textit{Dropout} $\rightarrow$ BN $\rightarrow$ 4$\times$\textit{Transformer Encoder Block} (TEB) $\rightarrow$ \textit{Classifier Head} (\textit{Dropout}--Dense--\textit{Dropout}--Dense--Softmax). Setiap blok TEB terdiri atas \textit{Dropout}, \textit{Multi-Head Attention} (4 \textit{heads}) \cite{vaswani2017attention}, BN, \textit{Conv1D}, dan \textit{LSTM}. Representasi langkah waktu terakhir $h_{t}$ digunakan untuk memprediksi probabilitas kemunculan \textit{flare}.
+
+Untuk mereproduksi studi ablasi (Tabel~6 paper), kami mengevaluasi empat sub-arsitektur: \texttt{SolarFlareNet-Conv} (tanpa Conv1D awal), \texttt{SolarFlareNet-L} (tanpa LSTM awal), \texttt{SolarFlareNet-ConvL} (tanpa Conv1D dan LSTM awal), serta \texttt{SolarFlareNet-T} (tanpa keempat blok TEB).
+
+\subsection{Penanganan Class Imbalance dan Kalibrasi Probabilistik}
+Kami membandingkan empat konfigurasi fungsi rugi dan pembobotan kelas: (1) \textit{Unweighted Cross-Entropy} (CE), (2) \textit{Inverse-Balanced Weight} CE ($w_1 = N_{\text{neg}}/N_{\text{pos}}$ dengan batas atas stabilitas), (3) \textit{Power-Balanced Weight} CE ($w_1 = (N_{\text{neg}}/N_{\text{pos}})^\alpha$), dan (4) kombinasi \textit{Power-Balanced Focal Loss} \cite{lin2017focal} ($\gamma=2{,}0$) + augmentasi GWN.
+
+Probabilitas mentah dari Softmax (\textit{SolarFlareNet-C}) selanjutnya dikalibrasi menggunakan \textit{Isotonic Regression} \cite{zadrozny2002transforming} yang di-\textit{fit} secara eksklusif pada data validasi lalu diterapkan pada data uji guna menyelaraskan distribusi probabilitas prediksi terhadap frekuensi kejadian aktual.
+
+\subsection{Metrik Evaluasi dan Ambang Kinerja}
+Kinerja deterministik diukur melalui \textit{Recall}, \textit{Precision}, \textit{Accuracy} (ACC), \textit{Balanced Accuracy} (BACC), dan \textit{True Skill Statistics} (TSS) pada (2) sebagai metrik utama yang invarian terhadap rasio ketidakseimbangan kelas \cite{abduallah2023solarflarenet}:
+\begin{equation}
+\text{TSS} = \frac{\text{TP}}{\text{TP}+\text{FN}} - \frac{\text{FP}}{\text{FP}+\text{TN}}
+\label{eq:tss}
+\end{equation}
+Kinerja probabilistik dievaluasi menggunakan \textit{Brier Score} (BS, ideal 0) dan \textit{Brier Skill Score} (BSS, ideal 1) seperti pada (3):
+\begin{equation}
+\text{BS} = \frac{1}{N}\sum_{i=1}^{N}(y_i - \hat{y}_i)^2, \qquad \text{BSS} = 1 - \frac{\text{BS}}{\frac{1}{N}\sum_{i=1}^{N}(y_i - \bar{y})^2}
+\label{eq:bs_bss}
+\end{equation}
+Seluruh model dilatih menggunakan \textit{AdamW} dengan \textit{early stopping} berbasis \textit{Validation TSS} pada GPU NVIDIA. Capaian reproduksi dihitung sebagai rasio $\text{hasil} \div \text{angka paper}$.
+
+\section{Hasil dan Pembahasan}
+
+\subsection{Reproduksi Utama dan Evaluasi Ambang Kinerja}
+Tabel~\ref{tab:main_results} merangkum kinerja model utama \textit{SolarFlareNet} dengan skema \textit{Power-Balanced Focal Loss} + GWN dan transformasi \textit{Signed Log1p} pada data uji untuk ketiga kelas \textit{flare}.
+
+\begin{table}[htbp]
+\caption{Hasil Utama Reproduksi \textit{SolarFlareNet} (24-Jam) dan Capaian Terhadap Rujukan}
+\label{tab:main_results}
+\centering
+\scriptsize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Kelas} & \textbf{ACC (\%)} & \textbf{BACC (\%)} & \textbf{Rec (\%)} & \textbf{TSS (Kita)} & \textbf{vs 2023} & \textbf{vs Liu19} \\
+\midrule
+$\geq$C  & 81,37 & 80,46 & 78,95 & 0,6091 & 72,95\% & \textbf{99,53\%} \\
+$\geq$M  & 90,36 & 85,62 & 80,59 & 0,7124 & 84,91\% & 89,95\% \\
+$\geq$M5 & \textbf{98,08} & 79,12 & 60,00 & 0,5823 & 71,19\% & 66,10\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pada metrik akurasi (ACC), model mencapai 97,37\% dari target paper pada kelas $\geq$M (90,36\% vs 92,8\%) dan melampaui target pada kelas $\geq$M5.0 (98,08\% vs 96,4\%, capaian 101,74\%). Pada metrik utama TSS, kelas $\geq$C mencapai 0,6091 atau \textbf{99,53\%} dari angka rujukan Liu et al. \cite{liu2019lstm} (0,612) pada dataset yang persis sama. Kurva pelatihan, diagram reliabilitas, dan matriks konfusi masing-masing kelas ditunjukkan pada Fig.~\ref{fig:train_cal} dan Fig.~\ref{fig:cm}.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{figures/nb03_fig7_kurva_training_dan_kalibrasi.png}}
+\caption{Kurva pelatihan (\textit{Validation TSS/BACC}) dan \textit{Reliability Diagram} sebelum serta sesudah kalibrasi \textit{Isotonic Regression} pada kelas $\geq$C, $\geq$M, dan $\geq$M5.0.}
+\label{fig:train_cal}
+\end{figure}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{figures/nb03_fig8_confusion_matrices.png}}
+\caption{\textit{Confusion matrix} model utama \textit{SolarFlareNet} pada data uji untuk ketiga kelas \textit{flare}.}
+\label{fig:cm}
+\end{figure}
+
+\subsection{Evaluasi Probabilistik dan Kalibrasi Isotonic Regression}
+Tabel~\ref{tab:prob} membandingkan nilai BS dan BSS sebelum (\textit{SolarFlareNet-C}) dan sesudah kalibrasi \textit{Isotonic Regression}.
+
+\begin{table}[htbp]
+\caption{Perbandingan Kinerja Probabilistik Sebelum dan Sesudah Kalibrasi \textit{Isotonic Regression}}
+\label{tab:prob}
+\centering
+\scriptsize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Kelas} & \textbf{BS (-C)} & \textbf{BS (Cal)} & \textbf{BS Paper} & \textbf{BSS (-C)} & \textbf{BSS (Cal)} & \textbf{BSS Paper} \\
+\midrule
+$\geq$C  & 0,1356 & \textbf{0,0959} & 0,285 &  0,1378 & \textbf{0,3897} & 0,409 \\
+$\geq$M  & 0,0561 & \textbf{0,0208} & 0,244 & -1,0206 & \textbf{0,2528} & 0,521 \\
+$\geq$M5 & 0,0165 & \textbf{0,0036} & 0,226 & -3,1065 & \textbf{0,1001} & 0,584 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Hasil ini sepenuhnya mengonfirmasi temuan pada Tabel~3 Abduallah et al. \cite{abduallah2023solarflarenet}: kalibrasi \textit{Isotonic Regression} memperbaiki BS dan BSS secara drastis di seluruh kelas. Pada kelas $\geq$M dan $\geq$M5.0, model tanpa kalibrasi memiliki BSS negatif akibat pembobotan kelas yang mendorong probabilitas mentah terlalu tinggi; setelah kalibrasi, BSS berbalik positif menjadi 0,2528 ($\geq$M) dan 0,1001 ($\geq$M5.0), sementara kelas $\geq$C mencapai BSS 0,3897 (95,3\% dari target paper 0,409).
+
+\subsection{Studi Ablasi (\textit{Ablation Study})}
+Tabel~\ref{tab:ablation} menampilkan hasil studi ablasi pada kelas $\geq$C (baseline \textit{Min-Max} linear tanpa optimasi bobot lanjutan) untuk mengamati kontribusi setiap blok arsitektur.
+
+\begin{table}[htbp]
+\caption{Studi Ablasi Varian Arsitektur \textit{SolarFlareNet} pada Kelas $\geq$C}
+\label{tab:ablation}
+\centering
+\scriptsize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Varian Model} & \textbf{Params} & \textbf{ACC} & \textbf{BACC} & \textbf{TSS} & \textbf{BS (Cal)} & \textbf{BSS (Cal)} \\
+\midrule
+SolarFlareNet (Full) & 289.108 & 0,8067 & 0,7453 & 0,4907 & 0,1128 & 0,2823 \\
+SolarFlareNet-Conv   & 287.956 & 0,8448 & 0,7642 & 0,5285 & 0,1055 & 0,3289 \\
+SolarFlareNet-L      & 255.828 & 0,7937 & 0,7749 & \textbf{0,5498} & 0,1061 & 0,3254 \\
+SolarFlareNet-ConvL  & 254.676 & 0,8437 & 0,7572 & 0,5144 & \textbf{0,1052} & \textbf{0,3309} \\
+SolarFlareNet-T      &  39.508 & 0,7985 & 0,7729 & 0,5458 & 0,1059 & 0,3265 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pada dataset bervolume lebih kecil (kadens 1 jam, 84 ribu sampel latih) tanpa regularisasi distribusi non-linear, penghapusan lapisan redundan (\texttt{-L} dan \texttt{-T}) sedikit mengurangi \textit{overfitting} dibanding model penuh (289 ribu parameter). Namun ketika dipadukan dengan skema pembobotan dan transformasi non-linear (Subbagian~\ref{sec:exp_weight}--\ref{sec:exp_transform}), kapasitas penuh \textit{SolarFlareNet} mampu melonjak hingga TSS 0,6091 pada $\geq$C dan 0,7634 pada $\geq$M.
+
+\subsection{Eksperimen 1: Studi Perbandingan Skema Bobot Imbalance}
+\label{sec:exp_weight}
+Tabel~\ref{tab:weights} dan Fig.~\ref{fig:weights} membandingkan empat strategi penanganan \textit{class imbalance} pada ketiga kelas \textit{flare}.
+
+\begin{table}[htbp]
+\caption{Pengaruh Skema Pembobotan \textit{Class Imbalance} Terhadap Kinerja Uji}
+\label{tab:weights}
+\centering
+\scriptsize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\textbf{Kelas} & \textbf{Skema Bobot} & \textbf{$w_{\text{pos}}$} & \textbf{ACC (\%)} & \textbf{Rec (\%)} & \textbf{TSS} & \textbf{BSS} \\
+\midrule
+\multirow{4}{*}{$\geq$C}  & Unweighted CE         &  1,00 & 81,68 & 62,33 & 0,4871 & 0,2839 \\
+                          & Inverse-Balanced CE   &  3,63 & 83,08 & 75,92 & 0,6074 & 0,3892 \\
+                          & Power-Balanced CE     &  2,31 & 80,91 & 79,45 & 0,6072 & 0,3906 \\
+                          & Power-Bal. Focal+GWN  &  2,31 & 81,37 & 78,95 & \textbf{0,6091} & 0,3897 \\
+\midrule
+\multirow{4}{*}{$\geq$M}  & Unweighted CE         &  1,00 & 87,11 & 82,16 & 0,6942 & 0,2863 \\
+                          & Inverse-Balanced CE   & 15,00 & 90,15 & 86,07 & \textbf{0,7634} & 0,2894 \\
+                          & Power-Balanced CE     &  9,16 & 90,78 & 82,47 & 0,7349 & \textbf{0,3079} \\
+                          & Power-Bal. Focal+GWN  &  4,06 & 90,36 & 80,59 & 0,7124 & 0,2528 \\
+\midrule
+\multirow{4}{*}{$\geq$M5} & Unweighted CE         &  1,00 & 98,47 & 52,78 & 0,5143 & -0,0131 \\
+                          & Inverse-Balanced CE   & 15,00 & 98,74 & 38,33 & 0,3732 & 0,0731 \\
+                          & Power-Balanced CE     & 15,00 & 98,74 & 38,33 & 0,3732 & 0,0731 \\
+                          & Power-Bal. Focal+GWN  & 10,62 & 98,08 & 60,00 & \textbf{0,5823} & \textbf{0,1001} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{figures/nb03_fig9_perbandingan_kinerja_bobot_imbalance.png}}
+\caption{Perbandingan TSS dan BSS antar skema pembobotan \textit{class imbalance} pada kelas $\geq$C, $\geq$M, dan $\geq$M5.0.}
+\label{fig:weights}
+\end{figure}
+
+Terlihat tiga temuan utama: (1) pada $\geq$C, seluruh metode berbobot melonjakkan TSS sekitar +0,12 dari 0,4871 ke $\sim$0,6091; (2) pada $\geq$M, \textit{Inverse-Balanced CE} mencapai puncak \textbf{TSS = 0,7634} (\textbf{96,39\%} dari Liu et al. \cite{liu2019lstm} dan \textbf{91,0\%} dari Abduallah et al. \cite{abduallah2023solarflarenet}); (3) pada kelas paling ekstrem $\geq$M5.0, bobot keras $w_{\text{pos}}=15$ tanpa augmentasi membuat gradien tidak stabil (TSS turun ke 0,3732), sedangkan kombinasi \textit{Power-Balanced Focal Loss} + GWN memberikan lonjakan tertinggi ke \textbf{TSS = 0,5823} dan \textbf{BSS = 0,1001}.
+
+\subsection{Eksperimen 2: Transformasi Fitur Non-Linear}
+\label{sec:exp_transform}
+Transformasi non-linear secara drastis mereduksi \textit{skewness} parameter SHARP: \texttt{ABSNJZH} turun dari 3,633 (\textit{Min-Max}) menjadi 1,250 (\textit{Signed Log1p}) dan 0,003 (\textit{Yeo-Johnson}), sementara \textit{outlier} \textit{boxplot} pada \texttt{TOTUSJZ} menyusut dari 9,89\% menjadi 0,29\%. Dampak terhadap kinerja model disajikan pada Tabel~\ref{tab:nonlinear} dan Fig.~\ref{fig:nonlinear}.
+
+\begin{table}[htbp]
+\caption{Perbandingan Transformasi Fitur Pra-pemrosesan Terhadap Kinerja Uji}
+\label{tab:nonlinear}
+\centering
+\scriptsize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\textbf{Kelas} & \textbf{Transformasi} & \textbf{ACC (\%)} & \textbf{BACC (\%)} & \textbf{Rec (\%)} & \textbf{TSS} & \textbf{BSS (Cal)} \\
+\midrule
+\multirow{3}{*}{$\geq$C}  & Min-Max Linear     & 83,18 & 80,05 & 74,92 & 0,6010 & 0,3685 \\
+                          & Signed Log1p       & 81,37 & 80,46 & 78,95 & \textbf{0,6091} & \textbf{0,3897} \\
+                          & Yeo-Johnson        & 79,58 & 80,26 & 81,38 & 0,6052 & 0,3850 \\
+\midrule
+\multirow{3}{*}{$\geq$M}  & Min-Max Linear     & 89,22 & 87,27 & 85,21 & 0,7455 & 0,2907 \\
+                          & Signed Log1p       & 90,36 & 85,62 & 80,59 & 0,7124 & 0,2528 \\
+                          & Yeo-Johnson        & 89,23 & 87,32 & 85,29 & \textbf{0,7464} & \textbf{0,3285} \\
+\midrule
+\multirow{3}{*}{$\geq$M5} & Min-Max Linear     & 98,87 & 73,98 & 48,89 & 0,4796 & \textbf{0,1154} \\
+                          & Signed Log1p       & 98,08 & 79,12 & 60,00 & 0,5823 & 0,1001 \\
+                          & Yeo-Johnson        & 97,95 & 79,33 & 60,56 & \textbf{0,5865} & 0,0661 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{figures/nb03_fig10_perbandingan_model_transformasi_nonlinear.png}}
+\caption{Perbandingan TSS dan BSS antara \textit{Min-Max} linear, \textit{Signed Log1p}, dan \textit{Yeo-Johnson} pada ketiga kelas \textit{flare}.}
+\label{fig:nonlinear}
+\end{figure}
+
+Pada kelas $\geq$M5.0, baik \textit{Signed Log1p} (+0,1027 TSS) maupun \textit{Yeo-Johnson} (+0,1069 TSS) memberikan peningkatan tajam dibanding \textit{Min-Max} linear (0,4796 $\rightarrow$ 0,5865) karena kedua transformasi memperluas resolusi rentang nilai magnetik kuat tempat terjadinya \textit{flare} besar. Pada kelas $\geq$M, \textit{Yeo-Johnson} juga unggul baik pada TSS (0,7464) maupun BSS terkalibrasi (0,3285).
+
+\subsection{Analisis Penyebab Selisih Terhadap Paper Referensi}
+Meskipun capaian pada dataset NJIT sudah mendekati atau melampaui rujukan Liu et al. \cite{liu2019lstm} (99,53\% TSS pada $\geq$C dan 96,39\% TSS pada $\geq$M dengan \textit{Inverse-Balanced CE}), masih terdapat selisih terhadap angka TSS pada Tabel~1 Abduallah et al. \cite{abduallah2023solarflarenet} (0,818--0,839). Terdapat tiga faktor ilmiah utama penyebab selisih tersebut:
+\begin{enumerate}
+\item \textbf{Resolusi Temporal dan Cakupan Data}: Paper \textit{SolarFlareNet} (2023) menarik data mentah langsung dari server JSOC periode \textbf{Mei 2010--Desember 2022} dengan kadens \textbf{12 menit} ($\sim$463 ribu sampel untuk 24 jam), sedangkan dataset publik NJIT \cite{liu2019lstm} mencakup periode \textbf{Mei 2010--Mei 2018} pada kadens \textbf{1 jam} (155.739 sampel). Jendela $m=10$ pada kadens 12 menit merekam dinamika cepat 2 jam terakhir menjelang \textit{flare}, sementara pada kadens 1 jam merekam 10 jam terakhir dengan resolusi evolusi magnetik lebih kasar.
+\item \textbf{Skema Pemisahan Data (\textit{Chronological Split} vs \textit{10-Fold CV})}: Abduallah et al. menggunakan \textit{10-fold cross-validation} acak berbasis AR di sepanjang siklus surya, sedangkan dataset NJIT menggunakan partisi tetap di mana data uji berada pada fase menurun \textit{Solar Cycle 24} yang memiliki rasio positif jauh lebih rendah (hanya 180 sampel positif $\geq$M5.0 pada data uji, rasio 247:1).
+\item \textbf{Keterbatasan Sampel Positif Ekstrem}: Hanya tersedia 633 sampel latih positif pada kelas $\geq$M5.0, sehingga variasi pola magnetik sebelum \textit{flare} besar sangat terbatas dan rentan mengalami \textit{distribution shift} terhadap AR baru di data uji.
+\end{enumerate}
+
+\section{Kesimpulan}
+Penelitian ini berhasil mereimplementasikan arsitektur \textit{SolarFlareNet} beserta kalibrasi probabilistik \textit{Isotonic Regression} dan studi ablasinya menggunakan PyTorch pada dataset publik NJIT. Kalibrasi \textit{Isotonic Regression} terbukti konsisten menurunkan \textit{Brier Score} dan meningkatkan \textit{Brier Skill Score} di seluruh kelas \textit{flare}. Eksperimen tambahan membuktikan bahwa penanganan \textit{class imbalance} dan distribusi fitur sangat menentukan keberhasilan prediksi \textit{flare}: skema \textit{Inverse-Balanced CE} mendorong TSS kelas $\geq$M hingga 0,7634 (96,39\% rujukan Liu et al. \cite{liu2019lstm}), \textit{Power-Balanced Focal Loss} + GWN mencapai TSS 0,6091 pada $\geq$C (99,53\% rujukan) dan 0,5823 pada $\geq$M5.0, sedangkan transformasi \textit{Yeo-Johnson} menghasilkan TSS 0,7464 ($\geq$M) dan 0,5865 ($\geq$M5.0) sekaligus mereduksi \textit{outlier} fitur secara signifikan.
+
+\section*{Video Link at YouTube}
+% GANTI DENGAN TAUTAN VIDEO PENJELASAN PRESENTASI KELOMPOK DI YOUTUBE
+Tautan video penjelasan presentasi kelompok dapat diakses pada: \url{https://youtu.be/ISI-LINK-VIDEO-YOUTUBE-KELOMPOK-ANDA}
+
+\section*{Acknowledgment}
+Penulis mengucapkan terima kasih kepada Dosen Pengampu mata kuliah Pembelajaran Mendalam (IF25-40401) Program Studi Teknik Informatika, Institut Teknologi Sumatera atas bimbingan dan arahan selama pelaksanaan tugas besar ini, serta kepada \textit{Institute for Space Weather Sciences}, New Jersey Institute of Technology (NJIT) atas penyediaan dataset publik parameter magnetik SHARP.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+% ============================================================================
+% PERNYATAAN ORISINALITAS (SESUAI HALAMAN TERAKHIR TEMPLATE ACUAN)
+% ============================================================================
+\vspace{1.2\baselineskip}
+\begin{center}
+\textbf{PERNYATAAN}
+\end{center}
+Dengan ini kami menyatakan bahwa makalah yang kami tulis ini adalah tulisan kami sendiri, bukan saduran, atau terjemahan dari makalah orang lain, dan bukan plagiasi.
+
+\begin{flushright}
+Lampung Selatan, 14 Desember 2026\\
+Ttd\\[2.5\baselineskip]
+Nama Anggota 1 (NIM1)\\
+Nama Anggota 2 (NIM2)\\
+Nama Anggota 3 (NIM3)\\
+Nama Anggota 4 (NIM4)
+\end{flushright}
+
+\end{document}
