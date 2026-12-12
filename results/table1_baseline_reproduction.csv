@@ -1,4 +1,0 @@
-Class,Recall,Precision,ACC,BACC,TSS (Ours),TSS (Paper 2023),Capaian vs Paper (%),Status Tugas Besar,TSS (Liu 2019),Capaian vs Liu2019 (%),Train Time (s)
->=C,0.6446,0.5041,0.8067,0.7453,0.4907,0.835,58.76,Belum mencapai ambang (<90%),0.612,80.17,101.0
->=M,0.6737,0.3001,0.9457,0.8137,0.6275,0.839,74.79,Belum mencapai ambang (<90%),0.792,79.22,76.9
->=M5,0.5,0.0901,0.9776,0.7398,0.4796,0.818,58.63,Belum mencapai ambang (<90%),0.881,54.44,78.6

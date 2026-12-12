@@ -1,0 +1,10 @@
+Parameter SHARP,Skew (Min-Max),Skew (Signed Log1p),Skew (Yeo-Johnson),Outlier Boxplot Min-Max (%),Outlier Boxplot Log1p (%),Outlier Boxplot Yeo-Johnson (%)
+TOTUSJH,2.07,0.788,-0.008,7.1,1.13,0.52
+TOTUSJZ,3.599,1.142,-0.005,9.89,2.4,0.29
+USFLUX,1.746,0.693,-0.018,5.98,0.38,0.2
+MEANALP,1.837,0.729,-0.017,6.29,0.68,0.27
+R_VALUE,0.432,-0.063,-0.138,0.0,0.0,0.0
+TOTPOT,1.875,0.725,-0.014,6.65,0.76,0.39
+SAVNCPP,1.832,0.678,-0.019,6.32,0.66,0.37
+AREA_ACR,1.122,0.468,-0.01,1.98,0.0,0.0
+ABSNJZH,3.633,1.25,0.003,9.5,3.28,1.38

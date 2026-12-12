@@ -1,0 +1,13 @@
+Kelas,Konfigurasi Bobot,w_pos,ACC (%),BACC (%),Recall (%),Precision (%),TSS,BSS (Cal)
+>=C,1. Tanpa Bobot (Unweighted CE),1.0,81.68,74.35,62.33,52.63,0.4871,0.2839
+>=C,2. Inverse-Balanced Weight (CE),3.63,83.08,80.37,75.92,54.85,0.6074,0.3892
+>=C,3. Power-Balanced Weight (CE),2.31,80.91,80.36,79.45,50.74,0.6072,0.3906
+>=C,4. Power-Balanced Focal + GWN (Utama),2.31,81.37,80.46,78.95,51.52,0.6091,0.3897
+>=M,1. Tanpa Bobot (Unweighted CE),1.0,87.11,84.71,82.16,15.95,0.6942,0.2863
+>=M,2. Inverse-Balanced Weight (CE),15.0,90.15,88.17,86.07,20.65,0.7634,0.2894
+>=M,3. Power-Balanced Weight (CE),9.16,90.78,86.75,82.47,21.28,0.7349,0.3079
+>=M,4. Power-Balanced Focal + GWN (Utama),4.06,90.36,85.62,80.59,20.23,0.7124,0.2528
+>=M5,1. Tanpa Bobot (Unweighted CE),1.0,98.47,75.72,52.78,13.69,0.5143,-0.0131
+>=M5,2. Inverse-Balanced Weight (CE),15.0,98.74,68.66,38.33,13.24,0.3732,0.0731
+>=M5,3. Power-Balanced Weight (CE),15.0,98.74,68.66,38.33,13.24,0.3732,0.0731
+>=M5,4. Power-Balanced Focal + GWN (Utama),10.62,98.08,79.12,60.0,12.08,0.5823,0.1001
