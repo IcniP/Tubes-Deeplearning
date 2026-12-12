@@ -69,7 +69,7 @@ solar flare prediction; SolarFlareNet; Transformer; LSTM; SHARP parameters; clas
 
 Pendekatan prediksi modern memanfaatkan deret waktu parameter magnetik fotosfer dari instrumen SDO/HMI dalam produk data \textit{Space-weather HMI Active Region Patches} (SHARP) \cite{bobra2014sharp}. Liu et al. \cite{liu2019lstm} mempelopori pemodelan deret waktu parameter SHARP menggunakan \textit{Long Short-Term Memory} (LSTM) untuk prediksi 24 jam ke depan. Selanjutnya, Abduallah et al. \cite{abduallah2023solarflarenet} memperkenalkan \textit{SolarFlareNet}, arsitektur hibrida yang memadukan \textit{1D Convolutional Neural Network} (Conv1D), LSTM, dan empat \textit{Transformer Encoder Blocks} (TEB) yang dilengkapi kalibrasi probabilistik \textit{Isotonic Regression}.
 
-Penelitian ini bertujuan untuk: (1) mereimplementasikan secara utuh metode dan arsitektur \textit{SolarFlareNet} beserta studi ablasinya menggunakan PyTorch pada dataset publik NJIT \cite{liu2019lstm}; (2) mengevaluasi capaian kinerja deterministik dan probabilistik terhadap angka rujukan paper; serta (3) menjalankan eksperimen peningkatan kinerja melalui variasi pembobotan \textit{class imbalance} dan transformasi fitur non-linear untuk mengatasi distribusi fitur SHARP yang menceng (\textit{right-skewed}) serta ketimpangan kelas ekstrem. Kode sumber lengkap dan peta paper ke kode (\texttt{PAPER\_TO\_CODE.md}) tersedia pada repositori GitHub kelompok kami.\footnote{\url{https://github.com/IcniP/Tubes-Deeplearning}}
+Penelitian ini bertujuan untuk: (1) mesreimplementasikan secara utuh metode dan arsitektur \textit{SolarFlareNet} beserta studi ablasinya menggunakan PyTorch pada dataset publik NJIT \cite{liu2019lstm}; (2) mengevaluasi capaian kinerja deterministik dan probabilistik terhadap angka rujukan paper; serta (3) menjalankan eksperimen peningkatan kinerja melalui variasi pembobotan \textit{class imbalance} dan transformasi fitur non-linear untuk mengatasi distribusi fitur SHARP yang menceng (\textit{right-skewed}) serta ketimpangan kelas ekstrem. Kode sumber lengkap dan peta paper ke kode (\texttt{PAPER\_TO\_CODE.md}) tersedia pada repositori GitHub kelompok kami.\footnote{\url{https://github.com/IcniP/Tubes-Deeplearning}}
 
 \section{Metodologi}
 
@@ -323,10 +323,11 @@ Dengan ini kami menyatakan bahwa makalah yang kami tulis ini adalah tulisan kami
 \begin{flushright}
 Lampung Selatan, 14 Desember 2026\\
 Ttd\\[2.5\baselineskip]
-Nama Anggota 1 (NIM1)\\
-Nama Anggota 2 (NIM2)\\
+Dzaky Pramadhani (123140208)\\
+M. Farisi (123140152)\\
 Nama Anggota 3 (NIM3)\\
-Nama Anggota 4 (NIM4)
+Nama Anggota 4 (NIM4)\\
+Nama Anggota 5 (NIM5)\\
 \end{flushright}
 
 \end{document}
