@@ -1,0 +1,36 @@
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+% Pola pemenggalan sesuai bahasa naskah; label tetap mengikuti template IEEE.
+\usepackage[english,indonesian]{babel}
+\addto\captionsindonesian{\renewcommand{\abstractname}{Abstract}\renewcommand{\refname}{References}\renewcommand{\figurename}{Fig.}\renewcommand{\tablename}{TABLE}}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+% Matematika selaras dengan font Times dari IEEEtran.
+\usepackage{newtxmath}
+\usepackage{graphicx}
+\usepackage{booktabs,array,tabularx,multirow}
+\usepackage{textcomp,xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\setlength{\emergencystretch}{1.5em}
+\input{identitas}
+\makeatletter
+\def\ps@IEEEtitlepagestyle{%
+  \def\@oddhead{}\def\@evenhead{}%
+  \def\@oddfoot{\hfil\normalfont\footnotesize Makalah IF25-40401 Pembelajaran Mendalam, Semester Ganjil Tahun 2026/2027\hfil}%
+  \def\@evenfoot{\@oddfoot}}
+\def\ps@headings{%
+  \def\@oddhead{}\def\@evenhead{}%
+  \def\@oddfoot{\hfil\normalfont\footnotesize Makalah IF25-40401 Pembelajaran Mendalam, Semester Ganjil Tahun 2026/2027\hfil}%
+  \def\@evenfoot{\@oddfoot}}
+\makeatother
+\pagestyle{headings}
+\newcommand{\kelasC}{$\geq$C}
+\newcommand{\kelasM}{$\geq$M}
+\newcommand{\kelasMF}{$\geq$M5.0}
+\newcommand{\AfiliasiPenulis}{Program Studi Teknik Informatika, Fakultas Teknologi Industri\\
+Institut Teknologi Sumatera, Lampung Selatan, Indonesia\\
+\NomorIndukPenulis}
+\newcommand{\KeteranganVideo}{\VideoPresentasi}
