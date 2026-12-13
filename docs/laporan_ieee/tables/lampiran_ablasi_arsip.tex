@@ -1,0 +1,21 @@
+\begin{table}[!htbp]
+\caption{Hasil lengkap ablasi kelas C pada keluaran eksplorasi arsip}
+\label{tab:app_ablasi_arsip}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Varian & Parameter & Rec. (\%) & Pres. (\%) & ACC (\%) & BACC (\%) & TSS & BS kal. & BSS kal. \\
+\midrule
+Penuh & 289\,108 & 64,46 & 50,41 & 80,67 & 74,53 & 0,4907 & 0,1128 & 0,2823 \\
+Tanpa Conv awal & 287\,956 & 63,20 & 59,71 & 84,48 & 76,42 & 0,5285 & 0,1055 & 0,3289 \\
+Tanpa LSTM awal & 255\,828 & 74,40 & 48,19 & 79,37 & 77,49 & 0,5498 & 0,1061 & 0,3254 \\
+Tanpa Conv--LSTM awal & 254\,676 & 61,52 & 59,70 & 84,37 & 75,72 & 0,5144 & 0,1052 & 0,3309 \\
+Tanpa empat TEB & 39\,508 & 73,09 & 48,96 & 79,85 & 77,29 & 0,5458 & 0,1059 & 0,3265 \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.35em}
+\begin{minipage}{0.98\linewidth}\footnotesize Sumber: NB01 sel 14, output 5. Input SHARP-9, embedding 64; hasil penuh memakai ulang baseline C. Ablasi tidak menggunakan konfigurasi NB03. Keluaran arsip NB01 memiliki provenance eksekusi terbatas; lihat Bagian I.\end{minipage}
+\end{table}

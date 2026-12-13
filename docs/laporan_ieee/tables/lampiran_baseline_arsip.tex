@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+\caption{Kinerja baseline pada keluaran eksplorasi arsip}
+\label{tab:app_baseline_arsip}
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Kelas & Recall (\%) & Presisi (\%) & ACC (\%) & BACC (\%) & TSS & Waktu (s) \\
+\midrule
+\kelasC & 64,46 & 50,41 & 80,67 & 74,53 & 0,4907 & 101,0 \\
+\kelasM & 67,37 & 30,01 & 94,57 & 81,37 & 0,6275 & 76,9 \\
+\kelasMF & 50,00 & 9,01 & 97,76 & 73,98 & 0,4796 & 78,6 \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.35em}
+\begin{minipage}{0.98\linewidth}\footnotesize Sumber: NB01 sel 10, output 16. Threshold probabilitas mentah 0,5; waktu berasal dari log arsip, bukan pengukuran ulang. Keluaran arsip NB01 memiliki provenance eksekusi terbatas; lihat Bagian I.\end{minipage}
+\end{table}

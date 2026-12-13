@@ -1,0 +1,28 @@
+\begin{table}[!htbp]
+\caption{Baseline dan tiga modifikasi pada seluruh kelas dalam keluaran arsip}
+\label{tab:app_modifikasi_arsip}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Kelas & Konfigurasi & Rec. (\%) & Pres. (\%) & ACC (\%) & BACC (\%) & TSS & BS kal. & BSS kal. & $\tau$ \\
+\midrule
+\kelasC & Baseline SHARP-9 & 64,46 & 50,41 & 80,67 & 74,53 & 0,4907 & 0,1128 & 0,2823 & 0,500 \\
+\kelasC & Focal SHARP-9 & 72,42 & 47,69 & 79,09 & 76,57 & 0,5313 & 0,1108 & 0,2950 & 0,500 \\
+\kelasC & All-40 + CE & 66,57 & 51,99 & 81,45 & 75,82 & 0,5164 & 0,1081 & 0,3126 & 0,500 \\
+\kelasC & SolarFlareNet+ & 65,78 & 55,80 & 83,13 & 76,56 & 0,5313 & 0,1047 & 0,3343 & 0,505 \\
+\kelasM & Baseline SHARP-9 & 67,37 & 30,01 & 94,57 & 81,37 & 0,6275 & 0,0206 & 0,2591 & 0,500 \\
+\kelasM & Focal SHARP-9 & 54,93 & 25,32 & 94,08 & 75,08 & 0,5016 & 0,0237 & 0,1453 & 0,500 \\
+\kelasM & All-40 + CE & 44,21 & 25,65 & 94,74 & 70,22 & 0,4044 & 0,0251 & 0,0975 & 0,500 \\
+\kelasM & SolarFlareNet+ & 47,57 & 12,35 & 88,85 & 68,82 & 0,3763 & 0,0269 & 0,0325 & 0,165 \\
+\kelasMF & Baseline SHARP-9 & 50,00 & 9,01 & 97,76 & 73,98 & 0,4796 & 0,0041 & -0,0123 & 0,500 \\
+\kelasMF & Focal SHARP-9 & 42,22 & 10,28 & 98,28 & 70,37 & 0,4073 & 0,0038 & 0,0651 & 0,500 \\
+\kelasMF & All-40 + CE & 17,22 & 9,54 & 99,01 & 58,28 & 0,1656 & 0,0040 & 0,0137 & 0,500 \\
+\kelasMF & SolarFlareNet+ & 53,89 & 4,24 & 94,91 & 74,48 & 0,4896 & 0,0038 & 0,0554 & 0,050 \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.35em}
+\begin{minipage}{0.98\linewidth}\footnotesize Sumber: NB01 sel 16, output 12. SolarFlareNet+ mengubah arsitektur, fitur, loss, scheduler dan threshold sekaligus. Baseline dipakai ulang. Keluaran arsip NB01 memiliki provenance eksekusi terbatas; lihat Bagian I.\end{minipage}
+\end{table}

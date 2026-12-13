@@ -1,0 +1,34 @@
+\begin{table}[!htbp]
+\caption{Peta 18 pemanggilan training NB03 dalam keluaran tersimpan}
+\label{tab:app_run_map}
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lllrlrr@{}}
+\toprule
+ID & Kelas & Konfigurasi & Sel & Setelan & TSS & BSS kal. \\
+\midrule
+B01 & \kelasC & Focal utama / signed log & 18 & U & 0,6091 & 0,3897 \\
+B02 & \kelasM & Focal utama / signed log & 18 & U & 0,7124 & 0,2528 \\
+B03 & \kelasMF & Focal utama / signed log & 18 & U & 0,5823 & 0,1001 \\
+B04 & \kelasC & Tanpa bobot + CE / signed log & 21 & W & 0,4871 & 0,2839 \\
+B05 & \kelasC & Inverse + CE / signed log & 21 & W & 0,6074 & 0,3892 \\
+B06 & \kelasC & Power + CE / signed log & 21 & W & 0,6072 & 0,3906 \\
+B07 & \kelasM & Tanpa bobot + CE / signed log & 21 & W & 0,6942 & 0,2863 \\
+B08 & \kelasM & Inverse + CE / signed log & 21 & W & 0,7634 & 0,2894 \\
+B09 & \kelasM & Power + CE / signed log & 21 & W & 0,7349 & 0,3079 \\
+B10 & \kelasMF & Tanpa bobot + CE / signed log & 21 & W & 0,5143 & -0,0131 \\
+B11 & \kelasMF & Inverse + CE / signed log & 21 & W & 0,3732 & 0,0731 \\
+B12 & \kelasMF & Power + CE / signed log & 21 & W & 0,3732 & 0,0731 \\
+B13 & \kelasC & Focal / Min-Max & 23 & T & 0,6010 & 0,3685 \\
+B14 & \kelasC & Focal / Yeo--Johnson + MM & 23 & T & 0,6052 & 0,3850 \\
+B15 & \kelasM & Focal / Min-Max & 23 & T & 0,7455 & 0,2907 \\
+B16 & \kelasM & Focal / Yeo--Johnson + MM & 23 & T & 0,7464 & 0,3285 \\
+B17 & \kelasMF & Focal / Min-Max & 23 & T & 0,4796 & 0,1154 \\
+B18 & \kelasMF & Focal / Yeo--Johnson + MM & 23 & T & 0,5865 & 0,0661 \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.35em}
+\begin{minipage}{0.98\linewidth}\footnotesize ID B01--B18 dibuat untuk penelusuran dokumen, bukan ID run asli. Sel berindeks mulai 0. U = maksimum 200 epoch, patience 16, LR patience 5; W = 80, 10, 4; T = 120, 12, 4. Penggunaan ulang B01--B03 pada tabel bobot dan transformasi tidak dihitung sebagai training baru.\end{minipage}
+\end{table}
