@@ -1,0 +1,507 @@
+[
+  {
+    "path": ".gitattributes",
+    "bytes": 66,
+    "sha256": "1a1dbe176bc233b499d35a57db7513f2941c99ab9759f177830c9149be99005b",
+    "kind": "documentation_or_build_artifact"
+  },
+  {
+    "path": ".gitignore",
+    "bytes": 450,
+    "sha256": "dc4f9049a44c806010e1c533337380588b2ca0e0a762a40adf5560aacd2283c9",
+    "kind": "documentation_or_build_artifact"
+  },
+  {
+    "path": "PAPER_TO_CODE.md",
+    "bytes": 14862,
+    "sha256": "601931d6ad04e237cd40f1cadb137a6f9284c51dd66e0009884f361867cf28c7",
+    "kind": "documentation_or_build_artifact"
+  },
+  {
+    "path": "README.md",
+    "bytes": 8279,
+    "sha256": "65eefc4b6178ee66dbacd1eca26bbfee20fbb06ad69b408fe98507aa05935c1b",
+    "kind": "documentation_or_build_artifact"
+  },
+  {
+    "path": "data/raw/Table2README.txt",
+    "bytes": 1083,
+    "sha256": "984168a27afe23b0adbb147b5d3960199fa633d7bd2aa4b41c7ba1ffc1610829",
+    "kind": "documentation_or_build_artifact"
+  },
+  {
+    "path": "docs/.gitkeep",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "documentation_or_build_artifact"
+  },
+  {
+    "path": "docs/laporan_ieee/IEEEtran.bst",
+    "bytes": 57748,
+    "sha256": "314f0ece704568faf827011bac498650691b2b5ee06320720830e782416d5a5f",
+    "kind": "paper_source"
+  },
+  {
+    "path": "docs/laporan_ieee/IEEEtran.cls",
+    "bytes": 281957,
+    "sha256": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
+    "kind": "paper_source"
+  },
+  {
+    "path": "docs/laporan_ieee/README.md",
+    "bytes": 1465,
+    "sha256": "a8162588650e55fb04fa5662d861b31f2081b41dbea059dc4ffe58a499b8afbb",
+    "kind": "documentation_or_build_artifact"
+  },
+  {
+    "path": "docs/laporan_ieee/figures/fig4_ablation_C.png",
+    "bytes": 117503,
+    "sha256": "957173d39857f2b392f313769efb8e6a906bcf49243c376a4f32795c51b1fa0a",
+    "kind": "figure",
+    "dimensions": [
+      2400,
+      1200
+    ]
+  },
+  {
+    "path": "docs/laporan_ieee/figures/nb03_fig10_perbandingan_model_transformasi_nonlinear.png",
+    "bytes": 205130,
+    "sha256": "3d4b60694e4397ca6136fa87597afafe85c962bf2cef7907e8e0d5b64d452271",
+    "kind": "figure",
+    "dimensions": [
+      4950,
+      1440
+    ]
+  },
+  {
+    "path": "docs/laporan_ieee/figures/nb03_fig1_eda_distribusi_imbalance.png",
+    "bytes": 222534,
+    "sha256": "5e0084e9e64f26b6266d794f83a01d92e27e3765d8a01091db2da424996e4fe5",
+    "kind": "figure",
+    "dimensions": [
+      5100,
+      1440
+    ]
+  },
+  {
+    "path": "docs/laporan_ieee/figures/nb03_fig2_korelasi_sharp9.png",
+    "bytes": 354055,
+    "sha256": "d275a4b07e7b09daf184b2a1b7b4351831d1bbe2b65872a18fafeee6d63bf242",
+    "kind": "figure",
+    "dimensions": [
+      2460,
+      1920
+    ]
+  },
+  {
+    "path": "docs/laporan_ieee/figures/nb03_fig3_distribusi_sebelum_vs_sesudah_normalisasi.png",
+    "bytes": 580272,
+    "sha256": "910a3041a1aa258ee436a14e6aea02e5a2b7844b7d81ce6da1a27c9f3edb2ac1",
+    "kind": "figure",
+    "dimensions": [
+      5678,
+      1909
+    ]
+  },
+  {
+    "path": "docs/laporan_ieee/figures/nb03_fig4_boxplot_sharp9_per_kelas.png",
+    "bytes": 283804,
+    "sha256": "430256c0e5ee98033caed8eab345d9fd6a397255a0612b8e383cceb70ef29328",
+    "kind": "figure",
+    "dimensions": [
+      4050,
+      1440
+    ]
+  },
+  {
+    "path": "docs/laporan_ieee/figures/nb03_fig4b_boxplot_perbandingan_transformasi_nonlinear.png",
+    "bytes": 451344,
+    "sha256": "8f8d10a55b3dbf4aaf87934cd2ee21c1bf7e69520353d19645b428b6469fd81b",
+    "kind": "figure",
+    "dimensions": [
+      4140,
+      3540
+    ]
+  },
+  {
+    "path": "docs/laporan_ieee/figures/nb03_fig4c_kde_perbandingan_transformasi_nonlinear.png",
+    "bytes": 614060,
+    "sha256": "85b213f736b7d67112bd7b74d1c1e63db8418c3ed486015f2be8c3a70bf84b6c",
+    "kind": "figure",
+    "dimensions": [
+      4747,
+      2587
+    ]
+  },
+  {
+    "path": "docs/laporan_ieee/figures/nb03_fig5_sekuens_temporal_dan_gwn.png",
+    "bytes": 293755,
+    "sha256": "d4daa8ce44556008fa194fc7fbd1a5d8350a1fcb0356d481afbc7ffb1e6ee607",
+    "kind": "figure",
+    "dimensions": [
+      4050,
+      1320
+    ]
+  },
+  {
+    "path": "docs/laporan_ieee/figures/nb03_fig6_perbandingan_skema_bobot_kelas.png",
+    "bytes": 154467,
+    "sha256": "d395975e4e274d11eb3d79a3a845302a061405d8a142c53b425d5fc6f656957f",
+    "kind": "figure",
+    "dimensions": [
+      3150,
+      1350
+    ]
+  },
+  {
+    "path": "docs/laporan_ieee/figures/nb03_fig7_kurva_training_dan_kalibrasi.png",
+    "bytes": 645754,
+    "sha256": "a067208cd709c35d10aa28e3e006e07d1afaa98a4feb54470d0abe6d3637f3cc",
+    "kind": "figure",
+    "dimensions": [
+      4800,
+      2520
+    ]
+  },
+  {
+    "path": "docs/laporan_ieee/figures/nb03_fig8_confusion_matrices.png",
+    "bytes": 196970,
+    "sha256": "c9e96da9b3043eb1a9741c5f17fba0c953a507863c44f5eee020d6e0e3113441",
+    "kind": "figure",
+    "dimensions": [
+      4650,
+      1320
+    ]
+  },
+  {
+    "path": "docs/laporan_ieee/figures/nb03_fig9_perbandingan_kinerja_bobot_imbalance.png",
+    "bytes": 208527,
+    "sha256": "d16137bfff765811c369a489fcc8c24fd093aae9ecb3f0187a1de3953592b22f",
+    "kind": "figure",
+    "dimensions": [
+      4650,
+      1500
+    ]
+  },
+  {
+    "path": "docs/laporan_ieee/main.aux",
+    "bytes": 7655,
+    "sha256": "19b08b724d7faeeec0bad6c7e3027eb321f2209f9595574b1c571a1dc490bedf",
+    "kind": "documentation_or_build_artifact"
+  },
+  {
+    "path": "docs/laporan_ieee/main.bbl",
+    "bytes": 2833,
+    "sha256": "d8c5289904fff7877df94b55b66b8030233deb1afb9e5db0938f20e444ff2e34",
+    "kind": "documentation_or_build_artifact"
+  },
+  {
+    "path": "docs/laporan_ieee/main.blg",
+    "bytes": 1469,
+    "sha256": "0092dbdd998ad9c33d28ee5697198775a3e171c649baea905a2f572932f41e80",
+    "kind": "documentation_or_build_artifact"
+  },
+  {
+    "path": "docs/laporan_ieee/main.fdb_latexmk",
+    "bytes": 15305,
+    "sha256": "49ad8ad72df48bedc9fd86994d458cf5dda67faa3ddc54bb1216076c2c558741",
+    "kind": "documentation_or_build_artifact"
+  },
+  {
+    "path": "docs/laporan_ieee/main.fls",
+    "bytes": 23405,
+    "sha256": "421e790d3750334783e09946f87c731b207640d0ef04fedb4134e11763cb9fdc",
+    "kind": "documentation_or_build_artifact"
+  },
+  {
+    "path": "docs/laporan_ieee/main.log",
+    "bytes": 26554,
+    "sha256": "0b335ed38adc30f6968722e3a2c70c05c432d19461109cae9250f89a4f66d5a6",
+    "kind": "documentation_or_build_artifact"
+  },
+  {
+    "path": "docs/laporan_ieee/main.out",
+    "bytes": 3842,
+    "sha256": "5b2f6268bda0e3be4ae689f748650a61f01c0e30c0b029efd672e59a6b46d6d2",
+    "kind": "documentation_or_build_artifact"
+  },
+  {
+    "path": "docs/laporan_ieee/main.pdf",
+    "bytes": 1293287,
+    "sha256": "e38f054c63e7a68d5ea93b64371cd72e28432abbd84fe3576aa1c13e0fb67346",
+    "kind": "compiled_paper"
+  },
+  {
+    "path": "docs/laporan_ieee/main.synctex.gz",
+    "bytes": 72054,
+    "sha256": "9b99c5986d313e3997f794786ac2ba039f86960a7c9c395b34a47a4e30e307b4",
+    "kind": "documentation_or_build_artifact"
+  },
+  {
+    "path": "docs/laporan_ieee/main.tex",
+    "bytes": 27232,
+    "sha256": "53cc076e507e0ab90c97783db63ee82047f87e2d50ee3d7bec9610a8b5b12241",
+    "kind": "paper_source"
+  },
+  {
+    "path": "docs/laporan_ieee/references.bib",
+    "bytes": 2960,
+    "sha256": "99a04d48ce3f8256eaa273496f4d5e6cd7312ded914041054d732245dc14509a",
+    "kind": "paper_source"
+  },
+  {
+    "path": "notebooks/03_SolarFlareNet_Imbalance_ClassWeight_and_Preprocessing.ipynb",
+    "bytes": 2246341,
+    "sha256": "401528f2afc4d1a39a4768c0f26393c6b9f3d9cfa23df60d932f050e63448f7b",
+    "kind": "notebook",
+    "cells": 26,
+    "code_cells": 15,
+    "executed_cells": 15,
+    "cells_with_outputs": 15,
+    "error_outputs": 0
+  },
+  {
+    "path": "notebooks/arsip/01_SolarFlareNet_Reimplementation_and_Experiments.ipynb",
+    "bytes": 549595,
+    "sha256": "d5345f5a7da5c8518ffe9c3463c015bb2c8351de105f01b6558fc3537193ecd5",
+    "kind": "notebook",
+    "cells": 19,
+    "code_cells": 9,
+    "executed_cells": 1,
+    "cells_with_outputs": 9,
+    "error_outputs": 1
+  },
+  {
+    "path": "notebooks/arsip/02_SolarFlareNet_Colab_L4_RunAndGo.ipynb",
+    "bytes": 135523,
+    "sha256": "05b6f882338594379568894ecff675781ec014e67a8e545f9d2e60568e50ebf3",
+    "kind": "notebook",
+    "cells": 23,
+    "code_cells": 13,
+    "executed_cells": 0,
+    "cells_with_outputs": 0,
+    "error_outputs": 0
+  },
+  {
+    "path": "requirements.txt",
+    "bytes": 362,
+    "sha256": "4ad323a031da90a71e3d10cd9270a322b7379cd0ff7df01cf7cded0493996606",
+    "kind": "documentation_or_build_artifact"
+  },
+  {
+    "path": "results/.gitkeep",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "documentation_or_build_artifact"
+  },
+  {
+    "path": "results/nb03_fig10_perbandingan_model_transformasi_nonlinear.png",
+    "bytes": 205130,
+    "sha256": "3d4b60694e4397ca6136fa87597afafe85c962bf2cef7907e8e0d5b64d452271",
+    "kind": "figure",
+    "dimensions": [
+      4950,
+      1440
+    ]
+  },
+  {
+    "path": "results/nb03_fig1_eda_distribusi_imbalance.png",
+    "bytes": 222534,
+    "sha256": "5e0084e9e64f26b6266d794f83a01d92e27e3765d8a01091db2da424996e4fe5",
+    "kind": "figure",
+    "dimensions": [
+      5100,
+      1440
+    ]
+  },
+  {
+    "path": "results/nb03_fig2_korelasi_sharp9.png",
+    "bytes": 354055,
+    "sha256": "d275a4b07e7b09daf184b2a1b7b4351831d1bbe2b65872a18fafeee6d63bf242",
+    "kind": "figure",
+    "dimensions": [
+      2460,
+      1920
+    ]
+  },
+  {
+    "path": "results/nb03_fig3_distribusi_sebelum_vs_sesudah_normalisasi.png",
+    "bytes": 580272,
+    "sha256": "910a3041a1aa258ee436a14e6aea02e5a2b7844b7d81ce6da1a27c9f3edb2ac1",
+    "kind": "figure",
+    "dimensions": [
+      5678,
+      1909
+    ]
+  },
+  {
+    "path": "results/nb03_fig4_boxplot_sharp9_per_kelas.png",
+    "bytes": 283804,
+    "sha256": "430256c0e5ee98033caed8eab345d9fd6a397255a0612b8e383cceb70ef29328",
+    "kind": "figure",
+    "dimensions": [
+      4050,
+      1440
+    ]
+  },
+  {
+    "path": "results/nb03_fig4b_boxplot_perbandingan_transformasi_nonlinear.png",
+    "bytes": 451344,
+    "sha256": "8f8d10a55b3dbf4aaf87934cd2ee21c1bf7e69520353d19645b428b6469fd81b",
+    "kind": "figure",
+    "dimensions": [
+      4140,
+      3540
+    ]
+  },
+  {
+    "path": "results/nb03_fig4c_kde_perbandingan_transformasi_nonlinear.png",
+    "bytes": 614060,
+    "sha256": "85b213f736b7d67112bd7b74d1c1e63db8418c3ed486015f2be8c3a70bf84b6c",
+    "kind": "figure",
+    "dimensions": [
+      4747,
+      2587
+    ]
+  },
+  {
+    "path": "results/nb03_fig5_sekuens_temporal_dan_gwn.png",
+    "bytes": 293755,
+    "sha256": "d4daa8ce44556008fa194fc7fbd1a5d8350a1fcb0356d481afbc7ffb1e6ee607",
+    "kind": "figure",
+    "dimensions": [
+      4050,
+      1320
+    ]
+  },
+  {
+    "path": "results/nb03_fig6_perbandingan_skema_bobot_kelas.png",
+    "bytes": 154467,
+    "sha256": "d395975e4e274d11eb3d79a3a845302a061405d8a142c53b425d5fc6f656957f",
+    "kind": "figure",
+    "dimensions": [
+      3150,
+      1350
+    ]
+  },
+  {
+    "path": "results/nb03_fig7_kurva_training_dan_kalibrasi.png",
+    "bytes": 645754,
+    "sha256": "a067208cd709c35d10aa28e3e006e07d1afaa98a4feb54470d0abe6d3637f3cc",
+    "kind": "figure",
+    "dimensions": [
+      4800,
+      2520
+    ]
+  },
+  {
+    "path": "results/nb03_fig8_confusion_matrices.png",
+    "bytes": 196970,
+    "sha256": "c9e96da9b3043eb1a9741c5f17fba0c953a507863c44f5eee020d6e0e3113441",
+    "kind": "figure",
+    "dimensions": [
+      4650,
+      1320
+    ]
+  },
+  {
+    "path": "results/nb03_fig9_perbandingan_kinerja_bobot_imbalance.png",
+    "bytes": 208527,
+    "sha256": "d16137bfff765811c369a489fcc8c24fd093aae9ecb3f0187a1de3953592b22f",
+    "kind": "figure",
+    "dimensions": [
+      4650,
+      1500
+    ]
+  },
+  {
+    "path": "results/nb03_tabel_0_eda_distribusi_mentah.csv",
+    "bytes": 607,
+    "sha256": "bf133c731233033ca327980b137dad73c25b91be2a0be810eadd77c6082d6ad8",
+    "kind": "result_csv"
+  },
+  {
+    "path": "results/nb03_tabel_1_statistik_preprocessing_fitur.csv",
+    "bytes": 1918,
+    "sha256": "412ba2454bf6e1c19038bffab6eb381592bc14bf6821f65b5d5bef0cd47ad543",
+    "kind": "result_csv"
+  },
+  {
+    "path": "results/nb03_tabel_1b_perbandingan_transformasi_nonlinear.csv",
+    "bytes": 521,
+    "sha256": "94c2ababd42b0cec5c130321ef9faf6af5aff3cbca7f25ec96471ac623ce195c",
+    "kind": "result_csv"
+  },
+  {
+    "path": "results/nb03_tabel_2_konfigurasi_bobot_imbalance.csv",
+    "bytes": 644,
+    "sha256": "bc457e2f92350ef4cd38339c2dc87b52a54bb672fb0011eb2605c9a433784d8f",
+    "kind": "result_csv"
+  },
+  {
+    "path": "results/nb03_tabel_3_hasil_utama_class_weighted.csv",
+    "bytes": 536,
+    "sha256": "fd69f3189c3152414f357fdc0eba5553e7f372bc0165240f64c19c9f3bd2dd2a",
+    "kind": "result_csv"
+  },
+  {
+    "path": "results/nb03_tabel_4_probabilistik_isotonic.csv",
+    "bytes": 266,
+    "sha256": "a296cb82dd2e13a0cfa2802083590ee254dae59784044af3509b3b5400227fe1",
+    "kind": "result_csv"
+  },
+  {
+    "path": "results/nb03_tabel_5_studi_perbandingan_bobot_imbalance.csv",
+    "bytes": 1045,
+    "sha256": "9bcecab11e79d47d59fef47d453727152ede1de491fa08fd2ff5a3c33dff31a7",
+    "kind": "result_csv"
+  },
+  {
+    "path": "results/nb03_tabel_6_eksperimen_transformasi_nonlinear.csv",
+    "bytes": 788,
+    "sha256": "b59d3279ba2cada1db842c854664097920574c18472d89f88cef9ddc28ab752a",
+    "kind": "result_csv"
+  },
+  {
+    "path": "solarflarenet_nb03_classweight_results.zip",
+    "bytes": 3575687,
+    "sha256": "0f8b373e76d22986d4b18cc0b2fed5810a13b461a3a4bd2f6fdb885921847e44",
+    "kind": "results_archive"
+  },
+  {
+    "path": "src/__init__.py",
+    "bytes": 1367,
+    "sha256": "df19cc2c9711d8bea0e2dd2a9ff07757ff96cf26fb761120762c7d5d06f44996",
+    "kind": "source_code"
+  },
+  {
+    "path": "src/config.py",
+    "bytes": 4092,
+    "sha256": "dc4721abf56d7bbae4921307a49f1a5d39844d78e14940472538809476e31770",
+    "kind": "source_code"
+  },
+  {
+    "path": "src/dataset.py",
+    "bytes": 9003,
+    "sha256": "f092d6f335b04c45bf706ba9c5513b25d3de94be717ddadd34846edae61a1b09",
+    "kind": "source_code"
+  },
+  {
+    "path": "src/metrics.py",
+    "bytes": 4438,
+    "sha256": "2e19dc301020ccbd5db9c9062c54eeefdc295205c612c69f40465e3934336cd1",
+    "kind": "source_code"
+  },
+  {
+    "path": "src/models.py",
+    "bytes": 9169,
+    "sha256": "4087e02d75ebf5009bdea40f716dcb292bbedaf30f86a146a147e7586e396af1",
+    "kind": "source_code"
+  },
+  {
+    "path": "src/trainer.py",
+    "bytes": 8848,
+    "sha256": "a23dce1eea294d1b082a493ae5b68d664958cc7184be40b6c53ce6f1a0a9e1e8",
+    "kind": "source_code"
+  }
+]

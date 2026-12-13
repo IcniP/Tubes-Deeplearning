@@ -1,0 +1,168 @@
+{
+  "repository": "https://github.com/IcniP/Tubes-Deeplearning",
+  "commit": "f2ce154d7800500a0efd5001e653305c73b6c1ea",
+  "scope": "Exact archived-result extracts and unchanged NB03 CSVs for manuscript tables/figures. No training or new predictions.",
+  "stage1_caveat": "Saved outputs are recorded research artifacts, not independently rerun experiments. Archived notebook01 setup cell2 has execution_count5 and ModuleNotFoundError(No module named src); subsequent code cells retain results with null execution_count. This is incomplete execution provenance, not evidence of fabrication or automatic invalidity of the cached values. Notebook03 has 15 ordered code cells execution_count1..15 and no saved errors.",
+  "sources": [
+    {
+      "file": "stage1_dataset_distribution.csv",
+      "sha256": "a6e26cd072788d411d901460df6df7da50904a62bdbaf70c6c94d16b4338f5f9",
+      "stage": "stage1",
+      "source": {
+        "path": "notebooks/arsip/01_SolarFlareNet_Reimplementation_and_Experiments.ipynb",
+        "cell_index_zero_based": 6,
+        "output_index_zero_based": 0,
+        "table_index_zero_based": 0,
+        "execution_count": null
+      },
+      "row_count": 9,
+      "precision_note": "Values extracted directly from saved HTML display tables; typically rounded to four decimals, not full raw predictions."
+    },
+    {
+      "file": "stage1_baseline_deterministic.csv",
+      "sha256": "d02e5520b5d983011772ddf54f32791997bc19d0e340907f3f5229f990a66db4",
+      "stage": "stage1",
+      "source": {
+        "path": "notebooks/arsip/01_SolarFlareNet_Reimplementation_and_Experiments.ipynb",
+        "cell_index_zero_based": 10,
+        "output_index_zero_based": 16,
+        "table_index_zero_based": 0,
+        "execution_count": null
+      },
+      "row_count": 3,
+      "precision_note": "Values extracted directly from saved HTML display tables; typically rounded to four decimals, not full raw predictions."
+    },
+    {
+      "file": "stage1_baseline_probabilistic.csv",
+      "sha256": "e5abeb6e2c0e59e40ba90efa41d4f1d305a339606e492aa1b996929a96497c52",
+      "stage": "stage1",
+      "source": {
+        "path": "notebooks/arsip/01_SolarFlareNet_Reimplementation_and_Experiments.ipynb",
+        "cell_index_zero_based": 10,
+        "output_index_zero_based": 18,
+        "table_index_zero_based": 0,
+        "execution_count": null
+      },
+      "row_count": 3,
+      "precision_note": "Values extracted directly from saved HTML display tables; typically rounded to four decimals, not full raw predictions."
+    },
+    {
+      "file": "stage1_ablation_C.csv",
+      "sha256": "703ba0c9c96043d054da704d5436a3bf7bcb29283b04afa1c6c2c05491d0471f",
+      "stage": "stage1",
+      "source": {
+        "path": "notebooks/arsip/01_SolarFlareNet_Reimplementation_and_Experiments.ipynb",
+        "cell_index_zero_based": 14,
+        "output_index_zero_based": 5,
+        "table_index_zero_based": 0,
+        "execution_count": null
+      },
+      "row_count": 5,
+      "precision_note": "Values extracted directly from saved HTML display tables; typically rounded to four decimals, not full raw predictions."
+    },
+    {
+      "file": "stage1_modification_experiments.csv",
+      "sha256": "1515ad0603a7dc2874f909423eb21d02eaaaedd04f491e15f92af8966c247a0b",
+      "stage": "stage1",
+      "source": {
+        "path": "notebooks/arsip/01_SolarFlareNet_Reimplementation_and_Experiments.ipynb",
+        "cell_index_zero_based": 16,
+        "output_index_zero_based": 12,
+        "table_index_zero_based": 0,
+        "execution_count": null
+      },
+      "row_count": 12,
+      "precision_note": "Values extracted directly from saved HTML display tables; typically rounded to four decimals, not full raw predictions."
+    },
+    {
+      "file": "nb03_tabel_0_eda_distribusi_mentah.csv",
+      "sha256": "bf133c731233033ca327980b137dad73c25b91be2a0be810eadd77c6082d6ad8",
+      "stage": "stage2",
+      "source": {
+        "path": "results/nb03_tabel_0_eda_distribusi_mentah.csv"
+      },
+      "row_count": 9,
+      "precision_note": "Values extracted from committed CSV; preserve source rounding."
+    },
+    {
+      "file": "nb03_tabel_1_statistik_preprocessing_fitur.csv",
+      "sha256": "412ba2454bf6e1c19038bffab6eb381592bc14bf6821f65b5d5bef0cd47ad543",
+      "stage": "stage2",
+      "source": {
+        "path": "results/nb03_tabel_1_statistik_preprocessing_fitur.csv"
+      },
+      "row_count": 15,
+      "precision_note": "Values extracted from committed CSV; preserve source rounding."
+    },
+    {
+      "file": "nb03_tabel_1b_perbandingan_transformasi_nonlinear.csv",
+      "sha256": "94c2ababd42b0cec5c130321ef9faf6af5aff3cbca7f25ec96471ac623ce195c",
+      "stage": "stage2",
+      "source": {
+        "path": "results/nb03_tabel_1b_perbandingan_transformasi_nonlinear.csv"
+      },
+      "row_count": 9,
+      "precision_note": "Values extracted from committed CSV; preserve source rounding."
+    },
+    {
+      "file": "nb03_tabel_2_konfigurasi_bobot_imbalance.csv",
+      "sha256": "bc457e2f92350ef4cd38339c2dc87b52a54bb672fb0011eb2605c9a433784d8f",
+      "stage": "stage2",
+      "source": {
+        "path": "results/nb03_tabel_2_konfigurasi_bobot_imbalance.csv"
+      },
+      "row_count": 12,
+      "precision_note": "Values extracted from committed CSV; preserve source rounding."
+    },
+    {
+      "file": "nb03_tabel_3_hasil_utama_class_weighted.csv",
+      "sha256": "fd69f3189c3152414f357fdc0eba5553e7f372bc0165240f64c19c9f3bd2dd2a",
+      "stage": "stage2",
+      "source": {
+        "path": "results/nb03_tabel_3_hasil_utama_class_weighted.csv"
+      },
+      "row_count": 3,
+      "precision_note": "Values extracted from committed CSV; preserve source rounding."
+    },
+    {
+      "file": "nb03_tabel_4_probabilistik_isotonic.csv",
+      "sha256": "a296cb82dd2e13a0cfa2802083590ee254dae59784044af3509b3b5400227fe1",
+      "stage": "stage2",
+      "source": {
+        "path": "results/nb03_tabel_4_probabilistik_isotonic.csv"
+      },
+      "row_count": 3,
+      "precision_note": "Values extracted from committed CSV; preserve source rounding."
+    },
+    {
+      "file": "nb03_tabel_5_studi_perbandingan_bobot_imbalance.csv",
+      "sha256": "9bcecab11e79d47d59fef47d453727152ede1de491fa08fd2ff5a3c33dff31a7",
+      "stage": "stage2",
+      "source": {
+        "path": "results/nb03_tabel_5_studi_perbandingan_bobot_imbalance.csv"
+      },
+      "row_count": 12,
+      "precision_note": "Values extracted from committed CSV; preserve source rounding."
+    },
+    {
+      "file": "nb03_tabel_6_eksperimen_transformasi_nonlinear.csv",
+      "sha256": "b59d3279ba2cada1db842c854664097920574c18472d89f88cef9ddc28ab752a",
+      "stage": "stage2",
+      "source": {
+        "path": "results/nb03_tabel_6_eksperimen_transformasi_nonlinear.csv"
+      },
+      "row_count": 9,
+      "precision_note": "Values extracted from committed CSV; preserve source rounding."
+    }
+  ],
+  "training_configurations_source": {
+    "path": "notebooks/03_SolarFlareNet_Imbalance_ClassWeight_and_Preprocessing.ipynb",
+    "cells_zero_based": [
+      16,
+      18,
+      21,
+      23
+    ]
+  },
+  "numeric_format": "Tables use decimal comma and fixed display precision matching recorded tables; CSVs preserve source values."
+}

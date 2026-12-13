@@ -1,0 +1,3461 @@
+{
+  "repository": "https://github.com/IcniP/Tubes-Deeplearning",
+  "commit": "f2ce154d7800500a0efd5001e653305c73b6c1ea",
+  "scope": "Read-only research inventory. No model training, notebook execution, or source modification performed.",
+  "interpretation": "Own empirical study of a hybrid solar flare classifier: archived exploratory stage1 outputs plus fully sequenced saved stage2 outputs. SolarFlareNet and Liu2019 are methodological/data references, not reproduction attainment targets.",
+  "indexing": "Notebook cell and output indices are zero-based.",
+  "evidence_caveat": "Saved outputs are recorded research artifacts, not independently rerun experiments. Archived notebook01 setup cell2 has execution_count5 and ModuleNotFoundError(No module named src); subsequent code cells retain results with null execution_count. This is incomplete execution provenance, not evidence of fabrication or automatic invalidity of the cached values. Notebook03 has 15 ordered code cells execution_count1..15 and no saved errors.",
+  "tables": [
+    {
+      "id": "stage1_dataset_distribution",
+      "stage": "stage1",
+      "source": {
+        "path": "notebooks/arsip/01_SolarFlareNet_Reimplementation_and_Experiments.ipynb",
+        "cell_index_zero_based": 6,
+        "output_index_zero_based": 0,
+        "table_index_zero_based": 0,
+        "execution_count": null
+      },
+      "columns": [
+        "Class",
+        "Split",
+        "Samples",
+        "Positive",
+        "Negative",
+        "Pos Ratio (%)",
+        "Unique NOAA AR",
+        "AR Leakage"
+      ],
+      "rows": [
+        {
+          "Class": ">=C",
+          "Split": "Train",
+          "Samples": 84577,
+          "Positive": 18266,
+          "Negative": 66311,
+          "Pos Ratio (%)": 21.6,
+          "Unique NOAA AR": 690,
+          "AR Leakage": 0
+        },
+        {
+          "Class": ">=C",
+          "Split": "Val",
+          "Samples": 26473,
+          "Positive": 7055,
+          "Negative": 19418,
+          "Pos Ratio (%)": 26.65,
+          "Unique NOAA AR": 179,
+          "AR Leakage": 0
+        },
+        {
+          "Class": ">=C",
+          "Split": "Test",
+          "Samples": 44689,
+          "Positive": 8732,
+          "Negative": 35957,
+          "Pos Ratio (%)": 19.54,
+          "Unique NOAA AR": 388,
+          "AR Leakage": 0
+        },
+        {
+          "Class": ">=M",
+          "Split": "Train",
+          "Samples": 84577,
+          "Positive": 2710,
+          "Negative": 81867,
+          "Pos Ratio (%)": 3.2,
+          "Unique NOAA AR": 690,
+          "AR Leakage": 0
+        },
+        {
+          "Class": ">=M",
+          "Split": "Val",
+          "Samples": 26473,
+          "Positive": 1347,
+          "Negative": 25126,
+          "Pos Ratio (%)": 5.09,
+          "Unique NOAA AR": 179,
+          "AR Leakage": 0
+        },
+        {
+          "Class": ">=M",
+          "Split": "Test",
+          "Samples": 44689,
+          "Positive": 1278,
+          "Negative": 43411,
+          "Pos Ratio (%)": 2.86,
+          "Unique NOAA AR": 388,
+          "AR Leakage": 0
+        },
+        {
+          "Class": ">=M5",
+          "Split": "Train",
+          "Samples": 84577,
+          "Positive": 633,
+          "Negative": 83944,
+          "Pos Ratio (%)": 0.75,
+          "Unique NOAA AR": 690,
+          "AR Leakage": 0
+        },
+        {
+          "Class": ">=M5",
+          "Split": "Val",
+          "Samples": 26473,
+          "Positive": 292,
+          "Negative": 26181,
+          "Pos Ratio (%)": 1.1,
+          "Unique NOAA AR": 179,
+          "AR Leakage": 0
+        },
+        {
+          "Class": ">=M5",
+          "Split": "Test",
+          "Samples": 44689,
+          "Positive": 180,
+          "Negative": 44509,
+          "Pos Ratio (%)": 0.4,
+          "Unique NOAA AR": 388,
+          "AR Leakage": 0
+        }
+      ],
+      "row_count": 9,
+      "precision_note": "Values extracted directly from saved HTML display tables; typically rounded to four decimals, not full raw predictions."
+    },
+    {
+      "id": "stage1_baseline_deterministic",
+      "stage": "stage1",
+      "source": {
+        "path": "notebooks/arsip/01_SolarFlareNet_Reimplementation_and_Experiments.ipynb",
+        "cell_index_zero_based": 10,
+        "output_index_zero_based": 16,
+        "table_index_zero_based": 0,
+        "execution_count": null
+      },
+      "columns": [
+        "Class",
+        "Recall",
+        "Precision",
+        "ACC",
+        "BACC",
+        "TSS (Ours)",
+        "TSS (Paper 2023)",
+        "Capaian vs Paper (%)",
+        "Status Tugas Besar",
+        "TSS (Liu 2019)",
+        "Capaian vs Liu2019 (%)",
+        "Train Time (s)"
+      ],
+      "rows": [
+        {
+          "Class": ">=C",
+          "Recall": 0.6446,
+          "Precision": 0.5041,
+          "ACC": 0.8067,
+          "BACC": 0.7453,
+          "TSS (Ours)": 0.4907,
+          "TSS (Paper 2023)": 0.835,
+          "Capaian vs Paper (%)": 58.76,
+          "Status Tugas Besar": "Belum mencapai ambang (<90%)",
+          "TSS (Liu 2019)": 0.612,
+          "Capaian vs Liu2019 (%)": 80.17,
+          "Train Time (s)": 101.0
+        },
+        {
+          "Class": ">=M",
+          "Recall": 0.6737,
+          "Precision": 0.3001,
+          "ACC": 0.9457,
+          "BACC": 0.8137,
+          "TSS (Ours)": 0.6275,
+          "TSS (Paper 2023)": 0.839,
+          "Capaian vs Paper (%)": 74.79,
+          "Status Tugas Besar": "Belum mencapai ambang (<90%)",
+          "TSS (Liu 2019)": 0.792,
+          "Capaian vs Liu2019 (%)": 79.22,
+          "Train Time (s)": 76.9
+        },
+        {
+          "Class": ">=M5",
+          "Recall": 0.5,
+          "Precision": 0.0901,
+          "ACC": 0.9776,
+          "BACC": 0.7398,
+          "TSS (Ours)": 0.4796,
+          "TSS (Paper 2023)": 0.818,
+          "Capaian vs Paper (%)": 58.63,
+          "Status Tugas Besar": "Belum mencapai ambang (<90%)",
+          "TSS (Liu 2019)": 0.881,
+          "Capaian vs Liu2019 (%)": 54.44,
+          "Train Time (s)": 78.6
+        }
+      ],
+      "row_count": 3,
+      "precision_note": "Values extracted directly from saved HTML display tables; typically rounded to four decimals, not full raw predictions."
+    },
+    {
+      "id": "stage1_baseline_probabilistic",
+      "stage": "stage1",
+      "source": {
+        "path": "notebooks/arsip/01_SolarFlareNet_Reimplementation_and_Experiments.ipynb",
+        "cell_index_zero_based": 10,
+        "output_index_zero_based": 18,
+        "table_index_zero_based": 0,
+        "execution_count": null
+      },
+      "columns": [
+        "Class",
+        "BS (Uncal / -C)",
+        "BS (Calibrated)",
+        "BS (Paper)",
+        "BSS (Uncal / -C)",
+        "BSS (Calibrated)",
+        "BSS (Paper)"
+      ],
+      "rows": [
+        {
+          "Class": ">=C",
+          "BS (Uncal / -C)": 0.1432,
+          "BS (Calibrated)": 0.1128,
+          "BS (Paper)": 0.285,
+          "BSS (Uncal / -C)": 0.0891,
+          "BSS (Calibrated)": 0.2823,
+          "BSS (Paper)": 0.409
+        },
+        {
+          "Class": ">=M",
+          "BS (Uncal / -C)": 0.0447,
+          "BS (Calibrated)": 0.0206,
+          "BS (Paper)": 0.244,
+          "BSS (Uncal / -C)": -0.6078,
+          "BSS (Calibrated)": 0.2591,
+          "BSS (Paper)": 0.521
+        },
+        {
+          "Class": ">=M5",
+          "BS (Uncal / -C)": 0.02,
+          "BS (Calibrated)": 0.0041,
+          "BS (Paper)": 0.226,
+          "BSS (Uncal / -C)": -3.9853,
+          "BSS (Calibrated)": -0.0123,
+          "BSS (Paper)": 0.584
+        }
+      ],
+      "row_count": 3,
+      "precision_note": "Values extracted directly from saved HTML display tables; typically rounded to four decimals, not full raw predictions."
+    },
+    {
+      "id": "stage1_ablation_C",
+      "stage": "stage1",
+      "source": {
+        "path": "notebooks/arsip/01_SolarFlareNet_Reimplementation_and_Experiments.ipynb",
+        "cell_index_zero_based": 14,
+        "output_index_zero_based": 5,
+        "table_index_zero_based": 0,
+        "execution_count": null
+      },
+      "columns": [
+        "Variant",
+        "Params",
+        "Recall",
+        "Precision",
+        "ACC",
+        "BACC",
+        "TSS",
+        "BS (Cal)",
+        "BSS (Cal)"
+      ],
+      "rows": [
+        {
+          "Variant": "SolarFlareNet",
+          "Params": 289108,
+          "Recall": 0.6446,
+          "Precision": 0.5041,
+          "ACC": 0.8067,
+          "BACC": 0.7453,
+          "TSS": 0.4907,
+          "BS (Cal)": 0.1128,
+          "BSS (Cal)": 0.2823
+        },
+        {
+          "Variant": "SolarFlareNet-Conv",
+          "Params": 287956,
+          "Recall": 0.632,
+          "Precision": 0.5971,
+          "ACC": 0.8448,
+          "BACC": 0.7642,
+          "TSS": 0.5285,
+          "BS (Cal)": 0.1055,
+          "BSS (Cal)": 0.3289
+        },
+        {
+          "Variant": "SolarFlareNet-L",
+          "Params": 255828,
+          "Recall": 0.744,
+          "Precision": 0.4819,
+          "ACC": 0.7937,
+          "BACC": 0.7749,
+          "TSS": 0.5498,
+          "BS (Cal)": 0.1061,
+          "BSS (Cal)": 0.3254
+        },
+        {
+          "Variant": "SolarFlareNet-ConvL",
+          "Params": 254676,
+          "Recall": 0.6152,
+          "Precision": 0.597,
+          "ACC": 0.8437,
+          "BACC": 0.7572,
+          "TSS": 0.5144,
+          "BS (Cal)": 0.1052,
+          "BSS (Cal)": 0.3309
+        },
+        {
+          "Variant": "SolarFlareNet-T",
+          "Params": 39508,
+          "Recall": 0.7309,
+          "Precision": 0.4896,
+          "ACC": 0.7985,
+          "BACC": 0.7729,
+          "TSS": 0.5458,
+          "BS (Cal)": 0.1059,
+          "BSS (Cal)": 0.3265
+        }
+      ],
+      "row_count": 5,
+      "precision_note": "Values extracted directly from saved HTML display tables; typically rounded to four decimals, not full raw predictions."
+    },
+    {
+      "id": "stage1_modification_experiments",
+      "stage": "stage1",
+      "source": {
+        "path": "notebooks/arsip/01_SolarFlareNet_Reimplementation_and_Experiments.ipynb",
+        "cell_index_zero_based": 16,
+        "output_index_zero_based": 12,
+        "table_index_zero_based": 0,
+        "execution_count": null
+      },
+      "columns": [
+        "Class",
+        "Experiment",
+        "Recall",
+        "Precision",
+        "ACC",
+        "BACC",
+        "TSS",
+        "BS (Cal)",
+        "BSS (Cal)",
+        "Threshold"
+      ],
+      "rows": [
+        {
+          "Class": ">=C",
+          "Experiment": "Baseline (SolarFlareNet + SHARP-9 + CE)",
+          "Recall": 0.6446,
+          "Precision": 0.5041,
+          "ACC": 0.8067,
+          "BACC": 0.7453,
+          "TSS": 0.4907,
+          "BS (Cal)": 0.1128,
+          "BSS (Cal)": 0.2823,
+          "Threshold": 0.5
+        },
+        {
+          "Class": ">=C",
+          "Experiment": "Exp 1: Focal Loss (SHARP-9)",
+          "Recall": 0.7242,
+          "Precision": 0.4769,
+          "ACC": 0.7909,
+          "BACC": 0.7657,
+          "TSS": 0.5313,
+          "BS (Cal)": 0.1108,
+          "BSS (Cal)": 0.295,
+          "Threshold": 0.5
+        },
+        {
+          "Class": ">=C",
+          "Experiment": "Exp 2: Feature Expansion (All-40 + CE)",
+          "Recall": 0.6657,
+          "Precision": 0.5199,
+          "ACC": 0.8145,
+          "BACC": 0.7582,
+          "TSS": 0.5164,
+          "BS (Cal)": 0.1081,
+          "BSS (Cal)": 0.3126,
+          "Threshold": 0.5
+        },
+        {
+          "Class": ">=C",
+          "Experiment": "Exp 3: SolarFlareNet+ (All-40 + Focal + OptThr)",
+          "Recall": 0.6578,
+          "Precision": 0.558,
+          "ACC": 0.8313,
+          "BACC": 0.7656,
+          "TSS": 0.5313,
+          "BS (Cal)": 0.1047,
+          "BSS (Cal)": 0.3343,
+          "Threshold": 0.505
+        },
+        {
+          "Class": ">=M",
+          "Experiment": "Baseline (SolarFlareNet + SHARP-9 + CE)",
+          "Recall": 0.6737,
+          "Precision": 0.3001,
+          "ACC": 0.9457,
+          "BACC": 0.8137,
+          "TSS": 0.6275,
+          "BS (Cal)": 0.0206,
+          "BSS (Cal)": 0.2591,
+          "Threshold": 0.5
+        },
+        {
+          "Class": ">=M",
+          "Experiment": "Exp 1: Focal Loss (SHARP-9)",
+          "Recall": 0.5493,
+          "Precision": 0.2532,
+          "ACC": 0.9408,
+          "BACC": 0.7508,
+          "TSS": 0.5016,
+          "BS (Cal)": 0.0237,
+          "BSS (Cal)": 0.1453,
+          "Threshold": 0.5
+        },
+        {
+          "Class": ">=M",
+          "Experiment": "Exp 2: Feature Expansion (All-40 + CE)",
+          "Recall": 0.4421,
+          "Precision": 0.2565,
+          "ACC": 0.9474,
+          "BACC": 0.7022,
+          "TSS": 0.4044,
+          "BS (Cal)": 0.0251,
+          "BSS (Cal)": 0.0975,
+          "Threshold": 0.5
+        },
+        {
+          "Class": ">=M",
+          "Experiment": "Exp 3: SolarFlareNet+ (All-40 + Focal + OptThr)",
+          "Recall": 0.4757,
+          "Precision": 0.1235,
+          "ACC": 0.8885,
+          "BACC": 0.6882,
+          "TSS": 0.3763,
+          "BS (Cal)": 0.0269,
+          "BSS (Cal)": 0.0325,
+          "Threshold": 0.165
+        },
+        {
+          "Class": ">=M5",
+          "Experiment": "Baseline (SolarFlareNet + SHARP-9 + CE)",
+          "Recall": 0.5,
+          "Precision": 0.0901,
+          "ACC": 0.9776,
+          "BACC": 0.7398,
+          "TSS": 0.4796,
+          "BS (Cal)": 0.0041,
+          "BSS (Cal)": -0.0123,
+          "Threshold": 0.5
+        },
+        {
+          "Class": ">=M5",
+          "Experiment": "Exp 1: Focal Loss (SHARP-9)",
+          "Recall": 0.4222,
+          "Precision": 0.1028,
+          "ACC": 0.9828,
+          "BACC": 0.7037,
+          "TSS": 0.4073,
+          "BS (Cal)": 0.0038,
+          "BSS (Cal)": 0.0651,
+          "Threshold": 0.5
+        },
+        {
+          "Class": ">=M5",
+          "Experiment": "Exp 2: Feature Expansion (All-40 + CE)",
+          "Recall": 0.1722,
+          "Precision": 0.0954,
+          "ACC": 0.9901,
+          "BACC": 0.5828,
+          "TSS": 0.1656,
+          "BS (Cal)": 0.004,
+          "BSS (Cal)": 0.0137,
+          "Threshold": 0.5
+        },
+        {
+          "Class": ">=M5",
+          "Experiment": "Exp 3: SolarFlareNet+ (All-40 + Focal + OptThr)",
+          "Recall": 0.5389,
+          "Precision": 0.0424,
+          "ACC": 0.9491,
+          "BACC": 0.7448,
+          "TSS": 0.4896,
+          "BS (Cal)": 0.0038,
+          "BSS (Cal)": 0.0554,
+          "Threshold": 0.05
+        }
+      ],
+      "row_count": 12,
+      "precision_note": "Values extracted directly from saved HTML display tables; typically rounded to four decimals, not full raw predictions."
+    },
+    {
+      "id": "nb03_tabel_0_eda_distribusi_mentah",
+      "stage": "stage2",
+      "source": {
+        "path": "results/nb03_tabel_0_eda_distribusi_mentah.csv"
+      },
+      "columns": [
+        "Kelas",
+        "Split",
+        "Total Baris",
+        "Positif (Flare)",
+        "Negatif (Non-Flare)",
+        "Proporsi Positif (%)",
+        "Rasio Imbalance (Neg:Pos)",
+        "NOAA AR Unik",
+        "NaN / Inf",
+        "Overlap NOAA AR"
+      ],
+      "rows": [
+        {
+          "Kelas": ">=C",
+          "Split": "Train",
+          "Total Baris": 84577,
+          "Positif (Flare)": 18266,
+          "Negatif (Non-Flare)": 66311,
+          "Proporsi Positif (%)": 21.6,
+          "Rasio Imbalance (Neg:Pos)": 3.63,
+          "NOAA AR Unik": 690,
+          "NaN / Inf": "0 / 0",
+          "Overlap NOAA AR": 0
+        },
+        {
+          "Kelas": ">=C",
+          "Split": "Validation",
+          "Total Baris": 26473,
+          "Positif (Flare)": 7055,
+          "Negatif (Non-Flare)": 19418,
+          "Proporsi Positif (%)": 26.65,
+          "Rasio Imbalance (Neg:Pos)": 2.75,
+          "NOAA AR Unik": 179,
+          "NaN / Inf": "0 / 0",
+          "Overlap NOAA AR": 0
+        },
+        {
+          "Kelas": ">=C",
+          "Split": "Test",
+          "Total Baris": 44689,
+          "Positif (Flare)": 8732,
+          "Negatif (Non-Flare)": 35957,
+          "Proporsi Positif (%)": 19.54,
+          "Rasio Imbalance (Neg:Pos)": 4.12,
+          "NOAA AR Unik": 388,
+          "NaN / Inf": "0 / 0",
+          "Overlap NOAA AR": 0
+        },
+        {
+          "Kelas": ">=M",
+          "Split": "Train",
+          "Total Baris": 84577,
+          "Positif (Flare)": 2710,
+          "Negatif (Non-Flare)": 81867,
+          "Proporsi Positif (%)": 3.2,
+          "Rasio Imbalance (Neg:Pos)": 30.21,
+          "NOAA AR Unik": 690,
+          "NaN / Inf": "0 / 0",
+          "Overlap NOAA AR": 0
+        },
+        {
+          "Kelas": ">=M",
+          "Split": "Validation",
+          "Total Baris": 26473,
+          "Positif (Flare)": 1347,
+          "Negatif (Non-Flare)": 25126,
+          "Proporsi Positif (%)": 5.09,
+          "Rasio Imbalance (Neg:Pos)": 18.65,
+          "NOAA AR Unik": 179,
+          "NaN / Inf": "0 / 0",
+          "Overlap NOAA AR": 0
+        },
+        {
+          "Kelas": ">=M",
+          "Split": "Test",
+          "Total Baris": 44689,
+          "Positif (Flare)": 1278,
+          "Negatif (Non-Flare)": 43411,
+          "Proporsi Positif (%)": 2.86,
+          "Rasio Imbalance (Neg:Pos)": 33.97,
+          "NOAA AR Unik": 388,
+          "NaN / Inf": "0 / 0",
+          "Overlap NOAA AR": 0
+        },
+        {
+          "Kelas": ">=M5",
+          "Split": "Train",
+          "Total Baris": 84577,
+          "Positif (Flare)": 633,
+          "Negatif (Non-Flare)": 83944,
+          "Proporsi Positif (%)": 0.75,
+          "Rasio Imbalance (Neg:Pos)": 132.61,
+          "NOAA AR Unik": 690,
+          "NaN / Inf": "0 / 0",
+          "Overlap NOAA AR": 0
+        },
+        {
+          "Kelas": ">=M5",
+          "Split": "Validation",
+          "Total Baris": 26473,
+          "Positif (Flare)": 292,
+          "Negatif (Non-Flare)": 26181,
+          "Proporsi Positif (%)": 1.1,
+          "Rasio Imbalance (Neg:Pos)": 89.66,
+          "NOAA AR Unik": 179,
+          "NaN / Inf": "0 / 0",
+          "Overlap NOAA AR": 0
+        },
+        {
+          "Kelas": ">=M5",
+          "Split": "Test",
+          "Total Baris": 44689,
+          "Positif (Flare)": 180,
+          "Negatif (Non-Flare)": 44509,
+          "Proporsi Positif (%)": 0.4,
+          "Rasio Imbalance (Neg:Pos)": 247.27,
+          "NOAA AR Unik": 388,
+          "NaN / Inf": "0 / 0",
+          "Overlap NOAA AR": 0
+        }
+      ],
+      "row_count": 9,
+      "csv_text_exact": "Kelas,Split,Total Baris,Positif (Flare),Negatif (Non-Flare),Proporsi Positif (%),Rasio Imbalance (Neg:Pos),NOAA AR Unik,NaN / Inf,Overlap NOAA AR\n>=C,Train,84577,18266,66311,21.6,3.63,690,0 / 0,0\n>=C,Validation,26473,7055,19418,26.65,2.75,179,0 / 0,0\n>=C,Test,44689,8732,35957,19.54,4.12,388,0 / 0,0\n>=M,Train,84577,2710,81867,3.2,30.21,690,0 / 0,0\n>=M,Validation,26473,1347,25126,5.09,18.65,179,0 / 0,0\n>=M,Test,44689,1278,43411,2.86,33.97,388,0 / 0,0\n>=M5,Train,84577,633,83944,0.75,132.61,690,0 / 0,0\n>=M5,Validation,26473,292,26181,1.1,89.66,179,0 / 0,0\n>=M5,Test,44689,180,44509,0.4,247.27,388,0 / 0,0\n",
+      "precision_note": "Values extracted from committed CSV; preserve source rounding."
+    },
+    {
+      "id": "nb03_tabel_1_statistik_preprocessing_fitur",
+      "stage": "stage2",
+      "source": {
+        "path": "results/nb03_tabel_1_statistik_preprocessing_fitur.csv"
+      },
+      "columns": [
+        "Fitur",
+        "Metode",
+        "Raw Min",
+        "Raw Mean",
+        "Raw Std",
+        "Raw Max",
+        "Scaled Min",
+        "Scaled Mean",
+        "Scaled Std",
+        "Scaled Max",
+        "Skew Sesudah"
+      ],
+      "rows": [
+        {
+          "Fitur": "TOTUSJH",
+          "Metode": "minmax",
+          "Raw Min": 0.272,
+          "Raw Mean": 906.1595444624,
+          "Raw Std": 959.3888259877,
+          "Raw Max": 8901.315,
+          "Scaled Min": 0.0,
+          "Scaled Mean": 0.16619882,
+          "Scaled Std": 0.1751043,
+          "Scaled Max": 1.0,
+          "Skew Sesudah": 2.0698368549
+        },
+        {
+          "Fitur": "TOTUSJZ",
+          "Metode": "minmax",
+          "Raw Min": 0.002,
+          "Raw Mean": 107.1435332064,
+          "Raw Std": 189.6983527422,
+          "Raw Max": 2563.098,
+          "Scaled Min": 0.0,
+          "Scaled Mean": 0.08607145,
+          "Scaled Std": 0.1391112,
+          "Scaled Max": 1.0,
+          "Skew Sesudah": 3.5993306637
+        },
+        {
+          "Fitur": "USFLUX",
+          "Metode": "minmax",
+          "Raw Min": 0.068605,
+          "Raw Mean": 602.0933898714,
+          "Raw Std": 592.0118274538,
+          "Raw Max": 4832.481445,
+          "Scaled Min": 0.0,
+          "Scaled Mean": 0.19819179,
+          "Scaled Std": 0.19654669,
+          "Scaled Max": 1.0,
+          "Skew Sesudah": 1.7457171679
+        },
+        {
+          "Fitur": "MEANALP",
+          "Metode": "minmax",
+          "Raw Min": 138970000.0,
+          "Raw Mean": 18534013505.20827,
+          "Raw Std": 18697300548.27611,
+          "Raw Max": 167950000000.0,
+          "Scaled Min": 0.0,
+          "Scaled Mean": 0.18915994,
+          "Scaled Std": 0.19159548,
+          "Scaled Max": 1.0,
+          "Skew Sesudah": 1.8372422457
+        },
+        {
+          "Fitur": "R_VALUE",
+          "Metode": "minmax",
+          "Raw Min": 0.026,
+          "Raw Mean": 23.4399238564,
+          "Raw Std": 15.5384420304,
+          "Raw Max": 76.687,
+          "Scaled Min": 0.0,
+          "Scaled Mean": 0.3608455,
+          "Scaled Std": 0.2454257,
+          "Scaled Max": 1.0,
+          "Skew Sesudah": 0.4317648709
+        },
+        {
+          "Fitur": "TOTPOT",
+          "Metode": "minmax",
+          "Raw Min": 9951892000.0,
+          "Raw Mean": 18729006607259.92,
+          "Raw Std": 19014200776206.973,
+          "Raw Max": 211912100000000.0,
+          "Scaled Min": 0.0,
+          "Scaled Mean": 0.18445513,
+          "Scaled Std": 0.18719277,
+          "Scaled Max": 1.0,
+          "Skew Sesudah": 1.8746445179
+        },
+        {
+          "Fitur": "SAVNCPP",
+          "Metode": "minmax",
+          "Raw Min": 3.300907e+18,
+          "Raw Mean": 1.303264075e+22,
+          "Raw Std": 1.315259267e+22,
+          "Raw Max": 1.163147e+23,
+          "Scaled Min": 0.0,
+          "Scaled Mean": 0.1841444,
+          "Scaled Std": 0.18449776,
+          "Scaled Max": 1.0,
+          "Skew Sesudah": 1.8319578171
+        },
+        {
+          "Fitur": "AREA_ACR",
+          "Metode": "minmax",
+          "Raw Min": 564.0048,
+          "Raw Mean": 5974.3517894368,
+          "Raw Std": 3996.7991984426,
+          "Raw Max": 28047.57,
+          "Scaled Min": 0.0,
+          "Scaled Mean": 0.250715,
+          "Scaled Std": 0.20575954,
+          "Scaled Max": 1.0,
+          "Skew Sesudah": 1.1218442917
+        },
+        {
+          "Fitur": "ABSNJZH",
+          "Metode": "minmax",
+          "Raw Min": 75293570.0,
+          "Raw Mean": 4858154549604.698,
+          "Raw Std": 7538660990854.195,
+          "Raw Max": 99799830000000.0,
+          "Scaled Min": 0.0,
+          "Scaled Mean": 0.09271501,
+          "Scaled Std": 0.13365482,
+          "Scaled Max": 1.0,
+          "Skew Sesudah": 3.633036375
+        },
+        {
+          "Fitur": "Cdec",
+          "Metode": "minmax",
+          "Raw Min": 0.0,
+          "Raw Mean": 0.2417064095,
+          "Raw Std": 0.6699989689,
+          "Raw Max": 9.2748171819,
+          "Scaled Min": 0.0,
+          "Scaled Mean": 0.054041322,
+          "Scaled Std": 0.14264444,
+          "Scaled Max": 1.0,
+          "Skew Sesudah": 3.9326241016
+        },
+        {
+          "Fitur": "Chis1d",
+          "Metode": "minmax",
+          "Raw Min": 0.0,
+          "Raw Mean": 0.4779904702,
+          "Raw Std": 1.3577797953,
+          "Raw Max": 17.0,
+          "Scaled Min": 0.0,
+          "Scaled Mean": 0.051780567,
+          "Scaled Std": 0.14018661,
+          "Scaled Max": 1.0,
+          "Skew Sesudah": 3.9573385715
+        },
+        {
+          "Fitur": "TOTBSQ",
+          "Metode": "minmax",
+          "Raw Min": 4.608921e+19,
+          "Raw Mean": 1.938653248e+23,
+          "Raw Std": 2.702284126e+23,
+          "Raw Max": 2.608484e+24,
+          "Scaled Min": 0.0,
+          "Scaled Mean": 0.122260265,
+          "Scaled Std": 0.16499971,
+          "Scaled Max": 1.0,
+          "Skew Sesudah": 2.5875620842
+        },
+        {
+          "Fitur": "Chis",
+          "Metode": "minmax",
+          "Raw Min": 0.0,
+          "Raw Mean": 2.9965711718,
+          "Raw Std": 6.4991347823,
+          "Raw Max": 82.0,
+          "Scaled Min": 0.0,
+          "Scaled Mean": 0.081350915,
+          "Scaled Std": 0.16618958,
+          "Scaled Max": 1.0,
+          "Skew Sesudah": 3.2482511997
+        },
+        {
+          "Fitur": "Edec",
+          "Metode": "minmax",
+          "Raw Min": 0.0,
+          "Raw Mean": 0.0172340846,
+          "Raw Std": 0.1020557892,
+          "Raw Max": 5.4788440973,
+          "Scaled Min": 0.0,
+          "Scaled Mean": 0.023132956,
+          "Scaled Std": 0.09840198,
+          "Scaled Max": 1.0,
+          "Skew Sesudah": 7.5390744209
+        },
+        {
+          "Fitur": "Xmax1d",
+          "Metode": "minmax",
+          "Raw Min": 0.0,
+          "Raw Mean": 2.1367e-06,
+          "Raw Std": 1.50478e-05,
+          "Raw Max": 0.00054,
+          "Scaled Min": 0.0,
+          "Scaled Mean": 0.0202852,
+          "Scaled Std": 0.093289174,
+          "Scaled Max": 1.0,
+          "Skew Sesudah": 8.1787862778
+        }
+      ],
+      "row_count": 15,
+      "csv_text_exact": "Fitur,Metode,Raw Min,Raw Mean,Raw Std,Raw Max,Scaled Min,Scaled Mean,Scaled Std,Scaled Max,Skew Sesudah\nTOTUSJH,minmax,0.272,906.1595444624425,959.3888259876509,8901.315,0.0,0.16619882,0.1751043,1.0,2.0698368549346924\nTOTUSJZ,minmax,0.002,107.14353320642726,189.6983527422412,2563.098,0.0,0.08607145,0.1391112,1.0,3.5993306636810303\nUSFLUX,minmax,0.068605,602.0933898714308,592.0118274538104,4832.481445,0.0,0.19819179,0.19654669,1.0,1.745717167854309\nMEANALP,minmax,138970000.0,18534013505.20827,18697300548.27611,167950000000.0,0.0,0.18915994,0.19159548,1.0,1.8372422456741333\nR_VALUE,minmax,0.026,23.43992385636757,15.538442030367548,76.687,0.0,0.3608455,0.2454257,1.0,0.4317648708820343\nTOTPOT,minmax,9951892000.0,18729006607259.918,19014200776206.973,211912100000000.0,0.0,0.18445513,0.18719277,1.0,1.8746445178985596\nSAVNCPP,minmax,3.300907e+18,1.3032640750541366e+22,1.3152592673284525e+22,1.163147e+23,0.0,0.1841444,0.18449776,1.0,1.8319578170776367\nAREA_ACR,minmax,564.0048,5974.351789436844,3996.799198442587,28047.57,0.0,0.250715,0.20575954,1.0,1.1218442916870117\nABSNJZH,minmax,75293570.0,4858154549604.698,7538660990854.195,99799830000000.0,0.0,0.09271501,0.13365482,1.0,3.6330363750457764\nCdec,minmax,0.0,0.24170640951063438,0.6699989689053204,9.274817181856848,0.0,0.054041322,0.14264444,1.0,3.932624101638794\nChis1d,minmax,0.0,0.4779904702224009,1.3577797953090551,17.0,0.0,0.051780567,0.14018661,1.0,3.957338571548462\nTOTBSQ,minmax,4.608921e+19,1.9386532480391643e+23,2.7022841255278992e+23,2.608484e+24,0.0,0.122260265,0.16499971,1.0,2.587562084197998\nChis,minmax,0.0,2.9965711718315853,6.499134782347041,82.0,0.0,0.081350915,0.16618958,1.0,3.24825119972229\nEdec,minmax,0.0,0.017234084633639388,0.10205578923793332,5.47884409728124,0.0,0.023132956,0.09840198,1.0,7.539074420928955\nXmax1d,minmax,0.0,2.1367459238326673e-06,1.504783631332939e-05,0.00054,0.0,0.0202852,0.093289174,1.0,8.178786277770996\n",
+      "precision_note": "Values extracted from committed CSV; preserve source rounding."
+    },
+    {
+      "id": "nb03_tabel_1b_perbandingan_transformasi_nonlinear",
+      "stage": "stage2",
+      "source": {
+        "path": "results/nb03_tabel_1b_perbandingan_transformasi_nonlinear.csv"
+      },
+      "columns": [
+        "Parameter SHARP",
+        "Skew (Min-Max)",
+        "Skew (Signed Log1p)",
+        "Skew (Yeo-Johnson)",
+        "Outlier Boxplot Min-Max (%)",
+        "Outlier Boxplot Log1p (%)",
+        "Outlier Boxplot Yeo-Johnson (%)"
+      ],
+      "rows": [
+        {
+          "Parameter SHARP": "TOTUSJH",
+          "Skew (Min-Max)": 2.07,
+          "Skew (Signed Log1p)": 0.788,
+          "Skew (Yeo-Johnson)": -0.008,
+          "Outlier Boxplot Min-Max (%)": 7.1,
+          "Outlier Boxplot Log1p (%)": 1.13,
+          "Outlier Boxplot Yeo-Johnson (%)": 0.52
+        },
+        {
+          "Parameter SHARP": "TOTUSJZ",
+          "Skew (Min-Max)": 3.599,
+          "Skew (Signed Log1p)": 1.142,
+          "Skew (Yeo-Johnson)": -0.005,
+          "Outlier Boxplot Min-Max (%)": 9.89,
+          "Outlier Boxplot Log1p (%)": 2.4,
+          "Outlier Boxplot Yeo-Johnson (%)": 0.29
+        },
+        {
+          "Parameter SHARP": "USFLUX",
+          "Skew (Min-Max)": 1.746,
+          "Skew (Signed Log1p)": 0.693,
+          "Skew (Yeo-Johnson)": -0.018,
+          "Outlier Boxplot Min-Max (%)": 5.98,
+          "Outlier Boxplot Log1p (%)": 0.38,
+          "Outlier Boxplot Yeo-Johnson (%)": 0.2
+        },
+        {
+          "Parameter SHARP": "MEANALP",
+          "Skew (Min-Max)": 1.837,
+          "Skew (Signed Log1p)": 0.729,
+          "Skew (Yeo-Johnson)": -0.017,
+          "Outlier Boxplot Min-Max (%)": 6.29,
+          "Outlier Boxplot Log1p (%)": 0.68,
+          "Outlier Boxplot Yeo-Johnson (%)": 0.27
+        },
+        {
+          "Parameter SHARP": "R_VALUE",
+          "Skew (Min-Max)": 0.432,
+          "Skew (Signed Log1p)": -0.063,
+          "Skew (Yeo-Johnson)": -0.138,
+          "Outlier Boxplot Min-Max (%)": 0.0,
+          "Outlier Boxplot Log1p (%)": 0.0,
+          "Outlier Boxplot Yeo-Johnson (%)": 0.0
+        },
+        {
+          "Parameter SHARP": "TOTPOT",
+          "Skew (Min-Max)": 1.875,
+          "Skew (Signed Log1p)": 0.725,
+          "Skew (Yeo-Johnson)": -0.014,
+          "Outlier Boxplot Min-Max (%)": 6.65,
+          "Outlier Boxplot Log1p (%)": 0.76,
+          "Outlier Boxplot Yeo-Johnson (%)": 0.39
+        },
+        {
+          "Parameter SHARP": "SAVNCPP",
+          "Skew (Min-Max)": 1.832,
+          "Skew (Signed Log1p)": 0.678,
+          "Skew (Yeo-Johnson)": -0.019,
+          "Outlier Boxplot Min-Max (%)": 6.32,
+          "Outlier Boxplot Log1p (%)": 0.66,
+          "Outlier Boxplot Yeo-Johnson (%)": 0.37
+        },
+        {
+          "Parameter SHARP": "AREA_ACR",
+          "Skew (Min-Max)": 1.122,
+          "Skew (Signed Log1p)": 0.468,
+          "Skew (Yeo-Johnson)": -0.01,
+          "Outlier Boxplot Min-Max (%)": 1.98,
+          "Outlier Boxplot Log1p (%)": 0.0,
+          "Outlier Boxplot Yeo-Johnson (%)": 0.0
+        },
+        {
+          "Parameter SHARP": "ABSNJZH",
+          "Skew (Min-Max)": 3.633,
+          "Skew (Signed Log1p)": 1.25,
+          "Skew (Yeo-Johnson)": 0.003,
+          "Outlier Boxplot Min-Max (%)": 9.5,
+          "Outlier Boxplot Log1p (%)": 3.28,
+          "Outlier Boxplot Yeo-Johnson (%)": 1.38
+        }
+      ],
+      "row_count": 9,
+      "csv_text_exact": "Parameter SHARP,Skew (Min-Max),Skew (Signed Log1p),Skew (Yeo-Johnson),Outlier Boxplot Min-Max (%),Outlier Boxplot Log1p (%),Outlier Boxplot Yeo-Johnson (%)\nTOTUSJH,2.07,0.788,-0.008,7.1,1.13,0.52\nTOTUSJZ,3.599,1.142,-0.005,9.89,2.4,0.29\nUSFLUX,1.746,0.693,-0.018,5.98,0.38,0.2\nMEANALP,1.837,0.729,-0.017,6.29,0.68,0.27\nR_VALUE,0.432,-0.063,-0.138,0.0,0.0,0.0\nTOTPOT,1.875,0.725,-0.014,6.65,0.76,0.39\nSAVNCPP,1.832,0.678,-0.019,6.32,0.66,0.37\nAREA_ACR,1.122,0.468,-0.01,1.98,0.0,0.0\nABSNJZH,3.633,1.25,0.003,9.5,3.28,1.38\n",
+      "precision_note": "Values extracted from committed CSV; preserve source rounding."
+    },
+    {
+      "id": "nb03_tabel_2_konfigurasi_bobot_imbalance",
+      "stage": "stage2",
+      "source": {
+        "path": "results/nb03_tabel_2_konfigurasi_bobot_imbalance.csv"
+      },
+      "columns": [
+        "Kelas",
+        "Skema Bobot",
+        "Train Negatif",
+        "Train Positif",
+        "Rasio Neg:Pos",
+        "Bobot Negatif (w_0)",
+        "Bobot Positif (w_1)"
+      ],
+      "rows": [
+        {
+          "Kelas": ">=C",
+          "Skema Bobot": "unweighted",
+          "Train Negatif": 66311,
+          "Train Positif": 18266,
+          "Rasio Neg:Pos": 3.63,
+          "Bobot Negatif (w_0)": 1.0,
+          "Bobot Positif (w_1)": 1.0
+        },
+        {
+          "Kelas": ">=C",
+          "Skema Bobot": "power_balanced",
+          "Train Negatif": 66311,
+          "Train Positif": 18266,
+          "Rasio Neg:Pos": 3.63,
+          "Bobot Negatif (w_0)": 1.0,
+          "Bobot Positif (w_1)": 2.312
+        },
+        {
+          "Kelas": ">=C",
+          "Skema Bobot": "effective_number",
+          "Train Negatif": 66311,
+          "Train Positif": 18266,
+          "Rasio Neg:Pos": 3.63,
+          "Bobot Negatif (w_0)": 1.0,
+          "Bobot Positif (w_1)": 1.0
+        },
+        {
+          "Kelas": ">=C",
+          "Skema Bobot": "inverse_balanced",
+          "Train Negatif": 66311,
+          "Train Positif": 18266,
+          "Rasio Neg:Pos": 3.63,
+          "Bobot Negatif (w_0)": 1.0,
+          "Bobot Positif (w_1)": 3.63
+        },
+        {
+          "Kelas": ">=M",
+          "Skema Bobot": "unweighted",
+          "Train Negatif": 81867,
+          "Train Positif": 2710,
+          "Rasio Neg:Pos": 30.21,
+          "Bobot Negatif (w_0)": 1.0,
+          "Bobot Positif (w_1)": 1.0
+        },
+        {
+          "Kelas": ">=M",
+          "Skema Bobot": "power_balanced",
+          "Train Negatif": 81867,
+          "Train Positif": 2710,
+          "Rasio Neg:Pos": 30.21,
+          "Bobot Negatif (w_0)": 1.0,
+          "Bobot Positif (w_1)": 9.164
+        },
+        {
+          "Kelas": ">=M",
+          "Skema Bobot": "effective_number",
+          "Train Negatif": 81867,
+          "Train Positif": 2710,
+          "Rasio Neg:Pos": 30.21,
+          "Bobot Negatif (w_0)": 1.0,
+          "Bobot Positif (w_1)": 1.347
+        },
+        {
+          "Kelas": ">=M",
+          "Skema Bobot": "inverse_balanced",
+          "Train Negatif": 81867,
+          "Train Positif": 2710,
+          "Rasio Neg:Pos": 30.21,
+          "Bobot Negatif (w_0)": 1.0,
+          "Bobot Positif (w_1)": 20.0
+        },
+        {
+          "Kelas": ">=M5",
+          "Skema Bobot": "unweighted",
+          "Train Negatif": 83944,
+          "Train Positif": 633,
+          "Rasio Neg:Pos": 132.61,
+          "Bobot Negatif (w_0)": 1.0,
+          "Bobot Positif (w_1)": 1.0
+        },
+        {
+          "Kelas": ">=M5",
+          "Skema Bobot": "power_balanced",
+          "Train Negatif": 83944,
+          "Train Positif": 633,
+          "Rasio Neg:Pos": 132.61,
+          "Bobot Negatif (w_0)": 1.0,
+          "Bobot Positif (w_1)": 20.0
+        },
+        {
+          "Kelas": ">=M5",
+          "Skema Bobot": "effective_number",
+          "Train Negatif": 83944,
+          "Train Positif": 633,
+          "Rasio Neg:Pos": 132.61,
+          "Bobot Negatif (w_0)": 1.0,
+          "Bobot Positif (w_1)": 3.685
+        },
+        {
+          "Kelas": ">=M5",
+          "Skema Bobot": "inverse_balanced",
+          "Train Negatif": 83944,
+          "Train Positif": 633,
+          "Rasio Neg:Pos": 132.61,
+          "Bobot Negatif (w_0)": 1.0,
+          "Bobot Positif (w_1)": 20.0
+        }
+      ],
+      "row_count": 12,
+      "csv_text_exact": "Kelas,Skema Bobot,Train Negatif,Train Positif,Rasio Neg:Pos,Bobot Negatif (w_0),Bobot Positif (w_1)\n>=C,unweighted,66311,18266,3.63,1.0,1.0\n>=C,power_balanced,66311,18266,3.63,1.0,2.312\n>=C,effective_number,66311,18266,3.63,1.0,1.0\n>=C,inverse_balanced,66311,18266,3.63,1.0,3.63\n>=M,unweighted,81867,2710,30.21,1.0,1.0\n>=M,power_balanced,81867,2710,30.21,1.0,9.164\n>=M,effective_number,81867,2710,30.21,1.0,1.347\n>=M,inverse_balanced,81867,2710,30.21,1.0,20.0\n>=M5,unweighted,83944,633,132.61,1.0,1.0\n>=M5,power_balanced,83944,633,132.61,1.0,20.0\n>=M5,effective_number,83944,633,132.61,1.0,3.685\n>=M5,inverse_balanced,83944,633,132.61,1.0,20.0\n",
+      "precision_note": "Values extracted from committed CSV; preserve source rounding."
+    },
+    {
+      "id": "nb03_tabel_3_hasil_utama_class_weighted",
+      "stage": "stage2",
+      "source": {
+        "path": "results/nb03_tabel_3_hasil_utama_class_weighted.csv"
+      },
+      "columns": [
+        "Kelas",
+        "Bobot [w0, w1]",
+        "ACC (%)",
+        "Target ACC Paper (%)",
+        "Capaian ACC (%)",
+        "BACC (%)",
+        "Capaian BACC (%)",
+        "Recall (%)",
+        "Precision (%)",
+        "TSS (Kita)",
+        "TSS (Paper 2023)",
+        "Capaian TSS vs 2023 (%)",
+        "TSS (Liu 2019 NJIT)",
+        "Capaian TSS vs Liu2019 (%)",
+        "Best Epoch",
+        "Threshold"
+      ],
+      "rows": [
+        {
+          "Kelas": ">=C",
+          "Bobot [w0, w1]": "[1.00, 2.31]",
+          "ACC (%)": 81.37,
+          "Target ACC Paper (%)": 91.5,
+          "Capaian ACC (%)": 88.93,
+          "BACC (%)": 80.46,
+          "Capaian BACC (%)": 87.74,
+          "Recall (%)": 78.95,
+          "Precision (%)": 51.52,
+          "TSS (Kita)": 0.6091,
+          "TSS (Paper 2023)": 0.835,
+          "Capaian TSS vs 2023 (%)": 72.95,
+          "TSS (Liu 2019 NJIT)": 0.612,
+          "Capaian TSS vs Liu2019 (%)": 99.53,
+          "Best Epoch": 3,
+          "Threshold": 0.265
+        },
+        {
+          "Kelas": ">=M",
+          "Bobot [w0, w1]": "[1.00, 4.06]",
+          "ACC (%)": 90.36,
+          "Target ACC Paper (%)": 92.8,
+          "Capaian ACC (%)": 97.37,
+          "BACC (%)": 85.62,
+          "Capaian BACC (%)": 93.17,
+          "Recall (%)": 80.59,
+          "Precision (%)": 20.23,
+          "TSS (Kita)": 0.7124,
+          "TSS (Paper 2023)": 0.839,
+          "Capaian TSS vs 2023 (%)": 84.91,
+          "TSS (Liu 2019 NJIT)": 0.792,
+          "Capaian TSS vs Liu2019 (%)": 89.95,
+          "Best Epoch": 23,
+          "Threshold": 0.06
+        },
+        {
+          "Kelas": ">=M5",
+          "Bobot [w0, w1]": "[1.00, 10.62]",
+          "ACC (%)": 98.08,
+          "Target ACC Paper (%)": 96.4,
+          "Capaian ACC (%)": 101.74,
+          "BACC (%)": 79.12,
+          "Capaian BACC (%)": 85.44,
+          "Recall (%)": 60.0,
+          "Precision (%)": 12.08,
+          "TSS (Kita)": 0.5823,
+          "TSS (Paper 2023)": 0.818,
+          "Capaian TSS vs 2023 (%)": 71.19,
+          "TSS (Liu 2019 NJIT)": 0.881,
+          "Capaian TSS vs Liu2019 (%)": 66.1,
+          "Best Epoch": 4,
+          "Threshold": 0.05
+        }
+      ],
+      "row_count": 3,
+      "csv_text_exact": "Kelas,\"Bobot [w0, w1]\",ACC (%),Target ACC Paper (%),Capaian ACC (%),BACC (%),Capaian BACC (%),Recall (%),Precision (%),TSS (Kita),TSS (Paper 2023),Capaian TSS vs 2023 (%),TSS (Liu 2019 NJIT),Capaian TSS vs Liu2019 (%),Best Epoch,Threshold\n>=C,\"[1.00, 2.31]\",81.37,91.5,88.93,80.46,87.74,78.95,51.52,0.6091,0.835,72.95,0.612,99.53,3,0.265\n>=M,\"[1.00, 4.06]\",90.36,92.8,97.37,85.62,93.17,80.59,20.23,0.7124,0.839,84.91,0.792,89.95,23,0.06\n>=M5,\"[1.00, 10.62]\",98.08,96.4,101.74,79.12,85.44,60.0,12.08,0.5823,0.818,71.19,0.881,66.1,4,0.05\n",
+      "precision_note": "Values extracted from committed CSV; preserve source rounding."
+    },
+    {
+      "id": "nb03_tabel_4_probabilistik_isotonic",
+      "stage": "stage2",
+      "source": {
+        "path": "results/nb03_tabel_4_probabilistik_isotonic.csv"
+      },
+      "columns": [
+        "Kelas",
+        "BS (Sebelum Kalibrasi)",
+        "BS (Sesudah Isotonic)",
+        "BS (Paper 2023)",
+        "BSS (Sebelum Kalibrasi)",
+        "BSS (Sesudah Isotonic)",
+        "BSS (Paper 2023)"
+      ],
+      "rows": [
+        {
+          "Kelas": ">=C",
+          "BS (Sebelum Kalibrasi)": 0.1356,
+          "BS (Sesudah Isotonic)": 0.0959,
+          "BS (Paper 2023)": 0.285,
+          "BSS (Sebelum Kalibrasi)": 0.1378,
+          "BSS (Sesudah Isotonic)": 0.3897,
+          "BSS (Paper 2023)": 0.409
+        },
+        {
+          "Kelas": ">=M",
+          "BS (Sebelum Kalibrasi)": 0.0561,
+          "BS (Sesudah Isotonic)": 0.0208,
+          "BS (Paper 2023)": 0.244,
+          "BSS (Sebelum Kalibrasi)": -1.0206,
+          "BSS (Sesudah Isotonic)": 0.2528,
+          "BSS (Paper 2023)": 0.521
+        },
+        {
+          "Kelas": ">=M5",
+          "BS (Sebelum Kalibrasi)": 0.0165,
+          "BS (Sesudah Isotonic)": 0.0036,
+          "BS (Paper 2023)": 0.226,
+          "BSS (Sebelum Kalibrasi)": -3.1065,
+          "BSS (Sesudah Isotonic)": 0.1001,
+          "BSS (Paper 2023)": 0.584
+        }
+      ],
+      "row_count": 3,
+      "csv_text_exact": "Kelas,BS (Sebelum Kalibrasi),BS (Sesudah Isotonic),BS (Paper 2023),BSS (Sebelum Kalibrasi),BSS (Sesudah Isotonic),BSS (Paper 2023)\n>=C,0.1356,0.0959,0.285,0.1378,0.3897,0.409\n>=M,0.0561,0.0208,0.244,-1.0206,0.2528,0.521\n>=M5,0.0165,0.0036,0.226,-3.1065,0.1001,0.584\n",
+      "precision_note": "Values extracted from committed CSV; preserve source rounding."
+    },
+    {
+      "id": "nb03_tabel_5_studi_perbandingan_bobot_imbalance",
+      "stage": "stage2",
+      "source": {
+        "path": "results/nb03_tabel_5_studi_perbandingan_bobot_imbalance.csv"
+      },
+      "columns": [
+        "Kelas",
+        "Konfigurasi Bobot",
+        "w_pos",
+        "ACC (%)",
+        "BACC (%)",
+        "Recall (%)",
+        "Precision (%)",
+        "TSS",
+        "BSS (Cal)"
+      ],
+      "rows": [
+        {
+          "Kelas": ">=C",
+          "Konfigurasi Bobot": "1. Tanpa Bobot (Unweighted CE)",
+          "w_pos": 1.0,
+          "ACC (%)": 81.68,
+          "BACC (%)": 74.35,
+          "Recall (%)": 62.33,
+          "Precision (%)": 52.63,
+          "TSS": 0.4871,
+          "BSS (Cal)": 0.2839
+        },
+        {
+          "Kelas": ">=C",
+          "Konfigurasi Bobot": "2. Inverse-Balanced Weight (CE)",
+          "w_pos": 3.63,
+          "ACC (%)": 83.08,
+          "BACC (%)": 80.37,
+          "Recall (%)": 75.92,
+          "Precision (%)": 54.85,
+          "TSS": 0.6074,
+          "BSS (Cal)": 0.3892
+        },
+        {
+          "Kelas": ">=C",
+          "Konfigurasi Bobot": "3. Power-Balanced Weight (CE)",
+          "w_pos": 2.31,
+          "ACC (%)": 80.91,
+          "BACC (%)": 80.36,
+          "Recall (%)": 79.45,
+          "Precision (%)": 50.74,
+          "TSS": 0.6072,
+          "BSS (Cal)": 0.3906
+        },
+        {
+          "Kelas": ">=C",
+          "Konfigurasi Bobot": "4. Power-Balanced Focal + GWN (Utama)",
+          "w_pos": 2.31,
+          "ACC (%)": 81.37,
+          "BACC (%)": 80.46,
+          "Recall (%)": 78.95,
+          "Precision (%)": 51.52,
+          "TSS": 0.6091,
+          "BSS (Cal)": 0.3897
+        },
+        {
+          "Kelas": ">=M",
+          "Konfigurasi Bobot": "1. Tanpa Bobot (Unweighted CE)",
+          "w_pos": 1.0,
+          "ACC (%)": 87.11,
+          "BACC (%)": 84.71,
+          "Recall (%)": 82.16,
+          "Precision (%)": 15.95,
+          "TSS": 0.6942,
+          "BSS (Cal)": 0.2863
+        },
+        {
+          "Kelas": ">=M",
+          "Konfigurasi Bobot": "2. Inverse-Balanced Weight (CE)",
+          "w_pos": 15.0,
+          "ACC (%)": 90.15,
+          "BACC (%)": 88.17,
+          "Recall (%)": 86.07,
+          "Precision (%)": 20.65,
+          "TSS": 0.7634,
+          "BSS (Cal)": 0.2894
+        },
+        {
+          "Kelas": ">=M",
+          "Konfigurasi Bobot": "3. Power-Balanced Weight (CE)",
+          "w_pos": 9.16,
+          "ACC (%)": 90.78,
+          "BACC (%)": 86.75,
+          "Recall (%)": 82.47,
+          "Precision (%)": 21.28,
+          "TSS": 0.7349,
+          "BSS (Cal)": 0.3079
+        },
+        {
+          "Kelas": ">=M",
+          "Konfigurasi Bobot": "4. Power-Balanced Focal + GWN (Utama)",
+          "w_pos": 4.06,
+          "ACC (%)": 90.36,
+          "BACC (%)": 85.62,
+          "Recall (%)": 80.59,
+          "Precision (%)": 20.23,
+          "TSS": 0.7124,
+          "BSS (Cal)": 0.2528
+        },
+        {
+          "Kelas": ">=M5",
+          "Konfigurasi Bobot": "1. Tanpa Bobot (Unweighted CE)",
+          "w_pos": 1.0,
+          "ACC (%)": 98.47,
+          "BACC (%)": 75.72,
+          "Recall (%)": 52.78,
+          "Precision (%)": 13.69,
+          "TSS": 0.5143,
+          "BSS (Cal)": -0.0131
+        },
+        {
+          "Kelas": ">=M5",
+          "Konfigurasi Bobot": "2. Inverse-Balanced Weight (CE)",
+          "w_pos": 15.0,
+          "ACC (%)": 98.74,
+          "BACC (%)": 68.66,
+          "Recall (%)": 38.33,
+          "Precision (%)": 13.24,
+          "TSS": 0.3732,
+          "BSS (Cal)": 0.0731
+        },
+        {
+          "Kelas": ">=M5",
+          "Konfigurasi Bobot": "3. Power-Balanced Weight (CE)",
+          "w_pos": 15.0,
+          "ACC (%)": 98.74,
+          "BACC (%)": 68.66,
+          "Recall (%)": 38.33,
+          "Precision (%)": 13.24,
+          "TSS": 0.3732,
+          "BSS (Cal)": 0.0731
+        },
+        {
+          "Kelas": ">=M5",
+          "Konfigurasi Bobot": "4. Power-Balanced Focal + GWN (Utama)",
+          "w_pos": 10.62,
+          "ACC (%)": 98.08,
+          "BACC (%)": 79.12,
+          "Recall (%)": 60.0,
+          "Precision (%)": 12.08,
+          "TSS": 0.5823,
+          "BSS (Cal)": 0.1001
+        }
+      ],
+      "row_count": 12,
+      "csv_text_exact": "Kelas,Konfigurasi Bobot,w_pos,ACC (%),BACC (%),Recall (%),Precision (%),TSS,BSS (Cal)\n>=C,1. Tanpa Bobot (Unweighted CE),1.0,81.68,74.35,62.33,52.63,0.4871,0.2839\n>=C,2. Inverse-Balanced Weight (CE),3.63,83.08,80.37,75.92,54.85,0.6074,0.3892\n>=C,3. Power-Balanced Weight (CE),2.31,80.91,80.36,79.45,50.74,0.6072,0.3906\n>=C,4. Power-Balanced Focal + GWN (Utama),2.31,81.37,80.46,78.95,51.52,0.6091,0.3897\n>=M,1. Tanpa Bobot (Unweighted CE),1.0,87.11,84.71,82.16,15.95,0.6942,0.2863\n>=M,2. Inverse-Balanced Weight (CE),15.0,90.15,88.17,86.07,20.65,0.7634,0.2894\n>=M,3. Power-Balanced Weight (CE),9.16,90.78,86.75,82.47,21.28,0.7349,0.3079\n>=M,4. Power-Balanced Focal + GWN (Utama),4.06,90.36,85.62,80.59,20.23,0.7124,0.2528\n>=M5,1. Tanpa Bobot (Unweighted CE),1.0,98.47,75.72,52.78,13.69,0.5143,-0.0131\n>=M5,2. Inverse-Balanced Weight (CE),15.0,98.74,68.66,38.33,13.24,0.3732,0.0731\n>=M5,3. Power-Balanced Weight (CE),15.0,98.74,68.66,38.33,13.24,0.3732,0.0731\n>=M5,4. Power-Balanced Focal + GWN (Utama),10.62,98.08,79.12,60.0,12.08,0.5823,0.1001\n",
+      "precision_note": "Values extracted from committed CSV; preserve source rounding."
+    },
+    {
+      "id": "nb03_tabel_6_eksperimen_transformasi_nonlinear",
+      "stage": "stage2",
+      "source": {
+        "path": "results/nb03_tabel_6_eksperimen_transformasi_nonlinear.csv"
+      },
+      "columns": [
+        "Kelas",
+        "Metode Transformasi",
+        "ACC (%)",
+        "BACC (%)",
+        "Recall (%)",
+        "Precision (%)",
+        "TSS",
+        "BS (Cal)",
+        "BSS (Cal)",
+        "Best Epoch"
+      ],
+      "rows": [
+        {
+          "Kelas": ">=C",
+          "Metode Transformasi": "1. Min-Max Linear Biasa",
+          "ACC (%)": 83.18,
+          "BACC (%)": 80.05,
+          "Recall (%)": 74.92,
+          "Precision (%)": 55.11,
+          "TSS": 0.601,
+          "BS (Cal)": 0.0993,
+          "BSS (Cal)": 0.3685,
+          "Best Epoch": 15
+        },
+        {
+          "Kelas": ">=C",
+          "Metode Transformasi": "2. Signed Log1p + Min-Max",
+          "ACC (%)": 81.37,
+          "BACC (%)": 80.46,
+          "Recall (%)": 78.95,
+          "Precision (%)": 51.52,
+          "TSS": 0.6091,
+          "BS (Cal)": 0.0959,
+          "BSS (Cal)": 0.3897,
+          "Best Epoch": 3
+        },
+        {
+          "Kelas": ">=C",
+          "Metode Transformasi": "3. Yeo-Johnson + Min-Max",
+          "ACC (%)": 79.58,
+          "BACC (%)": 80.26,
+          "Recall (%)": 81.38,
+          "Precision (%)": 48.65,
+          "TSS": 0.6052,
+          "BS (Cal)": 0.0967,
+          "BSS (Cal)": 0.385,
+          "Best Epoch": 10
+        },
+        {
+          "Kelas": ">=M",
+          "Metode Transformasi": "1. Min-Max Linear Biasa",
+          "ACC (%)": 89.22,
+          "BACC (%)": 87.27,
+          "Recall (%)": 85.21,
+          "Precision (%)": 19.04,
+          "TSS": 0.7455,
+          "BS (Cal)": 0.0197,
+          "BSS (Cal)": 0.2907,
+          "Best Epoch": 1
+        },
+        {
+          "Kelas": ">=M",
+          "Metode Transformasi": "2. Signed Log1p + Min-Max",
+          "ACC (%)": 90.36,
+          "BACC (%)": 85.62,
+          "Recall (%)": 80.59,
+          "Precision (%)": 20.23,
+          "TSS": 0.7124,
+          "BS (Cal)": 0.0208,
+          "BSS (Cal)": 0.2528,
+          "Best Epoch": 23
+        },
+        {
+          "Kelas": ">=M",
+          "Metode Transformasi": "3. Yeo-Johnson + Min-Max",
+          "ACC (%)": 89.23,
+          "BACC (%)": 87.32,
+          "Recall (%)": 85.29,
+          "Precision (%)": 19.08,
+          "TSS": 0.7464,
+          "BS (Cal)": 0.0187,
+          "BSS (Cal)": 0.3285,
+          "Best Epoch": 1
+        },
+        {
+          "Kelas": ">=M5",
+          "Metode Transformasi": "1. Min-Max Linear Biasa",
+          "ACC (%)": 98.87,
+          "BACC (%)": 73.98,
+          "Recall (%)": 48.89,
+          "Precision (%)": 17.5,
+          "TSS": 0.4796,
+          "BS (Cal)": 0.0035,
+          "BSS (Cal)": 0.1154,
+          "Best Epoch": 1
+        },
+        {
+          "Kelas": ">=M5",
+          "Metode Transformasi": "2. Signed Log1p + Min-Max",
+          "ACC (%)": 98.08,
+          "BACC (%)": 79.12,
+          "Recall (%)": 60.0,
+          "Precision (%)": 12.08,
+          "TSS": 0.5823,
+          "BS (Cal)": 0.0036,
+          "BSS (Cal)": 0.1001,
+          "Best Epoch": 4
+        },
+        {
+          "Kelas": ">=M5",
+          "Metode Transformasi": "3. Yeo-Johnson + Min-Max",
+          "ACC (%)": 97.95,
+          "BACC (%)": 79.33,
+          "Recall (%)": 60.56,
+          "Precision (%)": 11.4,
+          "TSS": 0.5865,
+          "BS (Cal)": 0.0037,
+          "BSS (Cal)": 0.0661,
+          "Best Epoch": 11
+        }
+      ],
+      "row_count": 9,
+      "csv_text_exact": "Kelas,Metode Transformasi,ACC (%),BACC (%),Recall (%),Precision (%),TSS,BS (Cal),BSS (Cal),Best Epoch\n>=C,1. Min-Max Linear Biasa,83.18,80.05,74.92,55.11,0.601,0.0993,0.3685,15\n>=C,2. Signed Log1p + Min-Max,81.37,80.46,78.95,51.52,0.6091,0.0959,0.3897,3\n>=C,3. Yeo-Johnson + Min-Max,79.58,80.26,81.38,48.65,0.6052,0.0967,0.385,10\n>=M,1. Min-Max Linear Biasa,89.22,87.27,85.21,19.04,0.7455,0.0197,0.2907,1\n>=M,2. Signed Log1p + Min-Max,90.36,85.62,80.59,20.23,0.7124,0.0208,0.2528,23\n>=M,3. Yeo-Johnson + Min-Max,89.23,87.32,85.29,19.08,0.7464,0.0187,0.3285,1\n>=M5,1. Min-Max Linear Biasa,98.87,73.98,48.89,17.5,0.4796,0.0035,0.1154,1\n>=M5,2. Signed Log1p + Min-Max,98.08,79.12,60.0,12.08,0.5823,0.0036,0.1001,4\n>=M5,3. Yeo-Johnson + Min-Max,97.95,79.33,60.56,11.4,0.5865,0.0037,0.0661,11\n",
+      "precision_note": "Values extracted from committed CSV; preserve source rounding."
+    }
+  ],
+  "notebooks": {
+    "stage1": {
+      "path": "notebooks/arsip/01_SolarFlareNet_Reimplementation_and_Experiments.ipynb",
+      "cell_count": 19,
+      "cells": [
+        {
+          "index_zero_based": 0,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 2021,
+          "output_count": 0,
+          "headline": "# Tugas Besar Pembelajaran Mendalam (IF25-40401) — Reimplementasi Paper **SolarFlareNet**",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 1,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 58,
+          "output_count": 0,
+          "headline": "## 1. Setup Environment, Path Proyek, dan Deteksi Hardware",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 2,
+          "type": "code",
+          "execution_count": 5,
+          "source_char_count": 1535,
+          "output_count": 1,
+          "headline": "import os",
+          "plain_outputs": [],
+          "error_outputs": [
+            {
+              "cell_index_zero_based": 2,
+              "output_index_zero_based": 0,
+              "execution_count": 5,
+              "ename": "ModuleNotFoundError",
+              "evalue": "No module named 'src'",
+              "traceback_exact": [
+                "\u001b[0;31m---------------------------------------------------------------------------\u001b[0m",
+                "\u001b[0;31mModuleNotFoundError\u001b[0m                       Traceback (most recent call last)",
+                "\u001b[0;32m/tmp/ipykernel_427/1350843143.py\u001b[0m in \u001b[0;36m<cell line: 0>\u001b[0;34m()\u001b[0m\n\u001b[1;32m     18\u001b[0m \u001b[0;32mfrom\u001b[0m \u001b[0msklearn\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mcalibration\u001b[0m \u001b[0;32mimport\u001b[0m \u001b[0mcalibration_curve\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m     19\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m---> 20\u001b[0;31m from src.config import (\n\u001b[0m\u001b[1;32m     21\u001b[0m     \u001b[0mSHARP_9_FEATURES\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m     22\u001b[0m     \u001b[0mPAPER_TARGETS_24H\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+                "\u001b[0;31mModuleNotFoundError\u001b[0m: No module named 'src'",
+                "",
+                "\u001b[0;31m---------------------------------------------------------------------------\u001b[0;32m\nNOTE: If your import is failing due to a missing package, you can\nmanually install dependencies using either !pip or !apt.\n\nTo view examples of installing some common dependencies, click the\n\"Open Examples\" button below.\n\u001b[0;31m---------------------------------------------------------------------------\u001b[0m\n"
+              ]
+            }
+          ]
+        },
+        {
+          "index_zero_based": 3,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 192,
+          "output_count": 0,
+          "headline": "## 2. Pengaturan Global Eksperimen",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 4,
+          "type": "code",
+          "execution_count": null,
+          "source_char_count": 579,
+          "output_count": 1,
+          "headline": "SEED = 42",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "stream",
+              "text": "Konfigurasi aktif -> EPOCHS=12, BATCH_SIZE=512, D_MODEL=64, LR=0.0015, SEED=42\n"
+            }
+          ]
+        },
+        {
+          "index_zero_based": 5,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 53,
+          "output_count": 0,
+          "headline": "## 3. Eksplorasi Data (EDA) & Verifikasi Dataset NJIT",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 6,
+          "type": "code",
+          "execution_count": null,
+          "source_char_count": 1693,
+          "output_count": 2,
+          "headline": "eda_rows = []",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "text/plain",
+              "text": "  Class  Split  Samples  Positive  Negative  Pos Ratio (%)  Unique NOAA AR  \\\n0   >=C  Train    84577     18266     66311          21.60             690   \n1   >=C    Val    26473      7055     19418          26.65             179   \n2   >=C   Test    44689      8732     35957          19.54             388   \n3   >=M  Train    84577      2710     81867           3.20             690   \n4   >=M    Val    26473      1347     25126           5.09             179   \n5   >=M   Test    44689      1278     43411           2.86             388   \n6  >=M5  Train    84577       633     83944           0.75             690   \n7  >=M5    Val    26473       292     26181           1.10             179   \n8  >=M5   Test    44689       180     44509           0.40             388   \n\n   AR Leakage  \n0           0  \n1           0  \n2           0  \n3           0  \n4           0  \n5           0  \n6           0  \n7           0  \n8           0  "
+            },
+            {
+              "output_index": 1,
+              "kind": "text/plain",
+              "text": "<Figure size 840x480 with 1 Axes>"
+            }
+          ]
+        },
+        {
+          "index_zero_based": 7,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 240,
+          "output_count": 0,
+          "headline": "### Korelasi 9 Parameter Magnetik SHARP (Table 4 Paper)",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 8,
+          "type": "code",
+          "execution_count": null,
+          "source_char_count": 392,
+          "output_count": 1,
+          "headline": "tr_c, _, _ = load_flare_splits(PROJECT_ROOT / \"data\" / \"raw\" / \"C\")",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "text/plain",
+              "text": "<Figure size 960x720 with 2 Axes>"
+            }
+          ]
+        },
+        {
+          "index_zero_based": 9,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 673,
+          "output_count": 0,
+          "headline": "## 4. Reproduksi Baseline **SolarFlareNet** (24-jam Ahead)",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 10,
+          "type": "code",
+          "execution_count": null,
+          "source_char_count": 3489,
+          "output_count": 19,
+          "headline": "baseline_results = {}",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "stream",
+              "text": "========================================================================\n[REPRODUKSI BASELINE] SolarFlareNet | Kelas >=C | Fitur: SHARP-9\n========================================================================\n"
+            },
+            {
+              "output_index": 1,
+              "kind": "stream",
+              "text": "Train raw : {'neg': 66311, 'pos': 18266} -> after GWN: {'neg': 66311, 'pos': 66311}\nVal counts: {'neg': 19418, 'pos': 7055} | Test counts: {'neg': 35957, 'pos': 8732}\n"
+            },
+            {
+              "output_index": 2,
+              "kind": "stream",
+              "text": "  Epoch 01/12 | Loss: 0.5095 | Val TSS: 0.4730 | Val BACC: 0.7365 | Val BS: 0.1586\n"
+            },
+            {
+              "output_index": 3,
+              "kind": "stream",
+              "text": "  Epoch 02/12 | Loss: 0.4833 | Val TSS: 0.4770 | Val BACC: 0.7385 | Val BS: 0.1962\n"
+            },
+            {
+              "output_index": 4,
+              "kind": "stream",
+              "text": "  Epoch 04/12 | Loss: 0.4320 | Val TSS: 0.4872 | Val BACC: 0.7436 | Val BS: 0.1680\n"
+            },
+            {
+              "output_index": 5,
+              "kind": "stream",
+              "text": "  Epoch 05/12 | Loss: 0.3338 | Val TSS: 0.4509 | Val BACC: 0.7254 | Val BS: 0.1508\n"
+            },
+            {
+              "output_index": 6,
+              "kind": "stream",
+              "text": "  Early stopping pada epoch 8 (best Val TSS = 0.4872)\n"
+            },
+            {
+              "output_index": 7,
+              "kind": "stream",
+              "text": "========================================================================\n[REPRODUKSI BASELINE] SolarFlareNet | Kelas >=M | Fitur: SHARP-9\n========================================================================\n"
+            },
+            {
+              "output_index": 8,
+              "kind": "stream",
+              "text": "Train raw : {'neg': 81867, 'pos': 2710} -> after GWN: {'neg': 81867, 'pos': 81867}\nVal counts: {'neg': 25126, 'pos': 1347} | Test counts: {'neg': 43411, 'pos': 1278}\n"
+            },
+            {
+              "output_index": 9,
+              "kind": "stream",
+              "text": "  Epoch 01/12 | Loss: 0.2639 | Val TSS: 0.5423 | Val BACC: 0.7711 | Val BS: 0.0700\n"
+            },
+            {
+              "output_index": 10,
+              "kind": "stream",
+              "text": "  Epoch 05/12 | Loss: 0.0572 | Val TSS: 0.4215 | Val BACC: 0.7107 | Val BS: 0.0649\n  Early stopping pada epoch 5 (best Val TSS = 0.5423)\n"
+            },
+            {
+              "output_index": 11,
+              "kind": "stream",
+              "text": "========================================================================\n[REPRODUKSI BASELINE] SolarFlareNet | Kelas >=M5 | Fitur: SHARP-9\n========================================================================\n"
+            },
+            {
+              "output_index": 12,
+              "kind": "stream",
+              "text": "Train raw : {'neg': 83944, 'pos': 633} -> after GWN: {'neg': 83944, 'pos': 83944}\nVal counts: {'neg': 26181, 'pos': 292} | Test counts: {'neg': 44509, 'pos': 180}\n"
+            },
+            {
+              "output_index": 13,
+              "kind": "stream",
+              "text": "  Epoch 01/12 | Loss: 0.1168 | Val TSS: 0.5094 | Val BACC: 0.7547 | Val BS: 0.0321\n"
+            },
+            {
+              "output_index": 14,
+              "kind": "stream",
+              "text": "  Epoch 05/12 | Loss: 0.0204 | Val TSS: 0.2120 | Val BACC: 0.6060 | Val BS: 0.0225\n  Early stopping pada epoch 5 (best Val TSS = 0.5094)\n"
+            },
+            {
+              "output_index": 15,
+              "kind": "stream",
+              "text": "\n=== TABEL 1: REPRODUKSI DETERMINISTIK & CAPAIAN AMBANG KINERJA ===\n"
+            },
+            {
+              "output_index": 16,
+              "kind": "text/plain",
+              "text": "  Class  Recall  Precision     ACC    BACC  TSS (Ours)  TSS (Paper 2023)  \\\n0   >=C  0.6446     0.5041  0.8067  0.7453      0.4907             0.835   \n1   >=M  0.6737     0.3001  0.9457  0.8137      0.6275             0.839   \n2  >=M5  0.5000     0.0901  0.9776  0.7398      0.4796             0.818   \n\n   Capaian vs Paper (%)            Status Tugas Besar  TSS (Liu 2019)  \\\n0                 58.76  Belum mencapai ambang (<90%)           0.612   \n1                 74.79  Belum mencapai ambang (<90%)           0.792   \n2                 58.63  Belum mencapai ambang (<90%)           0.881   \n\n   Capaian vs Liu2019 (%)  Train Time (s)  \n0                   80.17           101.0  \n1                   79.22            76.9  \n2                   54.44            78.6  "
+            },
+            {
+              "output_index": 17,
+              "kind": "stream",
+              "text": "\n=== TABEL 2: EVALUASI PROBABILISTIK (SEBELUM vs SESUDAH ISOTONIC CALIBRATION) ===\n"
+            },
+            {
+              "output_index": 18,
+              "kind": "text/plain",
+              "text": "  Class  BS (Uncal / -C)  BS (Calibrated)  BS (Paper)  BSS (Uncal / -C)  \\\n0   >=C           0.1432           0.1128       0.285            0.0891   \n1   >=M           0.0447           0.0206       0.244           -0.6078   \n2  >=M5           0.0200           0.0041       0.226           -3.9853   \n\n   BSS (Calibrated)  BSS (Paper)  \n0            0.2823        0.409  \n1            0.2591        0.521  \n2           -0.0123        0.584  "
+            }
+          ]
+        },
+        {
+          "index_zero_based": 11,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 84,
+          "output_count": 0,
+          "headline": "### Visualisasi Kurva Training & Reliability Diagram (Kalibrasi Isotonic Regression)",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 12,
+          "type": "code",
+          "execution_count": null,
+          "source_char_count": 1514,
+          "output_count": 1,
+          "headline": "fig, axes = plt.subplots(2, 3, figsize=(15, 8))",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "text/plain",
+              "text": "<Figure size 1800x960 with 6 Axes>"
+            }
+          ]
+        },
+        {
+          "index_zero_based": 13,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 388,
+          "output_count": 0,
+          "headline": "## 5. Ablation Study (Reproduksi Table 6 Paper)",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 14,
+          "type": "code",
+          "execution_count": null,
+          "source_char_count": 2906,
+          "output_count": 7,
+          "headline": "ABLATION_CLASS = \"C\"   # Ubah ke \"M\" atau \"M5\" jika ingin menjalankan ablation di kelas lain",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "stream",
+              "text": "\n--- Reusing Baseline: SolarFlareNet (Class >=C) ---\n  -> TSS=0.4907 | BACC=0.7453 | BS(Cal)=0.1128\n\n--- Running Ablation: SolarFlareNet-Conv (Class >=C) ---\n"
+            },
+            {
+              "output_index": 1,
+              "kind": "stream",
+              "text": "  -> TSS=0.5285 | BACC=0.7642 | BS(Cal)=0.1055\n\n--- Running Ablation: SolarFlareNet-L (Class >=C) ---\n"
+            },
+            {
+              "output_index": 2,
+              "kind": "stream",
+              "text": "  -> TSS=0.5498 | BACC=0.7749 | BS(Cal)=0.1061\n\n--- Running Ablation: SolarFlareNet-ConvL (Class >=C) ---\n"
+            },
+            {
+              "output_index": 3,
+              "kind": "stream",
+              "text": "  -> TSS=0.5144 | BACC=0.7572 | BS(Cal)=0.1052\n\n--- Running Ablation: SolarFlareNet-T (Class >=C) ---\n"
+            },
+            {
+              "output_index": 4,
+              "kind": "stream",
+              "text": "  -> TSS=0.5458 | BACC=0.7729 | BS(Cal)=0.1059\n"
+            },
+            {
+              "output_index": 5,
+              "kind": "text/plain",
+              "text": "               Variant  Params  Recall  Precision     ACC    BACC     TSS  \\\n0        SolarFlareNet  289108  0.6446     0.5041  0.8067  0.7453  0.4907   \n1   SolarFlareNet-Conv  287956  0.6320     0.5971  0.8448  0.7642  0.5285   \n2      SolarFlareNet-L  255828  0.7440     0.4819  0.7937  0.7749  0.5498   \n3  SolarFlareNet-ConvL  254676  0.6152     0.5970  0.8437  0.7572  0.5144   \n4      SolarFlareNet-T   39508  0.7309     0.4896  0.7985  0.7729  0.5458   \n\n   BS (Cal)  BSS (Cal)  \n0    0.1128     0.2823  \n1    0.1055     0.3289  \n2    0.1061     0.3254  \n3    0.1052     0.3309  \n4    0.1059     0.3265  "
+            },
+            {
+              "output_index": 6,
+              "kind": "text/plain",
+              "text": "<Figure size 960x480 with 1 Axes>"
+            }
+          ]
+        },
+        {
+          "index_zero_based": 15,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 1304,
+          "output_count": 0,
+          "headline": "## 6. Tiga Eksperimen Tambahan untuk Peningkatan Kinerja (Spesifikasi Tugas Besar)",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 16,
+          "type": "code",
+          "execution_count": null,
+          "source_char_count": 4020,
+          "output_count": 13,
+          "headline": "exp_rows = []",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "stream",
+              "text": "\n[>=C] Menjalankan Exp 1: Focal Loss (SHARP-9) ...\n"
+            },
+            {
+              "output_index": 1,
+              "kind": "stream",
+              "text": "  -> TSS=0.5313 | BACC=0.7657 | BS(Cal)=0.1108 | Thr=0.50\n\n[>=C] Menjalankan Exp 2: Feature Expansion (All-40 + CE) ...\n"
+            },
+            {
+              "output_index": 2,
+              "kind": "stream",
+              "text": "  -> TSS=0.5164 | BACC=0.7582 | BS(Cal)=0.1081 | Thr=0.50\n\n[>=C] Menjalankan Exp 3: SolarFlareNet+ (All-40 + Focal + OptThr) ...\n"
+            },
+            {
+              "output_index": 3,
+              "kind": "stream",
+              "text": "  -> TSS=0.5313 | BACC=0.7656 | BS(Cal)=0.1047 | Thr=0.50\n"
+            },
+            {
+              "output_index": 4,
+              "kind": "stream",
+              "text": "\n[>=M] Menjalankan Exp 1: Focal Loss (SHARP-9) ...\n"
+            },
+            {
+              "output_index": 5,
+              "kind": "stream",
+              "text": "  -> TSS=0.5016 | BACC=0.7508 | BS(Cal)=0.0237 | Thr=0.50\n\n[>=M] Menjalankan Exp 2: Feature Expansion (All-40 + CE) ...\n"
+            },
+            {
+              "output_index": 6,
+              "kind": "stream",
+              "text": "  -> TSS=0.4044 | BACC=0.7022 | BS(Cal)=0.0251 | Thr=0.50\n\n[>=M] Menjalankan Exp 3: SolarFlareNet+ (All-40 + Focal + OptThr) ...\n"
+            },
+            {
+              "output_index": 7,
+              "kind": "stream",
+              "text": "  -> TSS=0.3763 | BACC=0.6882 | BS(Cal)=0.0269 | Thr=0.16\n"
+            },
+            {
+              "output_index": 8,
+              "kind": "stream",
+              "text": "\n[>=M5] Menjalankan Exp 1: Focal Loss (SHARP-9) ...\n"
+            },
+            {
+              "output_index": 9,
+              "kind": "stream",
+              "text": "  -> TSS=0.4073 | BACC=0.7037 | BS(Cal)=0.0038 | Thr=0.50\n\n[>=M5] Menjalankan Exp 2: Feature Expansion (All-40 + CE) ...\n"
+            },
+            {
+              "output_index": 10,
+              "kind": "stream",
+              "text": "  -> TSS=0.1656 | BACC=0.5828 | BS(Cal)=0.0040 | Thr=0.50\n\n[>=M5] Menjalankan Exp 3: SolarFlareNet+ (All-40 + Focal + OptThr) ...\n"
+            },
+            {
+              "output_index": 11,
+              "kind": "stream",
+              "text": "  -> TSS=0.4896 | BACC=0.7448 | BS(Cal)=0.0038 | Thr=0.05\n\n=== RINGKASAN PERBANDINGAN BASELINE VS 3 EKSPERIMEN TAMBAHAN ===\n"
+            },
+            {
+              "output_index": 12,
+              "kind": "text/plain",
+              "text": "   Class                                       Experiment  Recall  Precision  \\\n0    >=C          Baseline (SolarFlareNet + SHARP-9 + CE)  0.6446     0.5041   \n1    >=C                      Exp 1: Focal Loss (SHARP-9)  0.7242     0.4769   \n2    >=C           Exp 2: Feature Expansion (All-40 + CE)  0.6657     0.5199   \n3    >=C  Exp 3: SolarFlareNet+ (All-40 + Focal + OptThr)  0.6578     0.5580   \n4    >=M          Baseline (SolarFlareNet + SHARP-9 + CE)  0.6737     0.3001   \n5    >=M                      Exp 1: Focal Loss (SHARP-9)  0.5493     0.2532   \n6    >=M           Exp 2: Feature Expansion (All-40 + CE)  0.4421     0.2565   \n7    >=M  Exp 3: SolarFlareNet+ (All-40 + Focal + OptThr)  0.4757     0.1235   \n8   >=M5          Baseline (SolarFlareNet + SHARP-9 + CE)  0.5000     0.0901   \n9   >=M5                      Exp 1: Focal Loss (SHARP-9)  0.4222     0.1028   \n10  >=M5           Exp 2: Feature Expansion (All-40 + CE)  0.1722     0.0954   \n11  >=M5  Exp 3: SolarFlareNet+ (All-40 + Focal + OptThr)  0.5389     0.0424   \n\n       ACC    BACC     TSS  BS (Cal)  BSS (Cal)  Threshold  \n0   0.8067  0.7453  0.4907    0.1128     0.2823      0.500  \n1   0.7909  0.7657  0.5313    0.1108     0.2950      0.500  \n2   0.8145  0.7582  0.5164    0.1081     0.3126      0.500  \n3   0.8313  0.7656  0.5313    0.1047     0.3343      0.505  \n4   0.9457  0.8137  0.6275    0.0206     0.2591      0.500  \n5   0.9408  0.7508  0.5016    0.0237     0.1453      0.500  \n6   0.9474  0.7022  0.4044    0.0251     0.0975      0.500  \n7   0.8885  0.6882  0.3763    0.0269     0.0325      0.165  \n8   0.9776  0.7398  0.4796    0.0041    -0.0123      0.500  \n9   0.9828  0.7037  0.4073    0.0038     0.0651      0.500  \n10  0.9901  0.5828  0.1656    0.0040     0.0137      0.500  \n11  0.9491  0.7448  0.4896    0.0038     0.0554      0.050  "
+            }
+          ]
+        },
+        {
+          "index_zero_based": 17,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 81,
+          "output_count": 0,
+          "headline": "## 7. Visualisasi Perbandingan Akhir (Siap untuk Laporan IEEE & Slide Presentasi)",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 18,
+          "type": "code",
+          "execution_count": null,
+          "source_char_count": 906,
+          "output_count": 2,
+          "headline": "fig, ax = plt.subplots(figsize=(11, 5))",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "text/plain",
+              "text": "<Figure size 1320x600 with 1 Axes>"
+            },
+            {
+              "output_index": 1,
+              "kind": "stream",
+              "text": "Semua tabel CSV dan grafik PNG telah tersimpan rapi di: E:\\itera\\itera tugas folder\\deeplearning\\tubes deep learning\\results\n - .gitkeep\n - eda_dataset_summary.csv\n - fig1_class_imbalance.png\n - fig2_sharp9_correlation.png\n - fig3_training_and_calibration.png\n - fig4_ablation_C.png\n - fig5_experiments_comparison_tss.png\n - solarflarenet_baseline_C.pt\n - solarflarenet_baseline_M.pt\n - solarflarenet_baseline_M5.pt\n - table1_baseline_reproduction.csv\n - table2_probabilistic_calibration.csv\n - table3_ablation_study_C.csv\n - table4_improvement_experiments.csv\n"
+            }
+          ]
+        }
+      ],
+      "code_cell_count": 9,
+      "output_cell_count": 9,
+      "error_outputs": [
+        {
+          "cell_index_zero_based": 2,
+          "output_index_zero_based": 0,
+          "execution_count": 5,
+          "ename": "ModuleNotFoundError",
+          "evalue": "No module named 'src'",
+          "traceback_exact": [
+            "\u001b[0;31m---------------------------------------------------------------------------\u001b[0m",
+            "\u001b[0;31mModuleNotFoundError\u001b[0m                       Traceback (most recent call last)",
+            "\u001b[0;32m/tmp/ipykernel_427/1350843143.py\u001b[0m in \u001b[0;36m<cell line: 0>\u001b[0;34m()\u001b[0m\n\u001b[1;32m     18\u001b[0m \u001b[0;32mfrom\u001b[0m \u001b[0msklearn\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mcalibration\u001b[0m \u001b[0;32mimport\u001b[0m \u001b[0mcalibration_curve\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m     19\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m---> 20\u001b[0;31m from src.config import (\n\u001b[0m\u001b[1;32m     21\u001b[0m     \u001b[0mSHARP_9_FEATURES\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m     22\u001b[0m     \u001b[0mPAPER_TARGETS_24H\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;31mModuleNotFoundError\u001b[0m: No module named 'src'",
+            "",
+            "\u001b[0;31m---------------------------------------------------------------------------\u001b[0;32m\nNOTE: If your import is failing due to a missing package, you can\nmanually install dependencies using either !pip or !apt.\n\nTo view examples of installing some common dependencies, click the\n\"Open Examples\" button below.\n\u001b[0;31m---------------------------------------------------------------------------\u001b[0m\n"
+          ]
+        }
+      ],
+      "non_null_execution_counts": [
+        5
+      ]
+    },
+    "available_unrun": {
+      "path": "notebooks/arsip/02_SolarFlareNet_Colab_L4_RunAndGo.ipynb",
+      "cell_count": 23,
+      "cells": [
+        {
+          "index_zero_based": 0,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 3661,
+          "output_count": 0,
+          "headline": "# Prediksi Suar Matahari Menggunakan **SolarFlareNet** — Dataset Resmi 2023 (12-Menit) & 10-Fold AR-CV (Colab L4 *Run-and-Go*)",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 1,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 319,
+          "output_count": 0,
+          "headline": "## 1. Inisialisasi Lingkungan, Pilihan Edisi Dataset, & Optimasi GPU NVIDIA L4",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 2,
+          "type": "code",
+          "execution_count": null,
+          "source_char_count": 4716,
+          "output_count": 0,
+          "headline": "import copy",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 3,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 948,
+          "output_count": 0,
+          "headline": "## 2. Pengunduhan Otomatis Dataset Resmi **SolarFlareNet 2023** (12-Menit, 2010–2022)",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 4,
+          "type": "code",
+          "execution_count": null,
+          "source_char_count": 12103,
+          "output_count": 0,
+          "headline": "FLARE_CATEGORIES = [\"C\", \"M\", \"M5\"]",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 5,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 1393,
+          "output_count": 0,
+          "headline": "## 3. Definisi Konfigurasi, Pipeline Data Resmi Paper, Model **SolarFlareNet**, Metrik, & Trainer",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 6,
+          "type": "code",
+          "execution_count": null,
+          "source_char_count": 7016,
+          "output_count": 0,
+          "headline": "# =========================================================================",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 7,
+          "type": "code",
+          "execution_count": null,
+          "source_char_count": 25513,
+          "output_count": 0,
+          "headline": "# =========================================================================",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 8,
+          "type": "code",
+          "execution_count": null,
+          "source_char_count": 6688,
+          "output_count": 0,
+          "headline": "# =========================================================================",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 9,
+          "type": "code",
+          "execution_count": null,
+          "source_char_count": 3562,
+          "output_count": 0,
+          "headline": "# =========================================================================",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 10,
+          "type": "code",
+          "execution_count": null,
+          "source_char_count": 11016,
+          "output_count": 0,
+          "headline": "# =========================================================================",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 11,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 603,
+          "output_count": 0,
+          "headline": "## 4. Pengaturan Hyperparameter Utama (**SolarFlareNet** — **10-Fold AR-CV** & *Best Epoch* Adaptif)",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 12,
+          "type": "code",
+          "execution_count": null,
+          "source_char_count": 1933,
+          "output_count": 0,
+          "headline": "GLOBAL_SEED = 42",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 13,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 377,
+          "output_count": 0,
+          "headline": "## 5. Eksplorasi Data (EDA), Audit Filter Kualitas Halaman 6, & Verifikasi Nol *AR Leakage*",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 14,
+          "type": "code",
+          "execution_count": null,
+          "source_char_count": 2910,
+          "output_count": 0,
+          "headline": "dataset_audit_rows = []",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 15,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 401,
+          "output_count": 0,
+          "headline": "## 6. Evaluasi Split Resmi (*Holdout* — `training_data` vs `testing_data`)",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 16,
+          "type": "code",
+          "execution_count": null,
+          "source_char_count": 7495,
+          "output_count": 0,
+          "headline": "holdout_results: Dict[str, Dict[str, object]] = {}",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 17,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 925,
+          "output_count": 0,
+          "headline": "## 7. **10-Fold Cross-Validation Berbasis *Active Region*** (Protokol Resmi Halaman 7 Paper)",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 18,
+          "type": "code",
+          "execution_count": null,
+          "source_char_count": 8031,
+          "output_count": 0,
+          "headline": "cv_detail_csv = OUTPUT_DIR / f\"tabel_3a_detail_{AR_CV_FOLDS}fold_ar_cv_{FORECAST_HORIZON_HOURS}h.csv\"",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 19,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 359,
+          "output_count": 0,
+          "headline": "## 8. Studi Ablasi **SolarFlareNet** (Table 6 Paper) & Perbandingan Set Fitur",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 20,
+          "type": "code",
+          "execution_count": null,
+          "source_char_count": 7969,
+          "output_count": 0,
+          "headline": "ABLATION_TARGET_CATEGORY = \"C\"   # Ubah ke \"M\" atau \"M5\" bila perlu",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 21,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 237,
+          "output_count": 0,
+          "headline": "## 9. Pengemasan & Pengunduhan Otomatis Hasil Eksperimen",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 22,
+          "type": "code",
+          "execution_count": null,
+          "source_char_count": 1270,
+          "output_count": 0,
+          "headline": "INCLUDE_WEIGHTS_IN_ZIP = False",
+          "plain_outputs": []
+        }
+      ],
+      "code_cell_count": 13,
+      "output_cell_count": 0,
+      "error_outputs": [],
+      "non_null_execution_counts": []
+    },
+    "stage2": {
+      "path": "notebooks/03_SolarFlareNet_Imbalance_ClassWeight_and_Preprocessing.ipynb",
+      "cell_count": 26,
+      "cells": [
+        {
+          "index_zero_based": 0,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 2422,
+          "output_count": 0,
+          "headline": "# Notebook 03 — Konfigurasi Bobot Data Imbalance (*Class Weighting*) pada **SolarFlareNet** & Visualisasi Lengkap Tahapan Preprocessing",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 1,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 316,
+          "output_count": 0,
+          "headline": "## 1. Inisialisasi Lingkungan, Direktori Kerja, & Optimasi GPU",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 2,
+          "type": "code",
+          "execution_count": 1,
+          "source_char_count": 4118,
+          "output_count": 1,
+          "headline": "import copy",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "stream",
+              "text": "Lingkungan Eksekusi : Google Colab\nDirektori Kerja     : /content/solarflarenet_nb03\nDirektori Dataset   : /content/solarflarenet_nb03/data/raw\nDirektori Hasil     : /content/solarflarenet_nb03/results_nb03\nVersi PyTorch       : 2.14.1+cu130\nPerangkat Komputasi : cuda\nNama GPU            : Tesla T4 (15.64 GB VRAM) | Mode AMP: Native BF16 + TF32\n"
+            }
+          ]
+        },
+        {
+          "index_zero_based": 3,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 628,
+          "output_count": 0,
+          "headline": "## 2. Pengunduhan & Verifikasi Dataset NJIT `LSTMpredict` (`https://web.njit.edu/~wangj/LSTMpredict/`)",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 4,
+          "type": "code",
+          "execution_count": 2,
+          "source_char_count": 8558,
+          "output_count": 1,
+          "headline": "FLARE_CATEGORIES = [\"C\", \"M\", \"M5\"]",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "stream",
+              "text": "[Dataset NJIT] Mengunduh langsung C.zip, M.zip, M5.zip dari https://web.njit.edu/~wangj/LSTMpredict/ ...\n  -> Mengunduh kategori >=C: https://web.njit.edu/~wangj/LSTMpredict/C.zip\n     Berhasil! 6 berkas CSV diekstrak ke data/raw/C/\n  -> Mengunduh kategori >=M: https://web.njit.edu/~wangj/LSTMpredict/M.zip\n     Berhasil! 6 berkas CSV diekstrak ke data/raw/M/\n  -> Mengunduh kategori >=M5: https://web.njit.edu/~wangj/LSTMpredict/M5.zip\n     Berhasil! 6 berkas CSV diekstrak ke data/raw/M5/\n  - Kelas >=C  : training.csv (33.1 MB), validation.csv (10.2 MB), testing.csv (17.5 MB)\n  - Kelas >=M  : training.csv (33.1 MB), validation.csv (10.2 MB), testing.csv (17.5 MB)\n  - Kelas >=M5 : training.csv (33.1 MB), validation.csv (10.2 MB), testing.csv (17.5 MB)\n"
+            }
+          ]
+        },
+        {
+          "index_zero_based": 5,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 429,
+          "output_count": 0,
+          "headline": "## 3. Inspeksi DataFrame Mentah & Eksplorasi Distribusi Data (EDA)",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 6,
+          "type": "code",
+          "execution_count": 3,
+          "source_char_count": 3807,
+          "output_count": 4,
+          "headline": "# 9 Parameter Magnetik SHARP sesuai Table 4 paper SolarFlareNet (Abduallah et al., 2023)",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "stream",
+              "text": "Dimensi DataFrame Training (>=C) : 84,577 baris x 45 kolom\nKolom Metadata (5 kolom)         : ['label', 'flare', 'timestamp', 'NOAA', 'HARP']\n9 Parameter SHARP (Table 4)      : ['TOTUSJH', 'TOTUSJZ', 'USFLUX', 'MEANALP', 'R_VALUE', 'TOTPOT', 'SAVNCPP', 'AREA_ACR', 'ABSNJZH']\nTop-14 Fitur Berperingkat (>=C)  : ['TOTUSJH', 'Cdec', 'TOTUSJZ', 'Chis1d', 'USFLUX', 'TOTBSQ', 'R_VALUE', 'TOTPOT', 'Chis', 'SAVNCPP', 'AREA_ACR', 'Edec', 'Xmax1d', 'ABSNJZH']\n\n=== CUPLIKAN 5 BARIS PERTAMA DATAFRAME MENTAH (TRAINING >=C) ===\n"
+            },
+            {
+              "output_index": 1,
+              "kind": "text/plain",
+              "text": "      label flare                timestamp   NOAA  HARP  TOTUSJH  TOTUSJZ  \\\n0  Negative     N  2010-05-03T05:34:22.60Z  11063    11  126.760   56.667   \n1  Negative     N  2010-05-03T06:34:22.60Z  11063    11  123.469   44.136   \n2  Negative     N  2010-05-03T07:34:22.60Z  11063    11  135.282   50.456   \n3  Negative     N  2010-05-03T08:34:22.60Z  11063    11  110.462   33.387   \n4  Negative     N  2010-05-03T09:34:22.60Z  11063    11  120.256   30.005   \n\n    USFLUX     MEANALP  R_VALUE         TOTPOT     SAVNCPP  AREA_ACR  \\\n0  41.1947  1856700000   39.471  3072568000000  1.2140e+21  5281.251   \n1  39.7390  1938900000   28.886  2781078000000  1.3967e+21  4952.214   \n2  40.1488  1983300000   21.370  2830717000000  1.4731e+21  4436.651   \n3  40.4518  2103700000   16.506  2004765000000  1.4171e+21  4698.187   \n4  42.4585  2123500000   14.446  2134710000000  1.4414e+21  4950.204   \n\n         ABSNJZH  \n0  2666325000000  \n1  1704979000000  \n2  2173722000000  \n3  1131311000000  \n4   667419100000  "
+            },
+            {
+              "output_index": 2,
+              "kind": "stream",
+              "text": "\n=== TABEL RINGKASAN DISTRIBUSI DATASET MENTAH & RASIO IMBALANCE ===\n"
+            },
+            {
+              "output_index": 3,
+              "kind": "text/plain",
+              "text": "  Kelas       Split  Total Baris  Positif (Flare)  Negatif (Non-Flare)  \\\n0   >=C       Train        84577            18266                66311   \n1   >=C  Validation        26473             7055                19418   \n2   >=C        Test        44689             8732                35957   \n3   >=M       Train        84577             2710                81867   \n4   >=M  Validation        26473             1347                25126   \n5   >=M        Test        44689             1278                43411   \n6  >=M5       Train        84577              633                83944   \n7  >=M5  Validation        26473              292                26181   \n8  >=M5        Test        44689              180                44509   \n\n   Proporsi Positif (%)  Rasio Imbalance (Neg:Pos)  NOAA AR Unik NaN / Inf  \\\n0                 21.60                       3.63           690     0 / 0   \n1                 26.65                       2.75           179     0 / 0   \n2                 19.54                       4.12           388     0 / 0   \n3                  3.20                      30.21           690     0 / 0   \n4                  5.09                      18.65           179     0 / 0   \n5                  2.86                      33.97           388     0 / 0   \n6                  0.75                     132.61           690     0 / 0   \n7                  1.10                      89.66           179     0 / 0   \n8                  0.40                     247.27           388     0 / 0   \n\n   Overlap NOAA AR  \n0                0  \n1                0  \n2                0  \n3                0  \n4                0  \n5                0  \n6                0  \n7                0  \n8                0  "
+            }
+          ]
+        },
+        {
+          "index_zero_based": 7,
+          "type": "code",
+          "execution_count": 4,
+          "source_char_count": 2973,
+          "output_count": 2,
+          "headline": "# Visualisasi EDA Data Mentah menggunakan Seaborn & Matplotlib",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "text/plain",
+              "text": "<Figure size 2040x576 with 3 Axes>"
+            },
+            {
+              "output_index": 1,
+              "kind": "text/plain",
+              "text": "<Figure size 984x768 with 2 Axes>"
+            }
+          ]
+        },
+        {
+          "index_zero_based": 8,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 1973,
+          "output_count": 0,
+          "headline": "## 4. Pipeline Preprocessing Tahap demi Tahap & Visualisasi Hasil Prosesnya",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 9,
+          "type": "code",
+          "execution_count": 5,
+          "source_char_count": 12034,
+          "output_count": 1,
+          "headline": "def select_njit_features(",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "stream",
+              "text": "Fungsi pipeline preprocessing berhasil didefinisikan.\n"
+            }
+          ]
+        },
+        {
+          "index_zero_based": 10,
+          "type": "code",
+          "execution_count": 6,
+          "source_char_count": 2589,
+          "output_count": 8,
+          "headline": "# =========================================================================",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "stream",
+              "text": "=== 1. DATAFRAME SEBELUM PREPROCESSING (5 BARIS PERTAMA — SHARP-9 MENTAH) ===\n"
+            },
+            {
+              "output_index": 1,
+              "kind": "text/plain",
+              "text": "      label flare                timestamp   NOAA  TOTUSJH  TOTUSJZ   USFLUX  \\\n0  Negative     N  2010-05-03T05:34:22.60Z  11063  126.760   56.667  41.1947   \n1  Negative     N  2010-05-03T06:34:22.60Z  11063  123.469   44.136  39.7390   \n2  Negative     N  2010-05-03T07:34:22.60Z  11063  135.282   50.456  40.1488   \n3  Negative     N  2010-05-03T08:34:22.60Z  11063  110.462   33.387  40.4518   \n4  Negative     N  2010-05-03T09:34:22.60Z  11063  120.256   30.005  42.4585   \n\n      MEANALP  R_VALUE         TOTPOT     SAVNCPP  AREA_ACR        ABSNJZH  \n0  1856700000   39.471  3072568000000  1.2140e+21  5281.251  2666325000000  \n1  1938900000   28.886  2781078000000  1.3967e+21  4952.214  1704979000000  \n2  1983300000   21.370  2830717000000  1.4731e+21  4436.651  2173722000000  \n3  2103700000   16.506  2004765000000  1.4171e+21  4698.187  1131311000000  \n4  2123500000   14.446  2134710000000  1.4414e+21  4950.204   667419100000  "
+            },
+            {
+              "output_index": 2,
+              "kind": "stream",
+              "text": "\n=== 2. DATAFRAME SESUDAH PREPROCESSING (WINSORIZATION + MIN-MAX EQ. 8 KE [0, 1]) ===\n"
+            },
+            {
+              "output_index": 3,
+              "kind": "text/plain",
+              "text": "      label flare                timestamp   NOAA  TOTUSJH  TOTUSJZ  USFLUX  \\\n0  Negative     N  2010-05-03T05:34:22.60Z  11063   0.0199   0.0465  0.0075   \n1  Negative     N  2010-05-03T06:34:22.60Z  11063   0.0193   0.0362  0.0070   \n2  Negative     N  2010-05-03T07:34:22.60Z  11063   0.0215   0.0414  0.0071   \n3  Negative     N  2010-05-03T08:34:22.60Z  11063   0.0168   0.0273  0.0072   \n4  Negative     N  2010-05-03T09:34:22.60Z  11063   0.0187   0.0245  0.0079   \n\n   MEANALP  R_VALUE  TOTPOT  SAVNCPP  AREA_ACR  ABSNJZH  \n0   0.0126   0.6155  0.0265   0.0140    0.2151   0.0511  \n1   0.0134   0.4476  0.0235   0.0166    0.1980   0.0320  \n2   0.0139   0.3284  0.0240   0.0177    0.1713   0.0413  \n3   0.0152   0.2512  0.0156   0.0169    0.1849   0.0206  \n4   0.0154   0.2185  0.0169   0.0173    0.1979   0.0114  "
+            },
+            {
+              "output_index": 4,
+              "kind": "stream",
+              "text": "\n=== 3. TABEL STATISTIK PARAMETER FITUR SEBELUM vs SESUDAH PREPROCESSING ===\n"
+            },
+            {
+              "output_index": 5,
+              "kind": "text/plain",
+              "text": "      Fitur  Metode     Raw Min    Raw Mean     Raw Std     Raw Max  \\\n0   TOTUSJH  minmax  2.7200e-01  9.0616e+02  9.5939e+02  8.9013e+03   \n1   TOTUSJZ  minmax  2.0000e-03  1.0714e+02  1.8970e+02  2.5631e+03   \n2    USFLUX  minmax  6.8605e-02  6.0209e+02  5.9201e+02  4.8325e+03   \n3   MEANALP  minmax  1.3897e+08  1.8534e+10  1.8697e+10  1.6795e+11   \n4   R_VALUE  minmax  2.6000e-02  2.3440e+01  1.5538e+01  7.6687e+01   \n5    TOTPOT  minmax  9.9519e+09  1.8729e+13  1.9014e+13  2.1191e+14   \n6   SAVNCPP  minmax  3.3009e+18  1.3033e+22  1.3153e+22  1.1631e+23   \n7  AREA_ACR  minmax  5.6400e+02  5.9744e+03  3.9968e+03  2.8048e+04   \n8   ABSNJZH  minmax  7.5294e+07  4.8582e+12  7.5387e+12  9.9800e+13   \n\n   Scaled Min  Scaled Mean  Scaled Std  Scaled Max  Skew Sesudah  \n0         0.0       0.1662      0.1751         1.0        2.0698  \n1         0.0       0.0861      0.1391         1.0        3.5993  \n2         0.0       0.1982      0.1965         1.0        1.7457  \n3         0.0       0.1892      0.1916         1.0        1.8372  \n4         0.0       0.3608      0.2454         1.0        0.4318  \n5         0.0       0.1845      0.1872         1.0        1.8746  \n6         0.0       0.1841      0.1845         1.0        1.8320  \n7         0.0       0.2507      0.2058         1.0        1.1218  \n8         0.0       0.0927      0.1337         1.0        3.6330  "
+            },
+            {
+              "output_index": 6,
+              "kind": "stream",
+              "text": "\n=== 4. DATAFRAME ISI 1 JENDELA SEKUENS m=10 (NOAA AR 11063, Timestamp=2010-05-03T08:34:22.60Z, Label=Negative) ===\n"
+            },
+            {
+              "output_index": 7,
+              "kind": "text/plain",
+              "text": "                                Status Baris  TOTUSJH_t  TOTUSJZ_t  USFLUX_t  \\\nLangkah t-9           Zero-Padding (Awal AR)     0.0000     0.0000    0.0000   \nLangkah t-8           Zero-Padding (Awal AR)     0.0000     0.0000    0.0000   \nLangkah t-7           Zero-Padding (Awal AR)     0.0000     0.0000    0.0000   \nLangkah t-6           Zero-Padding (Awal AR)     0.0000     0.0000    0.0000   \nLangkah t-5           Zero-Padding (Awal AR)     0.0000     0.0000    0.0000   \nLangkah t-4           Zero-Padding (Awal AR)     0.0000     0.0000    0.0000   \nLangkah t-3                 Observasi Aktual     0.0199     0.0465    0.0075   \nLangkah t-2                 Observasi Aktual     0.0193     0.0362    0.0070   \nLangkah t-1                 Observasi Aktual     0.0215     0.0414    0.0071   \nLangkah t (Saat Ini)        Observasi Aktual     0.0168     0.0273    0.0072   \n\n                      MEANALP_t  d_TOTUSJH_t  d_TOTUSJZ_t  d_USFLUX_t  \\\nLangkah t-9              0.0000       0.0000       0.0000      0.0000   \nLangkah t-8              0.0000       0.0000       0.0000      0.0000   \nLangkah t-7              0.0000       0.0000       0.0000      0.0000   \nLangkah t-6              0.0000       0.0000       0.0000      0.0000   \nLangkah t-5              0.0000       0.0000       0.0000      0.0000   \nLangkah t-4              0.0000       0.0000       0.0000      0.0000   \nLangkah t-3              0.0126       0.0000       0.0000      0.0000   \nLangkah t-2              0.0134      -0.0006      -0.0103     -0.0005   \nLangkah t-1              0.0139       0.0022       0.0052      0.0001   \nLangkah t (Saat Ini)     0.0152      -0.0047      -0.0141      0.0001   \n\n                      d_MEANALP_t  \nLangkah t-9                0.0000  \nLangkah t-8                0.0000  \nLangkah t-7                0.0000  \nLangkah t-6                0.0000  \nLangkah t-5                0.0000  \nLangkah t-4                0.0000  \nLangkah t-3                0.0000  \nLangkah t-2                0.0009  \nLangkah t-1                0.0005  \nLangkah t (Saat Ini)       0.0013  "
+            }
+          ]
+        },
+        {
+          "index_zero_based": 11,
+          "type": "code",
+          "execution_count": 7,
+          "source_char_count": 4325,
+          "output_count": 4,
+          "headline": "# =========================================================================",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "text/plain",
+              "text": "<Figure size 2280x744 with 12 Axes>"
+            },
+            {
+              "output_index": 1,
+              "kind": "text/plain",
+              "text": "<Figure size 1620x576 with 1 Axes>"
+            },
+            {
+              "output_index": 2,
+              "kind": "text/plain",
+              "text": "<Figure size 1620x528 with 2 Axes>"
+            },
+            {
+              "output_index": 3,
+              "kind": "text/plain",
+              "text": "10807"
+            }
+          ]
+        },
+        {
+          "index_zero_based": 12,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 665,
+          "output_count": 0,
+          "headline": "### 4.1 Percobaan Transformasi Non-Linear Sebelum Penskalaan (`Min-Max Biasa` vs `Signed Log1p + Min-Max` vs `Yeo-Johnson + Min-Max`)",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 13,
+          "type": "code",
+          "execution_count": 8,
+          "source_char_count": 4790,
+          "output_count": 9,
+          "headline": "# =========================================================================",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "stream",
+              "text": "=== CUPLIKAN 5 BARIS DATAFRAME HASIL SIGNED LOG1P + MIN-MAX ===\n"
+            },
+            {
+              "output_index": 1,
+              "kind": "text/plain",
+              "text": "      label flare   NOAA  TOTUSJH  TOTUSJZ  USFLUX  MEANALP  R_VALUE  TOTPOT  \\\n0  Negative     N  11063   0.0701   0.2102  0.0295   0.0417   0.7083  0.0812   \n1  Negative     N  11063   0.0683   0.1761  0.0282   0.0440   0.5767  0.0736   \n2  Negative     N  11063   0.0747   0.1938  0.0286   0.0452   0.4653  0.0749   \n3  Negative     N  11063   0.0611   0.1428  0.0289   0.0485   0.3823  0.0527   \n4  Negative     N  11063   0.0665   0.1314  0.0307   0.0490   0.3439  0.0563   \n\n   SAVNCPP  AREA_ACR  ABSNJZH  \n0   0.0468    0.3552   0.2000  \n1   0.0540    0.3341   0.1419  \n2   0.0570    0.2996   0.1717  \n3   0.0548    0.3173   0.1006  \n4   0.0558    0.3340   0.0621  "
+            },
+            {
+              "output_index": 2,
+              "kind": "stream",
+              "text": "\n=== CUPLIKAN 5 BARIS DATAFRAME HASIL YEO-JOHNSON + MIN-MAX ===\n"
+            },
+            {
+              "output_index": 3,
+              "kind": "text/plain",
+              "text": "      label flare   NOAA  TOTUSJH  TOTUSJZ  USFLUX  MEANALP  R_VALUE  TOTPOT  \\\n0  Negative     N  11063   0.3021   0.4866  0.1888   0.2018   0.7073  0.3086   \n1  Negative     N  11063   0.2988   0.4548  0.1846   0.2075   0.5901  0.2958   \n2  Negative     N  11063   0.3103   0.4717  0.1858   0.2105   0.4929  0.2980   \n3  Negative     N  11063   0.2848   0.4198  0.1867   0.2183   0.4205  0.2550   \n4  Negative     N  11063   0.2954   0.4065  0.1924   0.2196   0.3866  0.2627   \n\n   SAVNCPP  AREA_ACR  ABSNJZH  \n0   0.2347    0.5211   0.5440  \n1   0.2500    0.5015   0.4891  \n2   0.2560    0.4681   0.5189  \n3   0.2516    0.4854   0.4393  \n4   0.2535    0.5013   0.3761  "
+            },
+            {
+              "output_index": 4,
+              "kind": "stream",
+              "text": "\n=== TABEL PERBANDINGAN SKEWNESS & PERSENTASE TITIK OUTLIER BOXPLOT (1.5 x IQR) ===\n"
+            },
+            {
+              "output_index": 5,
+              "kind": "text/plain",
+              "text": "  Parameter SHARP  Skew (Min-Max)  Skew (Signed Log1p)  Skew (Yeo-Johnson)  \\\n0         TOTUSJH           2.070                0.788              -0.008   \n1         TOTUSJZ           3.599                1.142              -0.005   \n2          USFLUX           1.746                0.693              -0.018   \n3         MEANALP           1.837                0.729              -0.017   \n4         R_VALUE           0.432               -0.063              -0.138   \n5          TOTPOT           1.875                0.725              -0.014   \n6         SAVNCPP           1.832                0.678              -0.019   \n7        AREA_ACR           1.122                0.468              -0.010   \n8         ABSNJZH           3.633                1.250               0.003   \n\n   Outlier Boxplot Min-Max (%)  Outlier Boxplot Log1p (%)  \\\n0                         7.10                       1.13   \n1                         9.89                       2.40   \n2                         5.98                       0.38   \n3                         6.29                       0.68   \n4                         0.00                       0.00   \n5                         6.65                       0.76   \n6                         6.32                       0.66   \n7                         1.98                       0.00   \n8                         9.50                       3.28   \n\n   Outlier Boxplot Yeo-Johnson (%)  \n0                             0.52  \n1                             0.29  \n2                             0.20  \n3                             0.27  \n4                             0.00  \n5                             0.39  \n6                             0.37  \n7                             0.00  \n8                             1.38  "
+            },
+            {
+              "output_index": 6,
+              "kind": "text/plain",
+              "text": "<Figure size 1656x1416 with 3 Axes>"
+            },
+            {
+              "output_index": 7,
+              "kind": "text/plain",
+              "text": "<Figure size 1920x1020 with 12 Axes>"
+            },
+            {
+              "output_index": 8,
+              "kind": "text/plain",
+              "text": "53244"
+            }
+          ]
+        },
+        {
+          "index_zero_based": 14,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 1321,
+          "output_count": 0,
+          "headline": "## 5. Konfigurasi Penambahan Bobot untuk Data Imbalance (*Class Weighting*) & Model **SolarFlareNet**",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 15,
+          "type": "code",
+          "execution_count": 9,
+          "source_char_count": 3406,
+          "output_count": 3,
+          "headline": "def compute_imbalance_class_weights(",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "stream",
+              "text": "=== TABEL KONFIGURASI BOBOT KELAS (CLASS WEIGHTS) UNTUK DATA IMBALANCE ===\n"
+            },
+            {
+              "output_index": 1,
+              "kind": "text/plain",
+              "text": "   Kelas       Skema Bobot  Train Negatif  Train Positif  Rasio Neg:Pos  \\\n0    >=C        unweighted          66311          18266           3.63   \n1    >=C    power_balanced          66311          18266           3.63   \n2    >=C  effective_number          66311          18266           3.63   \n3    >=C  inverse_balanced          66311          18266           3.63   \n4    >=M        unweighted          81867           2710          30.21   \n5    >=M    power_balanced          81867           2710          30.21   \n6    >=M  effective_number          81867           2710          30.21   \n7    >=M  inverse_balanced          81867           2710          30.21   \n8   >=M5        unweighted          83944            633         132.61   \n9   >=M5    power_balanced          83944            633         132.61   \n10  >=M5  effective_number          83944            633         132.61   \n11  >=M5  inverse_balanced          83944            633         132.61   \n\n    Bobot Negatif (w_0)  Bobot Positif (w_1)  \n0                   1.0                1.000  \n1                   1.0                2.312  \n2                   1.0                1.000  \n3                   1.0                3.630  \n4                   1.0                1.000  \n5                   1.0                9.164  \n6                   1.0                1.347  \n7                   1.0               20.000  \n8                   1.0                1.000  \n9                   1.0               20.000  \n10                  1.0                3.685  \n11                  1.0               20.000  "
+            },
+            {
+              "output_index": 2,
+              "kind": "text/plain",
+              "text": "<Figure size 1260x540 with 1 Axes>"
+            }
+          ]
+        },
+        {
+          "index_zero_based": 16,
+          "type": "code",
+          "execution_count": 10,
+          "source_char_count": 19254,
+          "output_count": 1,
+          "headline": "# =========================================================================",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "stream",
+              "text": "Model SolarFlareNet & mesin pelatihan berbobot imbalance siap dijalankan.\n"
+            }
+          ]
+        },
+        {
+          "index_zero_based": 17,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 613,
+          "output_count": 0,
+          "headline": "## 6. Pelatihan & Evaluasi Utama **SolarFlareNet** dengan Konfigurasi Bobot Imbalance",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 18,
+          "type": "code",
+          "execution_count": 11,
+          "source_char_count": 3773,
+          "output_count": 4,
+          "headline": "DATALOADER_WORKERS = 2 if (RUNNING_IN_COLAB and COMPUTE_DEVICE.type == \"cuda\") else 0",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "stream",
+              "text": "================================================================================\n[CLASS-WEIGHTED SOLARFLARENET] Kategori >=C | Scaling=signed_log_minmax | Dataset NJIT\n================================================================================\n  Fitur masukan   : 28 (14 fitur utama NJIT + delta temporal)\n  Distribusi Train: Raw={'neg': 66311, 'pos': 18266} -> Setelah GWN Moderat={'neg': 66311, 'pos': 18266}\n  Bobot Loss Aktif: w_neg=1.000, w_pos=2.312 (Skema=power_balanced)\n  Epoch 01 | Loss: 0.2322 | Val ACC: 80.38% | Val BACC: 75.15% | Val TSS: 0.5031 | AUC: 0.8524 *BEST*\n  Epoch 03 | Loss: 0.2153 | Val ACC: 79.62% | Val BACC: 76.03% | Val TSS: 0.5205 | AUC: 0.8543 *BEST*\n  Epoch 05 | Loss: 0.2086 | Val ACC: 80.23% | Val BACC: 74.07% | Val TSS: 0.4814 | AUC: 0.8498\n  [LR Decay] Epoch 10: 1.20e-03 -> 6.00e-04 (rollback Best Epoch 3)\n  Epoch 10 | Loss: 0.1788 | Val ACC: 77.80% | Val BACC: 74.54% | Val TSS: 0.4909 | AUC: 0.8272\n  Epoch 15 | Loss: 0.2012 | Val ACC: 79.98% | Val BACC: 74.38% | Val TSS: 0.4876 | AUC: 0.8434\n  [LR Decay] Epoch 16: 6.00e-04 -> 3.00e-04 (rollback Best Epoch 3)\n  -> Early stopping di epoch 19 (Best Epoch = 3).\n================================================================================\n[CLASS-WEIGHTED SOLARFLARENET] Kategori >=M | Scaling=signed_log_minmax | Dataset NJIT\n================================================================================\n  Fitur masukan   : 44 (22 fitur utama NJIT + delta temporal)\n  Distribusi Train: Raw={'neg': 81867, 'pos': 2710} -> Setelah GWN Moderat={'neg': 81867, 'pos': 9485}\n  Bobot Loss Aktif: w_neg=1.000, w_pos=4.059 (Skema=power_balanced)\n  Epoch 01 | Loss: 0.1591 | Val ACC: 90.52% | Val BACC: 82.25% | Val TSS: 0.6451 | AUC: 0.9135 *BEST*\n  Epoch 05 | Loss: 0.0669 | Val ACC: 90.55% | Val BACC: 79.42% | Val TSS: 0.5884 | AUC: 0.8973\n  [LR Decay] Epoch 10: 1.20e-03 -> 6.00e-04 (rollback Best Epoch 1)\n  Epoch 10 | Loss: 0.0345 | Val ACC: 92.47% | Val BACC: 75.55% | Val TSS: 0.5110 | AUC: 0.8680\n  Epoch 15 | Loss: 0.0691 | Val ACC: 92.16% | Val BACC: 76.30% | Val TSS: 0.5261 | AUC: 0.8766\n  [LR Decay] Epoch 16: 6.00e-04 -> 3.00e-04 (rollback Best Epoch 1)\n  Epoch 17 | Loss: 0.1295 | Val ACC: 90.68% | Val BACC: 82.41% | Val TSS: 0.6481 | AUC: 0.9153 *BEST*\n  Epoch 20 | Loss: 0.0940 | Val ACC: 91.32% | Val BACC: 78.18% | Val TSS: 0.5636 | AUC: 0.8853\n  [LR Decay] Epoch 22: 3.00e-04 -> 1.50e-04 (rollback Best Epoch 17)\n  Epoch 23 | Loss: 0.1165 | Val ACC: 88.92% | Val BACC: 82.81% | Val TSS: 0.6563 | AUC: 0.9135 *BEST*\n  Epoch 25 | Loss: 0.1040 | Val ACC: 90.66% | Val BACC: 81.45% | Val TSS: 0.6290 | AUC: 0.9006\n  [LR Decay] Epoch 30: 1.50e-04 -> 7.50e-05 (rollback Best Epoch 23)\n  Epoch 30 | Loss: 0.0772 | Val ACC: 90.24% | Val BACC: 79.01% | Val TSS: 0.5802 | AUC: 0.8740\n  Epoch 35 | Loss: 0.0975 | Val ACC: 90.94% | Val BACC: 81.14% | Val TSS: 0.6228 | AUC: 0.8929\n  [LR Decay] Epoch 36: 7.50e-05 -> 3.75e-05 (rollback Best Epoch 23)\n  -> Early stopping di epoch 39 (Best Epoch = 23).\n================================================================================\n[CLASS-WEIGHTED SOLARFLARENET] Kategori >=M5 | Scaling=signed_log_minmax | Dataset NJIT\n================================================================================\n  Fitur masukan   : 40 (20 fitur utama NJIT + delta temporal)\n  Distribusi Train: Raw={'neg': 83944, 'pos': 633} -> Setelah GWN Moderat={'neg': 83944, 'pos': 2215}\n  Bobot Loss Aktif: w_neg=1.000, w_pos=10.619 (Skema=power_balanced)\n  Epoch 01 | Loss: 0.1203 | Val ACC: 92.88% | Val BACC: 81.67% | Val TSS: 0.6334 | AUC: 0.9297 *BEST*\n  Epoch 02 | Loss: 0.0613 | Val ACC: 94.99% | Val BACC: 82.74% | Val TSS: 0.6547 | AUC: 0.9255 *BEST*\n  Epoch 04 | Loss: 0.0379 | Val ACC: 94.02% | Val BACC: 84.78% | Val TSS: 0.6957 | AUC: 0.9405 *BEST*\n  Epoch 05 | Loss: 0.0319 | Val ACC: 96.08% | Val BACC: 69.91% | Val TSS: 0.3982 | AUC: 0.9025\n  [LR Decay] Epoch 10: 1.20e-03 -> 6.00e-04 (rollback Best Epoch 4)\n  Epoch 10 | Loss: 0.0170 | Val ACC: 97.22% | Val BACC: 63.71% | Val TSS: 0.2743 | AUC: 0.9116\n  Epoch 15 | Loss: 0.0148 | Val ACC: 96.97% | Val BACC: 71.54% | Val TSS: 0.4309 | AUC: 0.9253\n  [LR Decay] Epoch 16: 6.00e-04 -> 3.00e-04 (rollback Best Epoch 4)\n  Epoch 20 | Loss: 0.0162 | Val ACC: 97.06% | Val BACC: 66.34% | Val TSS: 0.3268 | AUC: 0.9198\n  -> Early stopping di epoch 20 (Best Epoch = 4).\n\n=== TABEL 3: HASIL UTAMA CLASS-WEIGHTED SOLARFLARENET (DATASET NJIT) ===\n"
+            },
+            {
+              "output_index": 1,
+              "kind": "text/plain",
+              "text": "  Kelas Bobot [w0, w1]  ACC (%)  Target ACC Paper (%)  Capaian ACC (%)  \\\n0   >=C   [1.00, 2.31]    81.37                  91.5            88.93   \n1   >=M   [1.00, 4.06]    90.36                  92.8            97.37   \n2  >=M5  [1.00, 10.62]    98.08                  96.4           101.74   \n\n   BACC (%)  Capaian BACC (%)  Recall (%)  Precision (%)  TSS (Kita)  \\\n0     80.46             87.74       78.95          51.52      0.6091   \n1     85.62             93.17       80.59          20.23      0.7124   \n2     79.12             85.44       60.00          12.08      0.5823   \n\n   TSS (Paper 2023)  Capaian TSS vs 2023 (%)  TSS (Liu 2019 NJIT)  \\\n0             0.835                    72.95                0.612   \n1             0.839                    84.91                0.792   \n2             0.818                    71.19                0.881   \n\n   Capaian TSS vs Liu2019 (%)  Best Epoch  Threshold  \n0                       99.53           3      0.265  \n1                       89.95          23      0.060  \n2                       66.10           4      0.050  "
+            },
+            {
+              "output_index": 2,
+              "kind": "stream",
+              "text": "\n=== TABEL 4: EVALUASI PROBABILISTIK SEBELUM vs SESUDAH ISOTONIC CALIBRATION ===\n"
+            },
+            {
+              "output_index": 3,
+              "kind": "text/plain",
+              "text": "  Kelas  BS (Sebelum Kalibrasi)  BS (Sesudah Isotonic)  BS (Paper 2023)  \\\n0   >=C                  0.1356                 0.0959            0.285   \n1   >=M                  0.0561                 0.0208            0.244   \n2  >=M5                  0.0165                 0.0036            0.226   \n\n   BSS (Sebelum Kalibrasi)  BSS (Sesudah Isotonic)  BSS (Paper 2023)  \n0                   0.1378                  0.3897             0.409  \n1                  -1.0206                  0.2528             0.521  \n2                  -3.1065                  0.1001             0.584  "
+            }
+          ]
+        },
+        {
+          "index_zero_based": 19,
+          "type": "code",
+          "execution_count": 12,
+          "source_char_count": 2848,
+          "output_count": 2,
+          "headline": "# Visualisasi Kurva Pelatihan, Reliability Diagram, & Confusion Matrix (Seaborn & Matplotlib)",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "text/plain",
+              "text": "<Figure size 1920x1008 with 6 Axes>"
+            },
+            {
+              "output_index": 1,
+              "kind": "text/plain",
+              "text": "<Figure size 1860x528 with 3 Axes>"
+            }
+          ]
+        },
+        {
+          "index_zero_based": 20,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 687,
+          "output_count": 0,
+          "headline": "## 7. Eksperimen Perbandingan Dampak Penambahan Bobot Kelas (*Unweighted* vs *Weighted Schemes*)",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 21,
+          "type": "code",
+          "execution_count": 13,
+          "source_char_count": 3738,
+          "output_count": 3,
+          "headline": "scheme_study_rows = []",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "stream",
+              "text": "\n--- Membandingkan Skema Bobot Imbalance pada Kelas >=C ---\n  1. Tanpa Bobot (Unweighted CE)     (w_pos= 1.00) -> ACC=81.68% | BACC=74.35% | TSS=0.4871\n  2. Inverse-Balanced Weight (CE)    (w_pos= 3.63) -> ACC=83.08% | BACC=80.37% | TSS=0.6074\n  3. Power-Balanced Weight (CE)      (w_pos= 2.31) -> ACC=80.91% | BACC=80.36% | TSS=0.6072\n\n--- Membandingkan Skema Bobot Imbalance pada Kelas >=M ---\n  1. Tanpa Bobot (Unweighted CE)     (w_pos= 1.00) -> ACC=87.11% | BACC=84.71% | TSS=0.6942\n  2. Inverse-Balanced Weight (CE)    (w_pos=15.00) -> ACC=90.15% | BACC=88.17% | TSS=0.7634\n  3. Power-Balanced Weight (CE)      (w_pos= 9.16) -> ACC=90.78% | BACC=86.75% | TSS=0.7349\n\n--- Membandingkan Skema Bobot Imbalance pada Kelas >=M5 ---\n  1. Tanpa Bobot (Unweighted CE)     (w_pos= 1.00) -> ACC=98.47% | BACC=75.72% | TSS=0.5143\n  2. Inverse-Balanced Weight (CE)    (w_pos=15.00) -> ACC=98.74% | BACC=68.66% | TSS=0.3732\n  3. Power-Balanced Weight (CE)      (w_pos=15.00) -> ACC=98.74% | BACC=68.66% | TSS=0.3732\n\n=== TABEL 5: PERBANDINGAN DAMPAK KONFIGURASI BOBOT IMBALANCE PADA SOLARFLARENET ===\n"
+            },
+            {
+              "output_index": 1,
+              "kind": "text/plain",
+              "text": "   Kelas                      Konfigurasi Bobot  w_pos  ACC (%)  BACC (%)  \\\n0    >=C         1. Tanpa Bobot (Unweighted CE)   1.00    81.68     74.35   \n1    >=C        2. Inverse-Balanced Weight (CE)   3.63    83.08     80.37   \n2    >=C          3. Power-Balanced Weight (CE)   2.31    80.91     80.36   \n3    >=C  4. Power-Balanced Focal + GWN (Utama)   2.31    81.37     80.46   \n4    >=M         1. Tanpa Bobot (Unweighted CE)   1.00    87.11     84.71   \n5    >=M        2. Inverse-Balanced Weight (CE)  15.00    90.15     88.17   \n6    >=M          3. Power-Balanced Weight (CE)   9.16    90.78     86.75   \n7    >=M  4. Power-Balanced Focal + GWN (Utama)   4.06    90.36     85.62   \n8   >=M5         1. Tanpa Bobot (Unweighted CE)   1.00    98.47     75.72   \n9   >=M5        2. Inverse-Balanced Weight (CE)  15.00    98.74     68.66   \n10  >=M5          3. Power-Balanced Weight (CE)  15.00    98.74     68.66   \n11  >=M5  4. Power-Balanced Focal + GWN (Utama)  10.62    98.08     79.12   \n\n    Recall (%)  Precision (%)     TSS  BSS (Cal)  \n0        62.33          52.63  0.4871     0.2839  \n1        75.92          54.85  0.6074     0.3892  \n2        79.45          50.74  0.6072     0.3906  \n3        78.95          51.52  0.6091     0.3897  \n4        82.16          15.95  0.6942     0.2863  \n5        86.07          20.65  0.7634     0.2894  \n6        82.47          21.28  0.7349     0.3079  \n7        80.59          20.23  0.7124     0.2528  \n8        52.78          13.69  0.5143    -0.0131  \n9        38.33          13.24  0.3732     0.0731  \n10       38.33          13.24  0.3732     0.0731  \n11       60.00          12.08  0.5823     0.1001  "
+            },
+            {
+              "output_index": 2,
+              "kind": "text/plain",
+              "text": "<Figure size 1860x600 with 2 Axes>"
+            }
+          ]
+        },
+        {
+          "index_zero_based": 22,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 518,
+          "output_count": 0,
+          "headline": "### 7.1 Eksperimen Pengaruh Transformasi Non-Linear Terhadap Akurasi & TSS **SolarFlareNet**",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 23,
+          "type": "code",
+          "execution_count": 14,
+          "source_char_count": 3200,
+          "output_count": 3,
+          "headline": "transform_exp_rows = []",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "stream",
+              "text": "\n--- Menguji Pengaruh Transformasi Non-Linear pada SolarFlareNet (>=C) ---\n  1. Min-Max Linear Biasa      -> ACC=83.18% | BACC=80.05% | TSS=0.6010 | BSS=0.3685\n  2. Signed Log1p + Min-Max    -> ACC=81.37% | BACC=80.46% | TSS=0.6091 | BSS=0.3897\n  3. Yeo-Johnson + Min-Max     -> ACC=79.58% | BACC=80.26% | TSS=0.6052 | BSS=0.3850\n\n--- Menguji Pengaruh Transformasi Non-Linear pada SolarFlareNet (>=M) ---\n  1. Min-Max Linear Biasa      -> ACC=89.22% | BACC=87.27% | TSS=0.7455 | BSS=0.2907\n  2. Signed Log1p + Min-Max    -> ACC=90.36% | BACC=85.62% | TSS=0.7124 | BSS=0.2528\n  3. Yeo-Johnson + Min-Max     -> ACC=89.23% | BACC=87.32% | TSS=0.7464 | BSS=0.3285\n\n--- Menguji Pengaruh Transformasi Non-Linear pada SolarFlareNet (>=M5) ---\n  1. Min-Max Linear Biasa      -> ACC=98.87% | BACC=73.98% | TSS=0.4796 | BSS=0.1154\n  2. Signed Log1p + Min-Max    -> ACC=98.08% | BACC=79.12% | TSS=0.5823 | BSS=0.1001\n  3. Yeo-Johnson + Min-Max     -> ACC=97.95% | BACC=79.33% | TSS=0.5865 | BSS=0.0661\n\n=== TABEL 6: PERBANDINGAN PERFORMA SOLARFLARENET — LINEAR MIN-MAX vs TRANSFORMASI NON-LINEAR ===\n"
+            },
+            {
+              "output_index": 1,
+              "kind": "text/plain",
+              "text": "  Kelas        Metode Transformasi  ACC (%)  BACC (%)  Recall (%)  \\\n0   >=C    1. Min-Max Linear Biasa    83.18     80.05       74.92   \n1   >=C  2. Signed Log1p + Min-Max    81.37     80.46       78.95   \n2   >=C   3. Yeo-Johnson + Min-Max    79.58     80.26       81.38   \n3   >=M    1. Min-Max Linear Biasa    89.22     87.27       85.21   \n4   >=M  2. Signed Log1p + Min-Max    90.36     85.62       80.59   \n5   >=M   3. Yeo-Johnson + Min-Max    89.23     87.32       85.29   \n6  >=M5    1. Min-Max Linear Biasa    98.87     73.98       48.89   \n7  >=M5  2. Signed Log1p + Min-Max    98.08     79.12       60.00   \n8  >=M5   3. Yeo-Johnson + Min-Max    97.95     79.33       60.56   \n\n   Precision (%)     TSS  BS (Cal)  BSS (Cal)  Best Epoch  \n0          55.11  0.6010    0.0993     0.3685          15  \n1          51.52  0.6091    0.0959     0.3897           3  \n2          48.65  0.6052    0.0967     0.3850          10  \n3          19.04  0.7455    0.0197     0.2907           1  \n4          20.23  0.7124    0.0208     0.2528          23  \n5          19.08  0.7464    0.0187     0.3285           1  \n6          17.50  0.4796    0.0035     0.1154           1  \n7          12.08  0.5823    0.0036     0.1001           4  \n8          11.40  0.5865    0.0037     0.0661          11  "
+            },
+            {
+              "output_index": 2,
+              "kind": "text/plain",
+              "text": "<Figure size 1980x576 with 3 Axes>"
+            }
+          ]
+        },
+        {
+          "index_zero_based": 24,
+          "type": "markdown",
+          "execution_count": null,
+          "source_char_count": 194,
+          "output_count": 0,
+          "headline": "## 8. Pengemasan & Pengunduhan Hasil Eksperimen (`results_nb03/`)",
+          "plain_outputs": []
+        },
+        {
+          "index_zero_based": 25,
+          "type": "code",
+          "execution_count": 15,
+          "source_char_count": 1260,
+          "output_count": 3,
+          "headline": "INCLUDE_MODEL_WEIGHTS_IN_ZIP = False",
+          "plain_outputs": [
+            {
+              "output_index": 0,
+              "kind": "stream",
+              "text": "Daftar berkas hasil di /content/solarflarenet_nb03/results_nb03:\n  - nb03_fig10_perbandingan_model_transformasi_nonlinear.png (205.1 KB)\n  - nb03_fig1_eda_distribusi_imbalance.png (222.5 KB)\n  - nb03_fig2_korelasi_sharp9.png (354.1 KB)\n  - nb03_fig3_distribusi_sebelum_vs_sesudah_normalisasi.png (580.3 KB)\n  - nb03_fig4_boxplot_sharp9_per_kelas.png (283.8 KB)\n  - nb03_fig4b_boxplot_perbandingan_transformasi_nonlinear.png (451.3 KB)\n  - nb03_fig4c_kde_perbandingan_transformasi_nonlinear.png (614.1 KB)\n  - nb03_fig5_sekuens_temporal_dan_gwn.png (293.8 KB)\n  - nb03_fig6_perbandingan_skema_bobot_kelas.png (154.5 KB)\n  - nb03_fig7_kurva_training_dan_kalibrasi.png (645.8 KB)\n  - nb03_fig8_confusion_matrices.png (197.0 KB)\n  - nb03_fig9_perbandingan_kinerja_bobot_imbalance.png (208.5 KB)\n  - nb03_solarflarenet_weighted_C.pt (343.4 KB)\n  - nb03_solarflarenet_weighted_M.pt (349.8 KB)\n  - nb03_solarflarenet_weighted_M5.pt (348.1 KB)\n  - nb03_tabel_0_eda_distribusi_mentah.csv (0.6 KB)\n  - nb03_tabel_1_statistik_preprocessing_fitur.csv (1.9 KB)\n  - nb03_tabel_1b_perbandingan_transformasi_nonlinear.csv (0.5 KB)\n  - nb03_tabel_2_konfigurasi_bobot_imbalance.csv (0.6 KB)\n  - nb03_tabel_3_hasil_utama_class_weighted.csv (0.5 KB)\n  - nb03_tabel_4_probabilistik_isotonic.csv (0.3 KB)\n  - nb03_tabel_5_studi_perbandingan_bobot_imbalance.csv (1.0 KB)\n  - nb03_tabel_6_eksperimen_transformasi_nonlinear.csv (0.8 KB)\n\nArsip siap unduh: /content/solarflarenet_nb03/solarflarenet_nb03_classweight_results.zip (3.58 MB)\n"
+            },
+            {
+              "output_index": 1,
+              "kind": "text/plain",
+              "text": "<IPython.core.display.Javascript object>"
+            },
+            {
+              "output_index": 2,
+              "kind": "text/plain",
+              "text": "<IPython.core.display.Javascript object>"
+            }
+          ]
+        }
+      ],
+      "code_cell_count": 15,
+      "output_cell_count": 15,
+      "error_outputs": [],
+      "non_null_execution_counts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  },
+  "modules": [
+    {
+      "path": "src/__init__.py",
+      "module_docstring": "SolarFlareNet PyTorch Reimplementation Package (Tugas Besar Deep Learning ITERA).",
+      "line_count": 57,
+      "definitions": []
+    },
+    {
+      "path": "src/config.py",
+      "module_docstring": "Konfigurasi global, daftar fitur SHARP, dan target performa paper SolarFlareNet.",
+      "line_count": 87,
+      "definitions": [
+        {
+          "name": "ExperimentConfig",
+          "kind": "ClassDef",
+          "line_start": 47,
+          "line_end": 87,
+          "docstring": "Konfigurasi eksperimen tunggal untuk reproducibility.",
+          "methods": [
+            {
+              "name": "data_dir",
+              "line_start": 80,
+              "line_end": 81
+            },
+            {
+              "name": "results_dir",
+              "line_start": 84,
+              "line_end": 87
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/dataset.py",
+      "module_docstring": "Pipeline data: Min-Max Normalization (Eq. 8), AR Time-Series Windowing (m=10) + Zero-Padding, dan GWN Augmentation.",
+      "line_count": 238,
+      "definitions": [
+        {
+          "name": "get_feature_columns",
+          "kind": "FunctionDef",
+          "line_start": 14,
+          "line_end": 24,
+          "docstring": "Mengembalikan daftar kolom fitur yang digunakan ('sharp9' atau 'all40').",
+          "methods": []
+        },
+        {
+          "name": "minmax_normalize_splits",
+          "kind": "FunctionDef",
+          "line_start": 27,
+          "line_end": 52,
+          "docstring": "Min-Max Normalization sesuai Persamaan (8) Abduallah et al. (2023):\n    q_i^k = (p_i^k - min_i) / (max_i - min_i)\nParameter min dan max HANYA dihitung dari training set untuk mencegah data leakage.",
+          "methods": []
+        },
+        {
+          "name": "build_ar_sequences",
+          "kind": "FunctionDef",
+          "line_start": 55,
+          "line_end": 91,
+          "docstring": "Membentuk window time-series [x_{t-m+1}, ..., x_t] per Active Region (NOAA).\nSesuai Section 'Data labeling' (halaman 6-7):\n- Data diurutkan per NOAA AR berdasarkan timestamp.\n- Jika panjang historis di awal AR < seq_len (m=10), digunakan zero-padding di sebelah kiri\n  SETELAH normalisasi agar zero-padding tidak mempengaruhi proses normalisasi.",
+          "methods": []
+        },
+        {
+          "name": "apply_gwn_augmentation",
+          "kind": "FunctionDef",
+          "line_start": 94,
+          "line_end": 136,
+          "docstring": "Gaussian White Noise (GWN) Data Augmentation sesuai Section 'Data augmentation' (halaman 7):\n- Noise acak stasioner dengan mean = 0 dan std = 5% (0.05) dari standar deviasi fitur.\n- HANYA diterapkan pada kelas minoritas (Positive) selama training.\n- Data validasi dan pengujian TIDAK pernah diaugmentasi.",
+          "methods": []
+        },
+        {
+          "name": "SolarFlareSequenceDataset",
+          "kind": "ClassDef",
+          "line_start": 139,
+          "line_end": 150,
+          "docstring": "PyTorch Dataset untuk sequence parameter SHARP berdimensi (m, F).",
+          "methods": [
+            {
+              "name": "__init__",
+              "line_start": 142,
+              "line_end": 144
+            },
+            {
+              "name": "__len__",
+              "line_start": 146,
+              "line_end": 147
+            },
+            {
+              "name": "__getitem__",
+              "line_start": 149,
+              "line_end": 150
+            }
+          ]
+        },
+        {
+          "name": "load_flare_splits",
+          "kind": "FunctionDef",
+          "line_start": 153,
+          "line_end": 158,
+          "docstring": "Memuat training.csv, validation.csv, dan testing.csv dari direktori kelas (C, M, atau M5).",
+          "methods": []
+        },
+        {
+          "name": "prepare_dataloaders",
+          "kind": "FunctionDef",
+          "line_start": 161,
+          "line_end": 238,
+          "docstring": "Pipeline lengkap: load CSV -> Min-Max -> Sequence m=10 + Zero-Padding -> GWN -> DataLoader.",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "path": "src/metrics.py",
+      "module_docstring": "Metrik evaluasi deterministik (Eq. 1-5), probabilistik (Eq. 6-7), Isotonic Calibration, dan Capaian Tugas Besar.",
+      "line_count": 122,
+      "definitions": [
+        {
+          "name": "compute_deterministic_metrics",
+          "kind": "FunctionDef",
+          "line_start": 9,
+          "line_end": 51,
+          "docstring": "Menghitung metrik klasifikasi deterministik sesuai Persamaan (1)-(5) Abduallah et al. (2023):\n- Recall    = TP / (TP + FN)\n- Precision = TP / (TP + FP)\n- ACC       = (TP + TN) / (TP + FP + TN + FN)\n- BACC      = 0.5 * (TP / (TP + FN) + TN / (TN + FP))\n- TSS       = TP / (TP + FN) - FP / (FP + TN)   [Metrik utama prediksi solar flare]",
+          "methods": []
+        },
+        {
+          "name": "compute_probabilistic_metrics",
+          "kind": "FunctionDef",
+          "line_start": 54,
+          "line_end": 71,
+          "docstring": "Menghitung Brier Score (BS) dan Brier Skill Score (BSS) sesuai Persamaan (6)-(7) Abduallah et al. (2023):\n- BS  = (1 / N) * sum((y_i - y_hat_i)^2)    [0 = sempurna]\n- BSS = 1 - BS / ((1 / N) * sum((y_i - y_bar)^2))  [1 = sempurna]",
+          "methods": []
+        },
+        {
+          "name": "calibrate_probabilities_isotonic",
+          "kind": "FunctionDef",
+          "line_start": 74,
+          "line_end": 87,
+          "docstring": "Kalibrasi probabilitas menggunakan Isotonic Regression sesuai Section\n'Probabilistic forecasting with calibration' (halaman 4).\nModel kalibrasi di-fit pada probabilitas validation set agar tidak terjadi data leakage ke test set.",
+          "methods": []
+        },
+        {
+          "name": "find_optimal_tss_threshold",
+          "kind": "FunctionDef",
+          "line_start": 90,
+          "line_end": 104,
+          "docstring": "Mencari threshold probabilitas terbaik pada validation set untuk memaksimalkan TSS (Eksperimen 3).",
+          "methods": []
+        },
+        {
+          "name": "compute_achievement_ratio",
+          "kind": "FunctionDef",
+          "line_start": 107,
+          "line_end": 122,
+          "docstring": "Menghitung Capaian sesuai Tabel 1 Spesifikasi Tugas Besar Deep Learning ITERA:\n    Capaian = hasil / angka_paper\n- >= 95%       : Tercapai (Nilai komponen reproduksi maksimal 100%)\n- 90% - < 95%  : Mendekati (Maksimal 85%)\n- < 90%        : Belum mencapai ambang (Maksimal 60%; wajib analisis selisih)",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "path": "src/models.py",
+      "module_docstring": "Arsitektur PyTorch SolarFlareNet (Fig. 3), 4 Varian Ablation Study (Table 6), dan SolarFlareNetPlus (Eksperimen 3).",
+      "line_count": 269,
+      "definitions": [
+        {
+          "name": "SequenceBatchNorm",
+          "kind": "ClassDef",
+          "line_start": 7,
+          "line_end": 16,
+          "docstring": "Wrapper BatchNorm1d untuk tensor sequence berbentuk (batch, seq_len, features).",
+          "methods": [
+            {
+              "name": "__init__",
+              "line_start": 10,
+              "line_end": 12
+            },
+            {
+              "name": "forward",
+              "line_start": 14,
+              "line_end": 16
+            }
+          ]
+        },
+        {
+          "name": "TransformerEncoderBlock",
+          "kind": "ClassDef",
+          "line_start": 19,
+          "line_end": 66,
+          "docstring": "Satu blok Transformer Encoder Block (TEB) sesuai Figure 3 & halaman 8 Abduallah et al. (2023):\nDropout -> Multi-Head Attention (4 heads) -> Batch Normalization -> Conv1D -> LSTM.",
+          "methods": [
+            {
+              "name": "__init__",
+              "line_start": 25,
+              "line_end": 55
+            },
+            {
+              "name": "forward",
+              "line_start": 57,
+              "line_end": 66
+            }
+          ]
+        },
+        {
+          "name": "SolarFlareNet",
+          "kind": "ClassDef",
+          "line_start": 69,
+          "line_end": 165,
+          "docstring": "Reimplementasi SolarFlareNet (Abduallah et al., 2023, Scientific Reports, Fig. 3):\n    Input (B, m, F)\n    -> Batch Normalization\n    -> Conv1D                  [dihapus pada SolarFlareNet-Conv & -ConvL]\n    -> LSTM + Regularization   [dihapus pada SolarFlareNet-L & -ConvL]\n    -> Batch Normalization\n    -> 4 x Transformer Encoder Block (TEB)  [dihapus pada SolarFlareNet-T]\n    -> Dropout -> Dense -> Dropout -> Dense (2 logits) -> Softmax (saat inferensi)",
+          "methods": [
+            {
+              "name": "__init__",
+              "line_start": 81,
+              "line_end": 143
+            },
+            {
+              "name": "forward",
+              "line_start": 145,
+              "line_end": 165
+            }
+          ]
+        },
+        {
+          "name": "SolarFlareNetPlus",
+          "kind": "ClassDef",
+          "line_start": 168,
+          "line_end": 244,
+          "docstring": "Eksperimen 3 (Peningkatan Arsitektur): SolarFlareNet+\nModifikasi berbasis hipotesis untuk meningkatkan TSS & stabilitas gradien:\n1. Multi-scale Conv1D (kernel 3 & 5) untuk menangkap evolusi magnetik cepat dan lambat.\n2. Bidirectional LSTM untuk konteks temporal dua arah dalam jendela m=10.\n3. Residual LayerNorm + Transformer Encoder Blocks.\n4. Learned Attention Pooling atas seluruh m=10 langkah waktu (menggantikan hanya timestep terakhir).",
+          "methods": [
+            {
+              "name": "__init__",
+              "line_start": 178,
+              "line_end": 228
+            },
+            {
+              "name": "forward",
+              "line_start": 230,
+              "line_end": 244
+            }
+          ]
+        },
+        {
+          "name": "build_model",
+          "kind": "FunctionDef",
+          "line_start": 247,
+          "line_end": 269,
+          "docstring": "Factory function untuk SolarFlareNet, 4 varian ablation (Table 6), dan SolarFlareNetPlus.",
+          "methods": []
+        }
+      ]
+    },
+    {
+      "path": "src/trainer.py",
+      "module_docstring": "Training loop PyTorch dengan Focal Loss (Eksperimen 1), Early Stopping (Val TSS), dan Evaluasi Lengkap.",
+      "line_count": 250,
+      "definitions": [
+        {
+          "name": "set_seed",
+          "kind": "FunctionDef",
+          "line_start": 23,
+          "line_end": 29,
+          "docstring": "Menetapkan random seed di Python, NumPy, dan PyTorch untuk reproducibility.",
+          "methods": []
+        },
+        {
+          "name": "FocalLoss",
+          "kind": "ClassDef",
+          "line_start": 32,
+          "line_end": 52,
+          "docstring": "Focal Loss (Lin et al., 2017) untuk menangani class imbalance ekstrem pada solar flare >=M dan >=M5.0.\n    FL(p_t) = -alpha_t * (1 - p_t)^gamma * log(p_t)",
+          "methods": [
+            {
+              "name": "__init__",
+              "line_start": 38,
+              "line_end": 41
+            },
+            {
+              "name": "forward",
+              "line_start": 43,
+              "line_end": 52
+            }
+          ]
+        },
+        {
+          "name": "predict_probabilities",
+          "kind": "FunctionDef",
+          "line_start": 56,
+          "line_end": 73,
+          "docstring": "Menghasilkan probabilitas Softmax kelas positif (flare) dan label asli.",
+          "methods": []
+        },
+        {
+          "name": "train_and_evaluate",
+          "kind": "FunctionDef",
+          "line_start": 76,
+          "line_end": 250,
+          "docstring": "Melatih model, melakukan early stopping berdasarkan Validation TSS,\ndan mengevaluasi metrik deterministik + probabilistik (sebelum & sesudah Isotonic Calibration).",
+          "methods": []
+        }
+      ]
+    }
+  ],
+  "repository_artifacts": [
+    {
+      "path": ".gitattributes",
+      "category": "repository_metadata_or_placeholder"
+    },
+    {
+      "path": ".gitignore",
+      "category": "repository_metadata_or_placeholder"
+    },
+    {
+      "path": "PAPER_TO_CODE.md",
+      "category": "project_documentation"
+    },
+    {
+      "path": "README.md",
+      "category": "project_documentation"
+    },
+    {
+      "path": "data/raw/Table2README.txt",
+      "category": "upstream_dataset_metadata"
+    },
+    {
+      "path": "docs/.gitkeep",
+      "category": "repository_metadata_or_placeholder"
+    },
+    {
+      "path": "docs/laporan_ieee/IEEEtran.bst",
+      "category": "manuscript_or_template"
+    },
+    {
+      "path": "docs/laporan_ieee/IEEEtran.cls",
+      "category": "manuscript_or_template"
+    },
+    {
+      "path": "docs/laporan_ieee/README.md",
+      "category": "project_documentation"
+    },
+    {
+      "path": "docs/laporan_ieee/figures/fig4_ablation_C.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "docs/laporan_ieee/figures/nb03_fig10_perbandingan_model_transformasi_nonlinear.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "docs/laporan_ieee/figures/nb03_fig1_eda_distribusi_imbalance.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "docs/laporan_ieee/figures/nb03_fig2_korelasi_sharp9.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "docs/laporan_ieee/figures/nb03_fig3_distribusi_sebelum_vs_sesudah_normalisasi.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "docs/laporan_ieee/figures/nb03_fig4_boxplot_sharp9_per_kelas.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "docs/laporan_ieee/figures/nb03_fig4b_boxplot_perbandingan_transformasi_nonlinear.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "docs/laporan_ieee/figures/nb03_fig4c_kde_perbandingan_transformasi_nonlinear.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "docs/laporan_ieee/figures/nb03_fig5_sekuens_temporal_dan_gwn.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "docs/laporan_ieee/figures/nb03_fig6_perbandingan_skema_bobot_kelas.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "docs/laporan_ieee/figures/nb03_fig7_kurva_training_dan_kalibrasi.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "docs/laporan_ieee/figures/nb03_fig8_confusion_matrices.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "docs/laporan_ieee/figures/nb03_fig9_perbandingan_kinerja_bobot_imbalance.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "docs/laporan_ieee/main.aux",
+      "category": "compiled_manuscript_artifact"
+    },
+    {
+      "path": "docs/laporan_ieee/main.bbl",
+      "category": "compiled_manuscript_artifact"
+    },
+    {
+      "path": "docs/laporan_ieee/main.blg",
+      "category": "compiled_manuscript_artifact"
+    },
+    {
+      "path": "docs/laporan_ieee/main.fdb_latexmk",
+      "category": "compiled_manuscript_artifact"
+    },
+    {
+      "path": "docs/laporan_ieee/main.fls",
+      "category": "compiled_manuscript_artifact"
+    },
+    {
+      "path": "docs/laporan_ieee/main.log",
+      "category": "compiled_manuscript_artifact"
+    },
+    {
+      "path": "docs/laporan_ieee/main.out",
+      "category": "compiled_manuscript_artifact"
+    },
+    {
+      "path": "docs/laporan_ieee/main.pdf",
+      "category": "compiled_manuscript_artifact"
+    },
+    {
+      "path": "docs/laporan_ieee/main.synctex.gz",
+      "category": "compiled_manuscript_artifact"
+    },
+    {
+      "path": "docs/laporan_ieee/main.tex",
+      "category": "manuscript_or_template"
+    },
+    {
+      "path": "docs/laporan_ieee/references.bib",
+      "category": "manuscript_or_template"
+    },
+    {
+      "path": "notebooks/03_SolarFlareNet_Imbalance_ClassWeight_and_Preprocessing.ipynb",
+      "category": "research_notebook"
+    },
+    {
+      "path": "notebooks/arsip/01_SolarFlareNet_Reimplementation_and_Experiments.ipynb",
+      "category": "research_notebook"
+    },
+    {
+      "path": "notebooks/arsip/02_SolarFlareNet_Colab_L4_RunAndGo.ipynb",
+      "category": "research_notebook"
+    },
+    {
+      "path": "requirements.txt",
+      "category": "environment_dependencies"
+    },
+    {
+      "path": "results/.gitkeep",
+      "category": "repository_metadata_or_placeholder"
+    },
+    {
+      "path": "results/nb03_fig10_perbandingan_model_transformasi_nonlinear.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "results/nb03_fig1_eda_distribusi_imbalance.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "results/nb03_fig2_korelasi_sharp9.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "results/nb03_fig3_distribusi_sebelum_vs_sesudah_normalisasi.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "results/nb03_fig4_boxplot_sharp9_per_kelas.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "results/nb03_fig4b_boxplot_perbandingan_transformasi_nonlinear.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "results/nb03_fig4c_kde_perbandingan_transformasi_nonlinear.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "results/nb03_fig5_sekuens_temporal_dan_gwn.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "results/nb03_fig6_perbandingan_skema_bobot_kelas.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "results/nb03_fig7_kurva_training_dan_kalibrasi.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "results/nb03_fig8_confusion_matrices.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "results/nb03_fig9_perbandingan_kinerja_bobot_imbalance.png",
+      "category": "result_figure_or_duplicate"
+    },
+    {
+      "path": "results/nb03_tabel_0_eda_distribusi_mentah.csv",
+      "category": "executed_stage2_result_table"
+    },
+    {
+      "path": "results/nb03_tabel_1_statistik_preprocessing_fitur.csv",
+      "category": "executed_stage2_result_table"
+    },
+    {
+      "path": "results/nb03_tabel_1b_perbandingan_transformasi_nonlinear.csv",
+      "category": "executed_stage2_result_table"
+    },
+    {
+      "path": "results/nb03_tabel_2_konfigurasi_bobot_imbalance.csv",
+      "category": "executed_stage2_result_table"
+    },
+    {
+      "path": "results/nb03_tabel_3_hasil_utama_class_weighted.csv",
+      "category": "executed_stage2_result_table"
+    },
+    {
+      "path": "results/nb03_tabel_4_probabilistik_isotonic.csv",
+      "category": "executed_stage2_result_table"
+    },
+    {
+      "path": "results/nb03_tabel_5_studi_perbandingan_bobot_imbalance.csv",
+      "category": "executed_stage2_result_table"
+    },
+    {
+      "path": "results/nb03_tabel_6_eksperimen_transformasi_nonlinear.csv",
+      "category": "executed_stage2_result_table"
+    },
+    {
+      "path": "solarflarenet_nb03_classweight_results.zip",
+      "category": "packaged_stage2_outputs"
+    },
+    {
+      "path": "src/__init__.py",
+      "category": "research_implementation"
+    },
+    {
+      "path": "src/config.py",
+      "category": "research_implementation"
+    },
+    {
+      "path": "src/dataset.py",
+      "category": "research_implementation"
+    },
+    {
+      "path": "src/metrics.py",
+      "category": "research_implementation"
+    },
+    {
+      "path": "src/models.py",
+      "category": "research_implementation"
+    },
+    {
+      "path": "src/trainer.py",
+      "category": "research_implementation"
+    }
+  ],
+  "studies": [
+    {
+      "id": "stage1",
+      "status": "archived_exploratory_outputs_with_incomplete_execution_provenance",
+      "scope": [
+        "baseline 3 binary tasks",
+        "4 ablation modifications plus reused baseline on C",
+        "focal SHARP9 across 3 tasks",
+        "all40 CE across 3 tasks",
+        "SolarFlareNetPlus all40 focal threshold across 3 tasks",
+        "isotonic calibration across 3 tasks"
+      ],
+      "source_path": "notebooks/arsip/01_SolarFlareNet_Reimplementation_and_Experiments.ipynb",
+      "settings": {
+        "seed": 42,
+        "batch_size": 512,
+        "d_model": 64,
+        "epochs_max": 12,
+        "early_stop_patience": 4,
+        "learning_rate": 0.0015,
+        "dropout": 0.2,
+        "window_length": 10,
+        "normalization": "train-fit Min-Max, output clip [-.5,1.5]",
+        "gwn": "positive training oversampling to 1:1, noise .05 feature std",
+        "class_weight_definition": "computed after augmentation, hence equal weights when fully balanced",
+        "decision_threshold": "0.5 raw probabilities except Plus validation-tuned raw threshold",
+        "best_epoch_criterion": "validation TSS at raw threshold .5",
+        "optimizer": "AdamW",
+        "weight_decay": 0.0001,
+        "focal_gamma": 2.0,
+        "scheduler": "ReduceLROnPlateau except Plus CosineAnnealingLR"
+      },
+      "provenance_note": "Setup cell2 saved ModuleNotFoundError: No module named src; later cached tables/logs remain but code-cell execution counters are null. Label as exploratory archived results and distinguish from orderly executed notebook03 evidence."
+    },
+    {
+      "id": "stage2",
+      "status": "recorded_results",
+      "scope": [
+        "EDA and feature distributions",
+        "raw class weight illustration",
+        "primary weighted focal model across 3 tasks",
+        "3 CE weighting comparisons per task plus reused primary",
+        "linear/log/Yeo-Johnson across 3 tasks",
+        "isotonic calibration across 3 tasks"
+      ],
+      "source_path": "notebooks/03_SolarFlareNet_Imbalance_ClassWeight_and_Preprocessing.ipynb",
+      "settings": {
+        "seed": 42,
+        "batch_size": 256,
+        "embedding_dim": 32,
+        "input_features": {
+          "C": 28,
+          "M": 44,
+          "M5": 40
+        },
+        "base_top_k": {
+          "C": 14,
+          "M": 22,
+          "M5": 20
+        },
+        "append_temporal_deltas": true,
+        "window_length": 10,
+        "activation": "GELU",
+        "pooling": "concatenated last hidden and mean temporal hidden",
+        "num_heads": 4,
+        "num_blocks": 4,
+        "dropout": 0.25,
+        "focal_gamma": 1.5,
+        "label_smoothing": 0.02,
+        "learning_rate": 0.0012,
+        "weight_decay": 0.0005,
+        "main_epochs_max": 200,
+        "main_patience": 16,
+        "weight_comparison_epochs_max": 80,
+        "weight_comparison_patience": 10,
+        "transform_comparison_epochs_max": 120,
+        "transform_comparison_patience": 12,
+        "decision_threshold": "validation-selected calibrated probability threshold",
+        "best_epoch_criterion": "0.55 TSS + 0.20 ACC + 0.25 AUC on validation",
+        "threshold_objective": "0.75 TSS + 0.25 ACC on calibrated validation",
+        "offline_gwn_target_positive_negative_ratio": 0.2,
+        "offline_gwn_max_positive_multiplier": 3.5,
+        "positive_counts_after_gwn": {
+          "C": 18266,
+          "M": 9485,
+          "M5": 2215
+        }
+      }
+    },
+    {
+      "id": "available_unrun",
+      "status": "implementation_available_no_saved_results",
+      "source_path": "notebooks/arsip/02_SolarFlareNet_Colab_L4_RunAndGo.ipynb",
+      "supported_workflows": [
+        "SolarFlareNet2023 dataset download with NJIT2019 fallback",
+        "24/48/72 hour configured horizons",
+        "12 minute configured cadence for 2023",
+        "quality filtering",
+        "holdout evaluation",
+        "10-fold StratifiedGroupKFold by NOAA AR with inner validation",
+        "feature study sharp9/sharp25/topk/all40 and deltas",
+        "architectural ablation",
+        "mid-gap zero-padding"
+      ],
+      "excluded_from_completed_research_claims": [
+        "10-fold CV results",
+        "2023 dataset experiments",
+        "48 or 72 hour prediction results",
+        "multi-seed confidence intervals"
+      ]
+    }
+  ],
+  "boundaries": [
+    "Archived notebook01 setup cell2 contains ModuleNotFoundError: No module named src. Most cached result cells have null execution_count. Do not call its saved notebook a complete successful reproducible execution. Cached findings can be documented as exploratory with this limitation.",
+    "Same NJIT2019 splits used in recorded stages: 84577 train,26473 validation,44689 test per label task. Do not triple-count unique observations merely because three target thresholds exist.",
+    "Stage1 and stage2 vary architecture, input features, transforms, augmentation, budget, calibration use and threshold selection. Cross-stage numeric changes do not isolate one causal modification.",
+    "Archived baseline/ablation source outputs remain present even though old CSVs were removed from current results/.",
+    "Primary source probabilities and model checkpoints are not in current Git tree; ZIP default excludes .pt. Aggregate result verification only.",
+    "A single seed is configured; do not claim statistical significance, confidence intervals, or robust best method without repeated/grouped validation.",
+    "No evidence of executed notebook02 workflows; describe planned capability/future work only.",
+    "Upstream feature headers have surprising numeric magnitudes, also present in original NJIT CSV; this is not a proven repository remapping defect.",
+    "Validation used for selection/calibration/threshold in stage2; report its reuse and keep held-out test claims qualified.",
+    "Current README and mapping document use older reproduction-target wording and outdated paths. Treat them as implementation context, not the framing requested by user."
+  ],
+  "paper_plan": {
+    "must_include": [
+      "Research problem/questions and own contributions",
+      "NJIT dataset/splits/imbalance",
+      "Two sequential executed stages with distinct settings",
+      "Stage1 archived exploratory baseline and three modifications across all tasks, explicitly noting incomplete execution provenance",
+      "Stage1 ablation on C",
+      "Stage2 weighting comparison",
+      "Stage2 transformation comparison",
+      "Calibration benefit and precision-recall tradeoff",
+      "Limitations and available unrun notebook02 capabilities only as future work"
+    ],
+    "main_tables": [
+      "Dataset split and positive counts",
+      "Stage1 compact TSS/BSS across baseline, focal9, all40CE, Plus",
+      "Stage1 C ablation compact table",
+      "Stage2 primary ACC/BACC/recall/precision/TSS plus thresholds",
+      "Stage2 weight TSS/BSS comparison",
+      "Stage2 transform TSS/BSS comparison",
+      "Compact before/after calibration table, or merge into primary table"
+    ],
+    "appendix": [
+      "All extracted exact table columns",
+      "Full hyperparameters and scheduler settings",
+      "All preprocessing feature statistics and boxplots",
+      "All curve/diagnostic figures",
+      "Code-to-research evidence mapping and archived output provenance",
+      "Future-work notebook02 implementation map"
+    ],
+    "do_not_include_as_own_results": [
+      "Reference paper target metrics and achievement percentages",
+      "Unrun notebook02 output tables",
+      "Claims of causal gradient instability/overfitting reduction without diagnostics",
+      "Statistical significance or performance superiority beyond the stored experiments"
+    ]
+  },
+  "derived_views": {
+    "stage1_tss_bss": {
+      "source_table_id": "stage1_modification_experiments",
+      "operation": "Pivot only; exact saved values retained. No training or new estimated values.",
+      "rows": [
+        {
+          "Configuration": "Baseline (SolarFlareNet + SHARP-9 + CE)",
+          ">=C TSS": 0.4907,
+          ">=C BSS": 0.2823,
+          ">=M TSS": 0.6275,
+          ">=M BSS": 0.2591,
+          ">=M5 TSS": 0.4796,
+          ">=M5 BSS": -0.0123
+        },
+        {
+          "Configuration": "Exp 1: Focal Loss (SHARP-9)",
+          ">=C TSS": 0.5313,
+          ">=C BSS": 0.295,
+          ">=M TSS": 0.5016,
+          ">=M BSS": 0.1453,
+          ">=M5 TSS": 0.4073,
+          ">=M5 BSS": 0.0651
+        },
+        {
+          "Configuration": "Exp 2: Feature Expansion (All-40 + CE)",
+          ">=C TSS": 0.5164,
+          ">=C BSS": 0.3126,
+          ">=M TSS": 0.4044,
+          ">=M BSS": 0.0975,
+          ">=M5 TSS": 0.1656,
+          ">=M5 BSS": 0.0137
+        },
+        {
+          "Configuration": "Exp 3: SolarFlareNet+ (All-40 + Focal + OptThr)",
+          ">=C TSS": 0.5313,
+          ">=C BSS": 0.3343,
+          ">=M TSS": 0.3763,
+          ">=M BSS": 0.0325,
+          ">=M5 TSS": 0.4896,
+          ">=M5 BSS": 0.0554
+        }
+      ]
+    }
+  }
+}
