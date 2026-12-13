@@ -1,333 +1,205 @@
 \documentclass[conference,a4paper]{IEEEtran}
-\IEEEoverridecommandlockouts
-% ============================================================================
-% Template Laporan Tugas Besar Pembelajaran Mendalam (IF25-40401)
-% Teknik Informatika - Institut Teknologi Sumatera (ITERA)
-% Mengacu pada format IEEE Conference A4 + footer + Video YouTube + Pernyataan
-% ============================================================================
-
-\usepackage{cite}
-\usepackage{amsmath,amssymb,amsfonts}
-\usepackage{algorithmic}
-\usepackage{graphicx}
-\usepackage{textcomp}
-\usepackage{xcolor}
-\usepackage{booktabs}
-\usepackage{multirow}
-\usepackage[hidelinks]{hyperref}
-
-% Running footer di bagian bawah setiap halaman (termasuk halaman pertama)
-\makeatletter
-\def\ps@IEEEtitlepagestyle{%
-  \def\@oddhead{}%
-  \def\@evenhead{}%
-  \def\@oddfoot{\hfil\normalfont\footnotesize Makalah IF25-40401 Pembelajaran Mendalam, Semester Ganjil Tahun 2026/2027\hfil}%
-  \def\@evenfoot{\@oddfoot}%
-}
-\def\ps@headings{%
-  \def\@oddhead{}%
-  \def\@evenhead{}%
-  \def\@oddfoot{\hfil\normalfont\footnotesize Makalah IF25-40401 Pembelajaran Mendalam, Semester Ganjil Tahun 2026/2027\hfil}%
-  \def\@evenfoot{\@oddfoot}%
-}
-\makeatother
-\pagestyle{headings}
-
-\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
-    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
-
+\input{paper_common}
+% Tabel dan caption 9 pt agar terbaca pada ukuran cetak satu kolom.
+\usepackage{etoolbox}
+\AtBeginEnvironment{table}{\small\let\footnotesize\small}
+\AtBeginEnvironment{figure}{\let\footnotesize\small}
+% Sumber hasil: snapshot repository f2ce154d7800500a0efd5001e653305c73b6c1ea.
+% Naskah penelitian kelompok; paper rujukan menjadi landasan teori dan metode.
 \begin{document}
-
-% CATATAN TEMPLATE: Dilarang menggunakan simbol, karakter khusus, atau rumus matematika pada Judul dan Abstrak.
-\title{Reimplementasi dan Optimasi SolarFlareNet untuk Prediksi Solar Flare Berbasis Transformer\\
-{\large Penanganan Class Imbalance dan Transformasi Fitur Non-Linear pada Parameter Magnetik SHARP}}
-
-% ============================================================================
-% GANTI NAMA, NIM, DAN EMAIL ANGGOTA KELOMPOK (3-5 MAHASISWA) DI BAWAH INI
-% Sesuai aturan template: afiliasi yang sama tidak perlu diulang per penulis.
-% ============================================================================
-\author{
-\IEEEauthorblockN{Nama Anggota 1 - NIM1, Nama Anggota 2 - NIM2, Nama Anggota 3 - NIM3, Nama Anggota 4 - NIM4}
-\IEEEauthorblockA{Program Studi Teknik Informatika\\
-Fakultas Teknologi Industri\\
-Institut Teknologi Sumatera, Jalan Terusan Ryacudu, Lampung Selatan\\
-E-mail: email1@student.itera.ac.id, email2@student.itera.ac.id, email3@student.itera.ac.id, email4@student.itera.ac.id}
-}
-
+\title{Evaluasi Strategi Penanganan Ketimpangan Kelas dan Prapemrosesan Fitur pada Adaptasi SolarFlareNet untuk Prediksi Solar Flare}
+\author{\IEEEauthorblockN{\NamaPenulis}\IEEEauthorblockA{\AfiliasiPenulis}}
 \maketitle
 
 \begin{abstract}
-Solar flare merupakan ledakan energi magnetik di atmosfer Matahari yang berpotensi mengganggu komunikasi radio frekuensi tinggi, navigasi satelit, dan jaringan listrik di Bumi. Penelitian ini mereimplementasikan kerangka kerja deep learning berbasis Transformer, yakni SolarFlareNet oleh Abduallah et al. pada tahun 2023, menggunakan PyTorch untuk memprediksi kemunculan solar flare kelas C ke atas, M ke atas, dan M5.0 ke atas dalam rentang 24 jam ke depan. Eksperimen dilakukan pada dataset publik NJIT oleh Liu et al. pada tahun 2019 yang terdiri atas 155.739 sampel deret waktu parameter magnetik Space-weather HMI Active Region Patches (SHARP) dengan pemisahan ketat berbasis Active Region (AR) tanpa kebocoran data. Selain mereproduksi arsitektur dasar Conv1D, LSTM, dan empat Transformer Encoder Block beserta kalibrasi probabilistik Isotonic Regression dan studi ablasi, kami menjalankan eksperimen tambahan berupa perbandingan skema pembobotan kelas (Inverse-Balanced, Power-Balanced, dan Focal Loss dengan Gaussian White Noise) serta transformasi fitur non-linear (Signed Log1p dan Yeo-Johnson). Hasil eksperimen menunjukkan bahwa kalibrasi Isotonic Regression secara konsisten memperbaiki Brier Score (BS) dan Brier Skill Score (BSS) pada seluruh kelas, dengan BSS kelas C ke atas mencapai 0,3897 atau 95,3 persen dari target paper. Skema Inverse-Balanced meningkatkan True Skill Statistics (TSS) kelas M ke atas hingga 0,7634 atau 96,39 persen dari rujukan Liu et al., sedangkan transformasi Yeo-Johnson menaikkan TSS kelas M ke atas menjadi 0,7464 dan kelas M5.0 ke atas menjadi 0,5865 sekaligus menekan proporsi outlier fitur dari 9,89 persen menjadi di bawah 1,4 persen.
+Ketimpangan distribusi kelas dan karakteristik fitur masukan merupakan tantangan dalam prediksi solar flare, khususnya untuk kejadian berintensitas tinggi yang relatif jarang. Penelitian ini mengevaluasi strategi penanganan ketimpangan kelas dan prapemrosesan fitur pada adaptasi SolarFlareNet menggunakan dataset NJIT 2019. Evaluasi dilakukan pada tiga tugas klasifikasi biner dengan horizon prediksi 24 jam, yaitu flare \(\geq C\), \(\geq M\), dan \(\geq M5.0\). Eksperimen mencakup perbandingan empat konfigurasi penanganan ketimpangan kelas, tiga strategi prapemrosesan fitur, serta kalibrasi probabilitas isotonic. Pada studi pembobotan, Power-Balanced Focal Loss dengan augmentasi menghasilkan TSS tertinggi sebesar 0,6091 untuk \(\geq C\) dan 0,5823 untuk \(\geq M5.0\), sedangkan Inverse-Balanced Cross-Entropy menghasilkan TSS tertinggi sebesar 0,7634 untuk \(\geq M\). Pada studi transformasi, Yeo-Johnson menghasilkan TSS 0,5865 untuk \(\geq M5.0\), tetapi precision dan Brier Skill Score lebih rendah daripada Min-Max. Kalibrasi isotonic memperbaiki Brier Score dan Brier Skill Score pada konfigurasi utama untuk ketiga tugas. Hasil menunjukkan bahwa konfigurasi dengan kemampuan diskriminasi lebih tinggi tidak selalu menghasilkan kualitas probabilitas yang lebih baik. Temuan dibatasi pada satu seed, satu pembagian data, dan konfigurasi pelatihan yang tidak seluruhnya identik.
 \end{abstract}
-
 \begin{IEEEkeywords}
-solar flare prediction; SolarFlareNet; Transformer; LSTM; SHARP parameters; class imbalance; isotonic calibration
+prediksi solar flare, SolarFlareNet, ketimpangan kelas, transformasi fitur, deret waktu, kalibrasi probabilitas
 \end{IEEEkeywords}
 
 \section{Pendahuluan}
-\textit{Solar flare} adalah pelepasan energi magnetik secara tiba-tiba pada wilayah aktif Matahari atau \textit{Active Region} (AR) yang diklasifikasikan ke dalam lima kelas intensitas fluks sinar-X GOES, yaitu A, B, C, M, dan X \cite{abduallah2023solarflarenet}. \textit{Flare} berintensitas tinggi ($\geq$M dan $\geq$M5.0) sering disertai \textit{coronal mass ejection} (CME) yang memicu gangguan cuaca antariksa (\textit{space weather}) terhadap infrastruktur teknologi di Bumi \cite{bobra2015solar}.
+\textit{Solar flare} merupakan pelepasan energi secara tiba-tiba di atmosfer Matahari yang berkaitan dengan aktivitas magnetik wilayah aktif (\textit{active region}, AR). Peristiwa ini dapat berdampak pada cuaca antariksa dan mengganggu sistem komunikasi radio serta teknologi antariksa. Prediksi kejadian flare penting untuk mendukung kesiapsiagaan terhadap gangguan tersebut. Produk data \textit{Space-weather HMI Active Region Patches} (SHARP) menyediakan parameter magnetik wilayah aktif yang dapat dimanfaatkan sebagai masukan model prediksi \cite{bobra2014sharp,bobra2015solar}.
 
-Pendekatan prediksi modern memanfaatkan deret waktu parameter magnetik fotosfer dari instrumen SDO/HMI dalam produk data \textit{Space-weather HMI Active Region Patches} (SHARP) \cite{bobra2014sharp}. Liu et al. \cite{liu2019lstm} mempelopori pemodelan deret waktu parameter SHARP menggunakan \textit{Long Short-Term Memory} (LSTM) untuk prediksi 24 jam ke depan. Selanjutnya, Abduallah et al. \cite{abduallah2023solarflarenet} memperkenalkan \textit{SolarFlareNet}, arsitektur hibrida yang memadukan \textit{1D Convolutional Neural Network} (Conv1D), LSTM, dan empat \textit{Transformer Encoder Blocks} (TEB) yang dilengkapi kalibrasi probabilistik \textit{Isotonic Regression}.
+Prediksi berbasis pembelajaran mendalam menghadapi tantangan ketimpangan kelas, khususnya karena pengamatan dengan label flare kuat jauh lebih sedikit daripada label negatif. Pada data latih penelitian ini, proporsi sampel positif adalah 21,60\% untuk \kelasC, 3,20\% untuk \kelasM, dan 0,75\% untuk \kelasMF. Ketimpangan tersebut dapat membuat prediksi kelas mayoritas tampak akurat meskipun banyak sampel positif terlewat. Di samping itu, fitur masukan dataset NJIT mencakup parameter magnetik dan riwayat flare dengan rentang serta bentuk distribusi yang berbeda \cite{liu2019lstm}. Karena itu, strategi penanganan ketimpangan kelas dan prapemrosesan fitur perlu dievaluasi berdasarkan beberapa metrik.
 
-Penelitian ini bertujuan untuk: (1) mesreimplementasikan secara utuh metode dan arsitektur \textit{SolarFlareNet} beserta studi ablasinya menggunakan PyTorch pada dataset publik NJIT \cite{liu2019lstm}; (2) mengevaluasi capaian kinerja deterministik dan probabilistik terhadap angka rujukan paper; serta (3) menjalankan eksperimen peningkatan kinerja melalui variasi pembobotan \textit{class imbalance} dan transformasi fitur non-linear untuk mengatasi distribusi fitur SHARP yang menceng (\textit{right-skewed}) serta ketimpangan kelas ekstrem. Kode sumber lengkap dan peta paper ke kode (\texttt{PAPER\_TO\_CODE.md}) tersedia pada repositori GitHub kelompok kami.\footnote{\url{https://github.com/IcniP/Tubes-Deeplearning}}
+Liu et al.\ \cite{liu2019lstm} mengembangkan pendekatan LSTM yang memanfaatkan deret waktu parameter magnetik dan riwayat flare untuk prediksi dalam horizon 24 jam. Abduallah et al.\ \cite{abduallah2023solarflarenet} selanjutnya memperkenalkan SolarFlareNet, sebuah kerangka yang memadukan Conv1D, LSTM, dan \textit{transformer encoder blocks} untuk prediksi flare pada horizon 24, 48, dan 72 jam. Penelitian acuan tersebut juga membahas penanganan ketimpangan kelas, studi ablasi, serta kalibrasi probabilitas. Dalam penelitian ini, SolarFlareNet digunakan sebagai landasan arsitektural dan teoretis, bukan diklaim sebagai model baru yang ditemukan kelompok.
 
-\section{Metodologi}
+Meskipun pendekatan tersebut telah dikembangkan dan dievaluasi, perbandingan strategi penanganan ketimpangan kelas dan prapemrosesan fitur dalam konfigurasi adaptasi SolarFlareNet yang digunakan pada penelitian kelompok masih memerlukan evaluasi empiris. Distribusi kelas dan karakteristik fitur pada masing-masing tugas dapat berkaitan dengan perbedaan kinerja antarkonfigurasi. Selain itu, kemampuan memisahkan kelas positif dan negatif tidak selalu sejalan dengan ketepatan probabilitas prediksi. Fokus kajian ini adalah perbandingan dalam protokol dan dataset penelitian kelompok, bukan klaim bahwa metode-metode tersebut belum pernah diteliti sebelumnya.
 
-\subsection{Dataset dan Pembagian Berbasis Active Region}
-Dataset yang digunakan berasal dari repositori publik \textit{Institute for Space Weather Sciences} NJIT \cite{liu2019lstm} yang mencakup pengamatan \textit{flare} GOES periode Mei 2010 hingga Mei 2018 dengan kadens 1 jam. Terdapat tiga tugas klasifikasi biner terpisah untuk prediksi 24 jam ke depan, yakni kelas $\geq$C, $\geq$M, dan $\geq$M5.0.
+Penelitian ini bertujuan mengevaluasi sejumlah konfigurasi penanganan ketimpangan kelas dan prapemrosesan fitur pada adaptasi SolarFlareNet menggunakan dataset NJIT 2019 untuk tiga tugas klasifikasi biner dalam horizon 24 jam, yakni \kelasC, \kelasM, dan \kelasMF. Data masukan pada eksperimen utama dipilih dari peringkat fitur NJIT masing-masing sebanyak 14, 22, dan 20 fitur dasar, kemudian ditambah fitur perubahan temporal sehingga dimensi masukan menjadi 28, 44, dan 40. Pengujian mencakup \textit{Unweighted Cross-Entropy}, \textit{Inverse-Balanced Cross-Entropy}, \textit{Power-Balanced Cross-Entropy}, dan konfigurasi \textit{Power-Balanced Focal Loss} dengan augmentasi. Strategi prapemrosesan yang dibandingkan adalah Min-Max, Signed Log1p--Min-Max, dan Yeo-Johnson--Min-Max; kualitas probabilitas dinilai pula melalui kalibrasi isotonic. Selisih kinerja ditafsirkan sebagai hasil konfigurasi yang diuji, bukan pengaruh kausal tunggal suatu teknik.
 
-\begin{table}[htbp]
-\caption{Ringkasan Distribusi Dataset NJIT per Kelas dan Split (0 NaN/Inf, 0 Overlap NOAA AR)}
-\label{tab:eda}
-\centering
-\scriptsize
-\begin{tabular}{@{}llrrrrr@{}}
-\toprule
-\textbf{Kelas} & \textbf{Split} & \textbf{Total} & \textbf{Positif} & \textbf{Negatif} & \textbf{Pos (\%)} & \textbf{Neg:Pos} \\
-\midrule
-\multirow{3}{*}{$\geq$C}  & Train & 84.577 & 18.266 & 66.311 & 21,60 & 3,63 \\
-                          & Val   & 26.473 &  7.055 & 19.418 & 26,65 & 2,75 \\
-                          & Test  & 44.689 &  8.732 & 35.957 & 19,54 & 4,12 \\
-\midrule
-\multirow{3}{*}{$\geq$M}  & Train & 84.577 &  2.710 & 81.867 &  3,20 & 30,21 \\
-                          & Val   & 26.473 &  1.347 & 25.126 &  5,09 & 18,65 \\
-                          & Test  & 44.689 &  1.278 & 43.411 &  2,86 & 33,97 \\
-\midrule
-\multirow{3}{*}{$\geq$M5} & Train & 84.577 &    633 & 83.944 &  0,75 & 132,61 \\
-                          & Val   & 26.473 &    292 & 26.181 &  1,10 & 89,66 \\
-                          & Test  & 44.689 &    180 & 44.509 &  0,40 & 247,27 \\
-\bottomrule
-\end{tabular}
-\end{table}
+Kontribusi penelitian ini meliputi tiga aspek: (1) evaluasi perbedaan kinerja konfigurasi penanganan ketimpangan kelas untuk tiga ambang flare; (2) perbandingan strategi prapemrosesan fitur pada kinerja klasifikasi dan probabilistik; serta (3) analisis hubungan kemampuan diskriminasi kelas dan kualitas estimasi probabilitas melalui TSS, Brier Score, Brier Skill Score, dan kalibrasi isotonic. Eksplorasi fitur, variasi arsitektur, serta studi ablasi yang dikerjakan sebelumnya tetap dilaporkan sebagai tahapan pendahuluan dengan batas keterlacakan hasil masing-masing. Naskah ini menyajikan evaluasi empiris terhadap adaptasi SolarFlareNet berdasarkan artefak penelitian kelompok \cite{repository2026}, bukan pengembangan arsitektur prediksi yang sepenuhnya baru.
 
-Sesuai protokol pada \cite{abduallah2023solarflarenet}, seluruh sampel dari satu nomor NOAA AR hanya berada pada satu partisi (690 AR pada \textit{train}, 179 AR pada \textit{validation}, dan 388 AR pada \textit{test}) dengan \textit{overlap} AR sebesar 0 sehingga mencegah \textit{data leakage}. Tabel~\ref{tab:eda} memperlihatkan ketimpangan kelas yang sangat tajam, terutama pada kelas $\geq$M5.0 dengan rasio negatif terhadap positif mencapai 132,61:1 pada data latih dan 247,27:1 pada data uji.
+\section{Landasan Teori}
+\subsection{Data Magnetik, Riwayat Flare, dan Prediksi Deret Waktu}
+Produk data \textit{Space-weather HMI Active Region Patches} (SHARP) merangkum parameter medan magnet pada wilayah aktif Matahari \cite{bobra2014sharp}. Dataset NJIT yang digunakan oleh Liu et al.\ \cite{liu2019lstm} menyediakan 40 fitur per pengamatan, terdiri atas 25 parameter magnetik dan 15 parameter riwayat flare. Prediksi kelas \kelasC, \kelasM, dan \kelasMF\ dalam 24 jam diperlakukan sebagai tiga tugas klasifikasi biner yang terpisah. Fitur yang digunakan oleh penelitian ini dipilih dari peringkat pada data NJIT, dan rinciannya diuraikan dalam Metodologi.
 
-\subsection{Pra-pemrosesan, Transformasi Non-Linear, dan Augmentasi}
-Sesuai Tabel~4 paper \textit{SolarFlareNet} \cite{abduallah2023solarflarenet}, digunakan 9 parameter magnetik SHARP utama: \texttt{TOTUSJH}, \texttt{TOTUSJZ}, \texttt{USFLUX}, \texttt{MEANALP}, \texttt{R\_VALUE}, \texttt{TOTPOT}, \texttt{SAVNCPP}, \texttt{AREA\_ACR}, dan \texttt{ABSNJZH}. Pada \textit{baseline}, setiap fitur $p_i^k$ dinormalisasi menggunakan \textit{Min-Max Normalization} (hanya di-\textit{fit} pada data latih) seperti pada (1):
+\subsection{Arsitektur SolarFlareNet sebagai Landasan Adaptasi}
+LSTM digunakan untuk memodelkan hubungan temporal deret pengamatan \cite{liu2019lstm}, sedangkan mekanisme \textit{self-attention} memungkinkan representasi suatu langkah berinteraksi dengan langkah lainnya \cite{vaswani2017attention}. SolarFlareNet memadukan Conv1D, LSTM, dan \textit{transformer encoder blocks} untuk prediksi beberapa horizon serta melakukan evaluasi probabilistik \cite{abduallah2023solarflarenet}. Penelitian ini menggunakan prinsip tersebut sebagai dasar, tetapi tidak mengasumsikan seluruh pengaturan pada paper referensi identik dengan implementasi adaptasi; perubahan jumlah fitur, dimensi, aktivasi, dan agregasi dilaporkan di Metodologi.
+
+\subsection{Ketimpangan Kelas dan Transformasi Fitur}
+Ketika jumlah pengamatan positif jauh lebih kecil daripada negatif, pembelajaran yang hanya mengoptimalkan fungsi rugi rata-rata dapat lebih banyak dipengaruhi kelas mayoritas. Pembobotan kelas mengubah besarnya kontribusi kesalahan menurut label, sedangkan \textit{focal loss} mengurangi kontribusi sampel yang relatif mudah melalui faktor $(1-p_y)^\gamma$ \cite{lin2017focal}. Penelitian kelompok membandingkan konfigurasi Cross-Entropy tanpa bobot, pembobotan invers, pembobotan berpangkat, dan Focal Loss berbobot dengan augmentasi. Untuk prapemrosesan, Min-Max mengubah rentang fitur, Signed Log1p menekan rentang nilai ekstrem dengan mempertahankan tanda, dan Yeo-Johnson merupakan transformasi daya yang dapat menangani nilai nol maupun negatif \cite{yeo2000new}. Ketiga perlakuan dievaluasi sebagai \emph{pipeline} prapemrosesan yang juga meliputi pemotongan nilai ekstrem dan penskalaan; perubahan bentuk distribusi tidak dengan sendirinya menjamin peningkatan prediksi.
+
+\subsection{Kalibrasi dan Metrik Evaluasi}
+Evaluasi kelas tak seimbang memerlukan ukuran yang tidak bergantung hanya pada akurasi keseluruhan. \textit{True Skill Statistic} (TSS) dihitung sebagai \(\mathrm{TPR}-\mathrm{FPR}\), sedangkan \textit{precision} mengukur proporsi prediksi positif yang benar. Kualitas probabilitas dinilai melalui \textit{Brier Score} (BS), yaitu rerata kuadrat galat probabilitas terhadap label, serta \textit{Brier Skill Score} (BSS), yaitu peningkatan relatif terhadap prediktor acuan. Regresi isotonic digunakan sebagai pemetaan monoton skor model ke probabilitas terkalibrasi \cite{zadrozny2002transforming,abduallah2023solarflarenet}. Dalam eksperimen ini, kalibrator dan ambang klasifikasi ditentukan dengan data validasi; data uji digunakan untuk pengukuran akhir. Karena TSS dan BSS mengukur aspek berbeda, nilai yang lebih tinggi pada satu ukuran tidak harus diikuti perbaikan pada ukuran lainnya.
+
+\section{Metodologi Penelitian}
+\subsection{Ruang Lingkup dan Tahapan Penelitian}
+Alur penelitian terdiri atas penyediaan data, audit distribusi, prapemrosesan, pembentukan sekuens, pelatihan konfigurasi model, kalibrasi, penentuan ambang keputusan, dan evaluasi. Tahap pendahuluan menggunakan modul \texttt{src/} dan Notebook 01; hasilnya tersimpan sebagai keluaran arsip. Tahap utama pada Notebook 03 memiliki 15 sel kode dengan keluaran berurutan dan menghasilkan delapan tabel CSV serta 12 grafik. Notebook 02 menyediakan jalur implementasi tambahan tanpa keluaran eksekusi tersimpan, sehingga tidak menjadi sumber hasil empiris. Peta artefak dan keluaran lengkap disertakan dalam lampiran teknis \cite{repository2026}. Eksperimen utama mencakup 18 pelatihan: tiga konfigurasi utama, sembilan pembanding CE, dan enam pembanding transformasi. Hasil F dengan Signed Log1p dipakai ulang sebagai rujukan pada kedua studi perbandingan.
+
+\subsection{Dataset dan Pembagian Data}
+Dataset berasal dari \textit{NJIT LSTMpredict} \cite{liu2019lstm,njit2019dataset}. Setiap baris berisi label, kelas flare, waktu pengamatan, nomor NOAA, nomor HARP, dan 40 fitur yang mencakup 25 parameter magnetik serta 15 fitur riwayat flare. Pengamatan berkadens nominal satu jam selama Mei 2010--Mei 2018. Data 2010--2013 digunakan untuk pelatihan, 2014 untuk validasi, dan 2015--2018 untuk pengujian, mengikuti pembagian dataset.
+
+Tiga tugas biner didefinisikan secara terpisah: apakah sebuah AR menghasilkan flare \kelasC, \kelasM, atau \kelasMF\ dalam 24 jam berikutnya. Setiap tugas memiliki 84.577 baris latih, 26.473 validasi, dan 44.689 uji. Jumlah tersebut merupakan sampel pengamatan; satu flare dapat berkaitan dengan beberapa jendela prediksi. Tiga label tugas tidak dijumlahkan sebagai pengamatan unik baru.
+\input{tables/dataset_main}
+
+Audit mencatat 690 AR pada data latih, 179 validasi, dan 388 uji, dengan nol irisan nomor NOAA antarsplit dan nol NaN/Inf pada fitur mentah. Tabel~\ref{tab:dataset} menunjukkan bahwa ketimpangan meningkat untuk kelas yang lebih tinggi. Analisis eksploratif data (EDA) juga mencakup distribusi fitur, korelasi Pearson, \textit{boxplot} per kelas, dan visualisasi sekuens; hasil lengkap tersedia dalam lampiran.
+
+\subsection{Prapemrosesan dan Pembentukan Fitur}
+Untuk eksperimen utama, fitur dipilih dari urutan peringkat yang tersedia pada masing-masing CSV NJIT: 14 fitur untuk \kelasC, 22 untuk \kelasM, dan 20 untuk \kelasMF. Pilihan tersebut mencakup parameter magnetik dan riwayat flare; daftar sembilan SHARP pada EDA berfungsi sebagai subset inspeksi. Statistik imputasi, kuantil, dan parameter transformasi dihitung hanya dari data latih, kemudian diterapkan pada validasi dan uji.
+
+Tiga skema prapemrosesan dibandingkan. Pertama, Min-Max didahului pembatasan nilai pada kuantil 0,5--99,5 persen data latih. Kedua, Signed Log1p menggunakan
 \begin{equation}
-q_i^k = \frac{p_i^k - \min_i}{\max_i - \min_i}
-\label{eq:minmax}
+z_j=\operatorname{sign}(x_j)\log\!\left(1+\frac{|x_j|}{s_j}\right),
+\label{eq:log}
 \end{equation}
+dengan $s_j$ median nilai absolut tak nol pada fitur latih. Nilai hasil transformasi dibatasi pada kuantil 0,1--99,9 persen sebelum Min-Max. Ketiga, Yeo-Johnson dipasang pada seluruh fitur latih nonkonstan setelah pembatasan kuantil 0,05--99,95 persen. Keluaran terstandardisasi dibatasi pada $[-4,4]$, lalu Min-Max dipasang pada hasil training. Semua skema menghasilkan fitur dasar pada rentang $[0,1]$; aturan pembatasan nilai ikut menjadi bagian konfigurasi transformasi. Dengan demikian, yang dibandingkan merupakan konfigurasi prapemrosesan lengkap, bukan satu fungsi transformasi yang sepenuhnya terisolasi.
 
-Analisis distribusi awal menunjukkan bahwa 8 dari 9 parameter SHARP memiliki kemencengan positif yang kuat (\textit{skewness} hingga 3,63 pada \texttt{ABSNJZH} dan 3,60 pada \texttt{TOTUSJZ}) serta proporsi \textit{outlier} \textit{boxplot} mencapai 9,89\%. Oleh karena itu, kami membandingkan tiga skema transformasi sebelum penskalaan \textit{Min-Max}: (1) \textit{Min-Max} linear standar, (2) \textit{Signed Log1p} ($\operatorname{sign}(x)\ln(1+|x|)$), dan (3) transformasi daya \textit{Yeo-Johnson} \cite{yeo2000new}.
+Data diurutkan menurut waktu di dalam pasangan NOAA--HARP. Sebuah sekuens terdiri atas 10 observasi, dengan \textit{left zero-padding} setelah normalisasi. Selisih fitur antarpengamatan ditambahkan sebagai kanal delta temporal. Delta dibuat nol pada awal kelompok, waktu yang tidak bertambah, atau jeda pengamatan melebihi 1,5 jam. Jendela mengikuti urutan observasi, sehingga tidak diasumsikan selalu memuat sepuluh jam tanpa jeda. Dimensi masukan akhir adalah 28, 44, dan 40 untuk ketiga tugas.
 
-Data kemudian disusun menjadi deret waktu berpanjang $m=10$ langkah berturut-turut $[x_{t-9}, \dots, x_t]$ per NOAA AR. Untuk langkah awal AR yang riwayatnya kurang dari 10, diterapkan \textit{left zero-padding} setelah normalisasi agar nilai nol sintetis tidak memengaruhi statistik penskalaan \cite{abduallah2023solarflarenet}. Untuk menangani ketimpangan kelas saat pelatihan, diterapkan augmentasi \textit{Gaussian White Noise} (GWN) dengan rata-rata 0 dan simpangan baku 5\% dari simpangan baku fitur hanya pada kelas minoritas (positif), sementara data validasi dan uji dibiarkan asli.
+\subsection{Adaptasi Arsitektur dan Eksperimen Pendahuluan}
+Eksplorasi pendahuluan menggunakan SHARP-9, dimensi representasi 64, dan model Conv1D--LSTM--empat TEB. Empat varian menghilangkan Conv1D awal, LSTM awal, keduanya, atau seluruh TEB. Modifikasi lain membandingkan focal loss dengan sembilan fitur, ekspansi menjadi 40 fitur, dan varian internal SolarFlareNet+ yang memakai \textit{multi-scale convolution}, BiLSTM, \textit{pre-layer normalization}, serta \textit{attention pooling}. Pada konfigurasi eksplorasi terdokumentasi digunakan batch 512, maksimum 12 epoch, patience 4, learning rate 0,0015, dan seed 42. Hasil arsipnya diposisikan sebagai eksplorasi pendahuluan, terpisah dari konfigurasi utama.
 
-\subsection{Arsitektur SolarFlareNet dan Varian Ablasi}
-\textit{SolarFlareNet} \cite{abduallah2023solarflarenet} menerima tensor masukan berdimensi $(B, m=10, F=9)$ dan memprosesnya melalui urutan: \textit{Batch Normalization} (BN) $\rightarrow$ \textit{Conv1D} ($k=3$, $d_{\text{model}}=64$, ReLU) $\rightarrow$ \textit{LSTM} + \textit{Dropout} $\rightarrow$ BN $\rightarrow$ 4$\times$\textit{Transformer Encoder Block} (TEB) $\rightarrow$ \textit{Classifier Head} (\textit{Dropout}--Dense--\textit{Dropout}--Dense--Softmax). Setiap blok TEB terdiri atas \textit{Dropout}, \textit{Multi-Head Attention} (4 \textit{heads}) \cite{vaswani2017attention}, BN, \textit{Conv1D}, dan \textit{LSTM}. Representasi langkah waktu terakhir $h_{t}$ digunakan untuk memprediksi probabilitas kemunculan \textit{flare}.
+Pada eksperimen utama, masukan melewati batch normalization, Conv1D dengan kernel 3 dan 32 kanal, GELU, LSTM, serta empat TEB dengan empat \textit{attention head}. Keluaran LSTM awal digabung secara residual dengan representasi konvolusi. Setiap TEB memuat attention, koneksi residual, batch normalization, Conv1D, GELU, dan LSTM. Representasi akhir menggabungkan timestep terakhir dan rata-rata sepanjang waktu, kemudian diproses oleh head berdimensi $64\rightarrow32\rightarrow2$. Dropout adalah 0,25 dan Softmax menghasilkan probabilitas kelas positif. Agregasi rata-rata temporal yang dipakai pada implementasi ini tidak menggunakan masked pooling untuk mengecualikan posisi awal yang di-padding; implikasinya dicatat sebagai keterbatasan model.
 
-Untuk mereproduksi studi ablasi (Tabel~6 paper), kami mengevaluasi empat sub-arsitektur: \texttt{SolarFlareNet-Conv} (tanpa Conv1D awal), \texttt{SolarFlareNet-L} (tanpa LSTM awal), \texttt{SolarFlareNet-ConvL} (tanpa Conv1D dan LSTM awal), serta \texttt{SolarFlareNet-T} (tanpa keempat blok TEB).
-
-\subsection{Penanganan Class Imbalance dan Kalibrasi Probabilistik}
-Kami membandingkan empat konfigurasi fungsi rugi dan pembobotan kelas: (1) \textit{Unweighted Cross-Entropy} (CE), (2) \textit{Inverse-Balanced Weight} CE ($w_1 = N_{\text{neg}}/N_{\text{pos}}$ dengan batas atas stabilitas), (3) \textit{Power-Balanced Weight} CE ($w_1 = (N_{\text{neg}}/N_{\text{pos}})^\alpha$), dan (4) kombinasi \textit{Power-Balanced Focal Loss} \cite{lin2017focal} ($\gamma=2{,}0$) + augmentasi GWN.
-
-Probabilitas mentah dari Softmax (\textit{SolarFlareNet-C}) selanjutnya dikalibrasi menggunakan \textit{Isotonic Regression} \cite{zadrozny2002transforming} yang di-\textit{fit} secara eksklusif pada data validasi lalu diterapkan pada data uji guna menyelaraskan distribusi probabilitas prediksi terhadap frekuensi kejadian aktual.
-
-\subsection{Metrik Evaluasi dan Ambang Kinerja}
-Kinerja deterministik diukur melalui \textit{Recall}, \textit{Precision}, \textit{Accuracy} (ACC), \textit{Balanced Accuracy} (BACC), dan \textit{True Skill Statistics} (TSS) pada (2) sebagai metrik utama yang invarian terhadap rasio ketidakseimbangan kelas \cite{abduallah2023solarflarenet}:
+\subsection{Pembobotan Kelas dan Augmentasi}
+Empat konfigurasi prediktif dibandingkan: CE tanpa bobot (U), \textit{Inverse-Balanced CE} (I), \textit{Power-Balanced CE} (P), dan Power-Balanced Focal dengan pengaturan GWN (F). Dengan $r=n_-/n_+$ pada data yang digunakan untuk pelatihan, termasuk setelah oversampling untuk F, bobot negatif ditetapkan satu dan bobot positif adalah
 \begin{equation}
-\text{TSS} = \frac{\text{TP}}{\text{TP}+\text{FN}} - \frac{\text{FP}}{\text{FP}+\text{TN}}
+w_+=1\;(\mathrm{U}),\quad
+\min(r,15)\;(\mathrm{I}),\quad
+\min(r^{0{,}65},15)\;(\mathrm{P/F}).
+\label{eq:weights}
+\end{equation}
+Untuk F, bobot diterapkan pada focal loss dengan $\gamma=1{,}5$. Seluruh konfigurasi CE dan focal menggunakan label smoothing 0,02. Skema \textit{effective number} juga divisualisasikan pada tahap inspeksi bobot, tetapi tidak memiliki baris hasil pelatihan tersendiri. Tabel inspeksi menggunakan batas bobot 20; pelatihan menggunakan batas 15.
+
+GWN menambahkan sampel kelas positif dengan simpangan baku noise sebesar 5\% simpangan baku fitur. Jumlah positif ditargetkan hingga 20\% jumlah negatif, dengan batas 3,5 kali jumlah positif awal. Hasilnya adalah 18.266, 9.485, dan 2.215 sampel positif untuk \kelasC, \kelasM, dan \kelasMF. Pada \kelasC\ tidak ada penambahan sampel karena rasio awal sudah melewati target. Selain itu, noise acak bersimpangan baku 0,015 diberikan pada setiap minibatch, yaitu pada seluruh timestep training non-padding, termasuk konfigurasi CE tanpa oversampling GWN.
+
+\subsection{Pelatihan, Kalibrasi, dan Pemilihan Ambang}
+Eksperimen utama menggunakan PyTorch, AdamW, batch 256, learning rate awal 0,0012, weight decay 0,0005, pemanasan tiga epoch, dan pemotongan norma gradien pada 1,0. Seed ditetapkan 42. Checkpoint dipilih berdasarkan skor validasi
+\begin{equation}
+S_{\mathrm{model}}=0{,}55\,\mathrm{TSS}+0{,}20\,\mathrm{ACC}+0{,}25\,\mathrm{AUC}.
+\label{eq:checkpoint}
+\end{equation}
+TSS dan ACC untuk seleksi checkpoint dihitung pada probabilitas mentah dengan ambang 0,5; AUC adalah ROC-AUC. Skor ini berbeda dari objektif pemilihan ambang klasifikasi setelah kalibrasi. Learning rate diturunkan saat skor yang dihaluskan tidak meningkat, dan bobot checkpoint terbaik dipulihkan sebelum evaluasi. Pengaturan penghentian berbeda antarkelompok eksperimen (Tabel~\ref{tab:training}); karena itu hasil diperlakukan sebagai perbandingan konfigurasi, bukan isolasi kausal satu perubahan.
+\input{tables/training_main}
+
+Regresi isotonic dipasang pada probabilitas validasi setelah checkpoint dipilih; kalibrator dipelajari dari label validasi dan tidak menggunakan label pengujian. Ambang $\tau$ dipilih dari 171 titik pada rentang 0,05--0,90 dengan memaksimalkan $0{,}75\,\mathrm{TSS}+0{,}25\,\mathrm{ACC}$ pada probabilitas validasi terkalibrasi. Model, kalibrator, dan ambang tersebut kemudian digunakan pada data uji. Hasil utama memakai $\tau=0{,}265$ untuk \kelasC, 0,060 untuk \kelasM, dan 0,050 untuk \kelasMF.
+
+\subsection{Metrik dan Protokol Evaluasi}
+ACC, balanced accuracy (BACC), recall, dan precision dilaporkan bersama TSS agar dominasi sampel negatif tidak menyamarkan kemampuan mendeteksi flare. Dengan TP, TN, FP, dan FN sebagai hitungan confusion matrix,
+\begin{equation}
+\mathrm{TSS}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}-\frac{\mathrm{FP}}{\mathrm{FP}+\mathrm{TN}}.
 \label{eq:tss}
 \end{equation}
-Kinerja probabilistik dievaluasi menggunakan \textit{Brier Score} (BS, ideal 0) dan \textit{Brier Skill Score} (BSS, ideal 1) seperti pada (3):
-\begin{equation}
-\text{BS} = \frac{1}{N}\sum_{i=1}^{N}(y_i - \hat{y}_i)^2, \qquad \text{BSS} = 1 - \frac{\text{BS}}{\frac{1}{N}\sum_{i=1}^{N}(y_i - \bar{y})^2}
-\label{eq:bs_bss}
-\end{equation}
-Seluruh model dilatih menggunakan \textit{AdamW} dengan \textit{early stopping} berbasis \textit{Validation TSS} pada GPU NVIDIA. Capaian reproduksi dihitung sebagai rasio $\text{hasil} \div \text{angka paper}$.
+Kualitas probabilitas dinilai dengan
+\begin{align}
+\mathrm{BS}&=\frac{1}{N}\sum_{i=1}^{N}(y_i-p_i)^2,\label{eq:bs}\\
+\mathrm{BSS}&=1-\frac{\mathrm{BS}}{\bar y(1-\bar y)},\label{eq:bss}
+\end{align}
+dengan $\bar y$ proporsi positif data uji. BS yang lebih rendah dan BSS yang lebih tinggi menunjukkan hasil lebih baik terhadap definisi ini \cite{abduallah2023solarflarenet}. Peringkat konfigurasi didasarkan pada hasil eksperimen sendiri; angka publikasi digunakan sebagai konteks teori dan perbedaan protokol. Perbandingan melibatkan satu seed dan pengaturan training yang tidak seluruhnya identik, sehingga selisih hasil tidak dinyatakan sebagai dampak kausal tunggal dari satu metode.
 
 \section{Hasil dan Pembahasan}
+Bagian ini menyajikan bukti empiris untuk menjawab RQ1 (perbandingan konfigurasi penanganan ketimpangan kelas), RQ2 (perbandingan strategi prapemrosesan), dan RQ3 (kinerja diskriminasi serta kualitas probabilitas). Hasil dari Notebook 01 dipisahkan sebagai eksplorasi pendahuluan, sedangkan evaluasi utama dan perbandingan konfigurasi merujuk pada keluaran Notebook 03. Seluruh skor berasal dari artefak eksperimen tersimpan, bukan pelatihan ulang.
 
-\subsection{Reproduksi Utama dan Evaluasi Ambang Kinerja}
-Tabel~\ref{tab:main_results} merangkum kinerja model utama \textit{SolarFlareNet} dengan skema \textit{Power-Balanced Focal Loss} + GWN dan transformasi \textit{Signed Log1p} pada data uji untuk ketiga kelas \textit{flare}.
+\subsection{Eksplorasi Model dan Fitur Pendahuluan}
+Tabel~\ref{tab:exploratory} merangkum keluaran eksplorasi pada arsip Notebook 01. Perluasan fitur dan kompleksitas arsitektur tidak memberikan kenaikan TSS yang seragam. Pada \kelasM, model dasar menghasilkan 0,6275, sedangkan tiga modifikasi memperoleh nilai lebih rendah. Pada \kelasMF, SolarFlareNet+ mencapai 0,4896 dibanding 0,4796 pada model dasar. Hasil ini memotivasi pemeriksaan konfigurasi distribusi fitur dan kelas secara lebih terarah tanpa mengatribusikan selisih antartahap kepada satu komponen.
+\input{tables/exploratory_main}
+\input{tables/ablation_main}
 
-\begin{table}[htbp]
-\caption{Hasil Utama Reproduksi \textit{SolarFlareNet} (24-Jam) dan Capaian Terhadap Rujukan}
-\label{tab:main_results}
+Pada studi ablasi \kelasC\ (Tabel~\ref{tab:ablation}), varian tanpa LSTM awal memperoleh TSS 0,5498 dan varian tanpa TEB memperoleh 0,5458, dibanding 0,4907 pada model penuh. Pengamatan tersebut menunjukkan bahwa model penuh tidak selalu menjadi konfigurasi terbaik dalam keluaran eksplorasi ini. Penyebab berupa redundansi atau overfitting tidak ditetapkan hanya dari perbandingan skor. Ablasi menggunakan konfigurasi pendahuluan, sehingga tidak langsung menjelaskan kontribusi blok pada model utama dengan fitur dan dimensi berbeda.
+
+\subsection{Distribusi Fitur dan Efek Transformasi}
+EDA memperlihatkan ketimpangan ekstrem pada \kelasMF: rasio negatif terhadap positif 132,61 pada training dan 247,27 pada test. Korelasi beberapa parameter yang ditampilkan juga tinggi, misalnya TOTUSJH--TOTPOT sekitar 0,99 pada data latih \kelasC. Karena perubahan representasi dapat mengubah sensitivitas model, tahap utama membandingkan transformasi distribusi sebelum pelatihan.
+
+Statistik yang dilaporkan pada paragraf ini berasal dari subset sembilan fitur SHARP yang dianalisis dan divisualisasikan, bukan dari seluruh 40 fitur NJIT atau semua dimensi masukan model. Pada tabel statistik fitur training \kelasC, skewness TOTUSJZ berubah dari 3,599 (Min-Max) menjadi 1,142 (Signed Log1p) dan $-0{,}005$ (Yeo-Johnson); proporsi titik di luar batas boxplot 1,5 IQR berubah dari 9,89\% menjadi 2,40\% dan 0,29\%. Untuk ABSNJZH, skewness berubah dari 3,633 menjadi 1,250 dan 0,003. Ini menunjukkan perubahan bentuk distribusi pada fitur terpilih yang diperiksa, bukan bukti bahwa seluruh fitur NJIT menjadi lebih mendekati normal, bahwa observasi fisik ekstrem telah dihapus, ataupun bahwa prediksi pasti membaik. Perbandingan merupakan perbandingan \emph{pipeline} yang mencakup pembatasan nilai ekstrem dan penskalaan, sehingga dampak satu transformasi matematis tidak diisolasi dari seluruh langkah pengolahan.
+
+\subsection{Hasil Konfigurasi Utama dan Kalibrasi}
+Konfigurasi utama F dengan Signed Log1p menghasilkan metrik pada Tabel~\ref{tab:main}. Epoch terbaik adalah 3, 23, dan 4, sedangkan pelatihan berhenti pada epoch 19, 39, dan 20. Beberapa skor validasi menurun setelah epoch awal; evaluasi akhir tetap menggunakan checkpoint terbaik yang dipulihkan.
+\input{tables/results_main}
+\input{tables/calibration_main}
+\begin{figure*}[t]
 \centering
-\scriptsize
-\begin{tabular}{@{}lcccccc@{}}
-\toprule
-\textbf{Kelas} & \textbf{ACC (\%)} & \textbf{BACC (\%)} & \textbf{Rec (\%)} & \textbf{TSS (Kita)} & \textbf{vs 2023} & \textbf{vs Liu19} \\
-\midrule
-$\geq$C  & 81,37 & 80,46 & 78,95 & 0,6091 & 72,95\% & \textbf{99,53\%} \\
-$\geq$M  & 90,36 & 85,62 & 80,59 & 0,7124 & 84,91\% & 89,95\% \\
-$\geq$M5 & \textbf{98,08} & 79,12 & 60,00 & 0,5823 & 71,19\% & 66,10\% \\
-\bottomrule
-\end{tabular}
-\end{table}
+\includegraphics[width=0.94\textwidth]{figures/rq3_isotonic_calibration.png}
+\caption{Perbandingan Brier Score (BS) dan Brier Skill Score (BSS) sebelum dan sesudah kalibrasi isotonic pada konfigurasi utama. BS yang lebih rendah dan BSS yang lebih tinggi menunjukkan kualitas probabilitas yang lebih baik.}
+\label{fig:rq3-calibration}
+\end{figure*}
 
-Pada metrik akurasi (ACC), model mencapai 97,37\% dari target paper pada kelas $\geq$M (90,36\% vs 92,8\%) dan melampaui target pada kelas $\geq$M5.0 (98,08\% vs 96,4\%, capaian 101,74\%). Pada metrik utama TSS, kelas $\geq$C mencapai 0,6091 atau \textbf{99,53\%} dari angka rujukan Liu et al. \cite{liu2019lstm} (0,612) pada dataset yang persis sama. Kurva pelatihan, diagram reliabilitas, dan matriks konfusi masing-masing kelas ditunjukkan pada Fig.~\ref{fig:train_cal} dan Fig.~\ref{fig:cm}.
+Pada konfigurasi utama F dengan Signed Log1p, kalibrasi isotonic menurunkan BS dan menaikkan BSS pada ketiga tugas (Tabel~\ref{tab:calibration} dan Gambar~\ref{fig:rq3-calibration}). BSS \kelasM\ meningkat dari $-1{,}0206$ menjadi 0,2528 dan BSS \kelasMF\ dari $-3{,}1065$ menjadi 0,1001. Dengan demikian, probabilitas setelah kalibrasi memiliki BS dan BSS lebih baik daripada probabilitas mentah khusus untuk konfigurasi utama dan pembagian data yang diuji; hasil ini tidak menyatakan bahwa setiap eksperimen selalu memperoleh perbaikan yang sama.
 
-\begin{figure}[htbp]
-\centerline{\includegraphics[width=\columnwidth]{figures/nb03_fig7_kurva_training_dan_kalibrasi.png}}
-\caption{Kurva pelatihan (\textit{Validation TSS/BACC}) dan \textit{Reliability Diagram} sebelum serta sesudah kalibrasi \textit{Isotonic Regression} pada kelas $\geq$C, $\geq$M, dan $\geq$M5.0.}
-\label{fig:train_cal}
-\end{figure}
+ACC \kelasMF\ sebesar 98,08\% perlu dibaca bersama recall 60,00\% dan precision 12,08\%. Confusion matrix berisi 108 TP, 72 FN, 786 FP, dan 43.723 TN. Dari 894 prediksi positif, 108 benar. Sebagai konteks, prediksi selalu negatif akan mencapai ACC 99,60\% pada tugas ini, tetapi recall dan TSS nol. Perbedaan tersebut menjelaskan perlunya menilai kemampuan deteksi dan alarm keliru secara bersama, bukan menggunakan ACC saja.
 
-\begin{figure}[htbp]
-\centerline{\includegraphics[width=\columnwidth]{figures/nb03_fig8_confusion_matrices.png}}
-\caption{\textit{Confusion matrix} model utama \textit{SolarFlareNet} pada data uji untuk ketiga kelas \textit{flare}.}
-\label{fig:cm}
-\end{figure}
-
-\subsection{Evaluasi Probabilistik dan Kalibrasi Isotonic Regression}
-Tabel~\ref{tab:prob} membandingkan nilai BS dan BSS sebelum (\textit{SolarFlareNet-C}) dan sesudah kalibrasi \textit{Isotonic Regression}.
-
-\begin{table}[htbp]
-\caption{Perbandingan Kinerja Probabilistik Sebelum dan Sesudah Kalibrasi \textit{Isotonic Regression}}
-\label{tab:prob}
+\subsection{Perbandingan Konfigurasi Pembobotan}
+\input{tables/weights_main}
+\begin{figure*}[t]
 \centering
-\scriptsize
-\begin{tabular}{@{}lcccccc@{}}
-\toprule
-\textbf{Kelas} & \textbf{BS (-C)} & \textbf{BS (Cal)} & \textbf{BS Paper} & \textbf{BSS (-C)} & \textbf{BSS (Cal)} & \textbf{BSS Paper} \\
-\midrule
-$\geq$C  & 0,1356 & \textbf{0,0959} & 0,285 &  0,1378 & \textbf{0,3897} & 0,409 \\
-$\geq$M  & 0,0561 & \textbf{0,0208} & 0,244 & -1,0206 & \textbf{0,2528} & 0,521 \\
-$\geq$M5 & 0,0165 & \textbf{0,0036} & 0,226 & -3,1065 & \textbf{0,1001} & 0,584 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\includegraphics[width=0.94\textwidth]{figures/rq1_class_weighting_metrics.png}
+\caption{Perbandingan TSS, recall, dan precision untuk empat konfigurasi penanganan ketimpangan kelas pada tiga ambang flare. Setiap panel menggunakan skala warna tersendiri; nilai numerik di dalam sel menjadi acuan perbandingan. Konfigurasi dengan TSS tertinggi berbeda menurut kelas, dan peningkatan recall dapat disertai precision yang lebih rendah.}
+\label{fig:rq1-weighting}
+\end{figure*}
+Pada \kelasC, seluruh konfigurasi berbobot memperoleh TSS sekitar 0,607--0,609, lebih tinggi daripada 0,4871 pada U. Pada \kelasM, I menghasilkan TSS tertinggi 0,7634 dengan recall 86,07\%, sedangkan F menghasilkan 0,7124. Pada \kelasMF, I dan P sama-sama mencapai batas bobot 15 dan memberikan hasil identik, yakni TSS 0,3732; konfigurasi F menghasilkan 0,5823. Kesamaan kedua hasil sesuai dengan bobot efektif dan konfigurasi yang sama, bukan dua perlakuan yang berbeda secara numerik.
 
-Hasil ini sepenuhnya mengonfirmasi temuan pada Tabel~3 Abduallah et al. \cite{abduallah2023solarflarenet}: kalibrasi \textit{Isotonic Regression} memperbaiki BS dan BSS secara drastis di seluruh kelas. Pada kelas $\geq$M dan $\geq$M5.0, model tanpa kalibrasi memiliki BSS negatif akibat pembobotan kelas yang mendorong probabilitas mentah terlalu tinggi; setelah kalibrasi, BSS berbalik positif menjadi 0,2528 ($\geq$M) dan 0,1001 ($\geq$M5.0), sementara kelas $\geq$C mencapai BSS 0,3897 (95,3\% dari target paper 0,409).
+Gambar~\ref{fig:rq1-weighting} merangkum TSS, recall, dan precision sehingga trade-off antarkonfigurasi dapat dibandingkan untuk setiap ambang. Temuan ini menjawab RQ1 secara terbatas: konfigurasi dengan TSS tertinggi berbeda antarambang flare (F untuk \kelasC\ dan \kelasMF; I untuk \kelasM). Bobot positif yang lebih besar tidak selalu berkaitan dengan TSS lebih tinggi. Konfigurasi F juga mengubah fungsi rugi, jumlah sampel positif, dan pengaturan pelatihan. Oleh sebab itu, selisih pada Tabel~\ref{tab:weights} ditafsirkan sebagai hasil gabungan konfigurasi. Tidak tersedia pengukuran norma gradien untuk menyimpulkan bahwa penurunan skor suatu konfigurasi disebabkan oleh ketidakstabilan gradien.
 
-\subsection{Studi Ablasi (\textit{Ablation Study})}
-Tabel~\ref{tab:ablation} menampilkan hasil studi ablasi pada kelas $\geq$C (baseline \textit{Min-Max} linear tanpa optimasi bobot lanjutan) untuk mengamati kontribusi setiap blok arsitektur.
-
-\begin{table}[htbp]
-\caption{Studi Ablasi Varian Arsitektur \textit{SolarFlareNet} pada Kelas $\geq$C}
-\label{tab:ablation}
+\subsection{Perbandingan Transformasi Nonlinier}
+\input{tables/transforms_main}
+\begin{figure*}[t]
 \centering
-\scriptsize
-\begin{tabular}{@{}lrrrrrr@{}}
-\toprule
-\textbf{Varian Model} & \textbf{Params} & \textbf{ACC} & \textbf{BACC} & \textbf{TSS} & \textbf{BS (Cal)} & \textbf{BSS (Cal)} \\
-\midrule
-SolarFlareNet (Full) & 289.108 & 0,8067 & 0,7453 & 0,4907 & 0,1128 & 0,2823 \\
-SolarFlareNet-Conv   & 287.956 & 0,8448 & 0,7642 & 0,5285 & 0,1055 & 0,3289 \\
-SolarFlareNet-L      & 255.828 & 0,7937 & 0,7749 & \textbf{0,5498} & 0,1061 & 0,3254 \\
-SolarFlareNet-ConvL  & 254.676 & 0,8437 & 0,7572 & 0,5144 & \textbf{0,1052} & \textbf{0,3309} \\
-SolarFlareNet-T      &  39.508 & 0,7985 & 0,7729 & 0,5458 & 0,1059 & 0,3265 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\includegraphics[width=0.94\textwidth]{figures/rq2_preprocessing_metrics.png}
+\caption{Perbandingan TSS, precision, dan BSS terkalibrasi untuk tiga pipeline prapemrosesan pada setiap ambang flare. Setiap panel menggunakan skala warna tersendiri; nilai numerik di dalam sel menjadi acuan perbandingan. Visualisasi memperlihatkan trade-off antara kemampuan diskriminasi, ketepatan prediksi positif, dan kualitas probabilitas.}
+\label{fig:transform}
+\end{figure*}
 
-Pada dataset bervolume lebih kecil (kadens 1 jam, 84 ribu sampel latih) tanpa regularisasi distribusi non-linear, penghapusan lapisan redundan (\texttt{-L} dan \texttt{-T}) sedikit mengurangi \textit{overfitting} dibanding model penuh (289 ribu parameter). Namun ketika dipadukan dengan skema pembobotan dan transformasi non-linear (Subbagian~\ref{sec:exp_weight}--\ref{sec:exp_transform}), kapasitas penuh \textit{SolarFlareNet} mampu melonjak hingga TSS 0,6091 pada $\geq$C dan 0,7634 pada $\geq$M.
+Perbandingan pada Tabel~\ref{tab:transforms} menjawab RQ2: tidak ada satu \emph{pipeline} transformasi yang mendominasi semua ambang dan metrik. Signed Log1p menghasilkan TSS tertinggi pada \kelasC\ sebesar 0,6091. Pada \kelasM, Yeo-Johnson memperoleh 0,7464 dibanding 0,7455 pada Min-Max; selisih 0,0009 merupakan pengamatan satu run dan belum menunjukkan keunggulan yang stabil. BSS Yeo-Johnson pada kelas ini adalah 0,3285, lebih tinggi daripada 0,2907 pada Min-Max.
 
-\subsection{Eksperimen 1: Studi Perbandingan Skema Bobot Imbalance}
-\label{sec:exp_weight}
-Tabel~\ref{tab:weights} dan Fig.~\ref{fig:weights} membandingkan empat strategi penanganan \textit{class imbalance} pada ketiga kelas \textit{flare}.
+Pada \kelasMF, TSS yang teramati adalah 0,4796 (Min-Max), 0,5823 (Signed Log1p), dan 0,5865 (Yeo-Johnson). Namun, precision masing-masing adalah 17,50\%, 12,08\%, dan 11,40\%, sedangkan BSS terkalibrasi adalah 0,1154, 0,1001, dan 0,0661. Dibanding Min-Max, Yeo-Johnson memperoleh TSS lebih tinggi tetapi proporsi prediksi positif yang benar lebih rendah dan kualitas probabilitas berdasarkan BSS juga lebih rendah. Ini berarti peningkatan kemampuan menangkap sampel positif dapat disertai lebih banyak alarm positif keliru; hasil tersebut tidak dapat disimpulkan dari akurasi saja. Gambar~\ref{fig:transform} memperlihatkan perbedaan peringkat berdasarkan TSS, precision, dan BSS terkalibrasi. Hasil ini juga menjawab RQ3: konfigurasi dengan TSS terbaik tidak otomatis menghasilkan BSS terbaik. Pemilihan konfigurasi perlu mempertimbangkan tujuan deteksi, ketepatan alarm positif, dan mutu probabilitas. Selisih kinerja tersebut bersifat observasional pada protokol yang dijalankan, karena pengaturan dan anggaran pelatihan antarpipeline tidak seluruhnya identik.
 
-\begin{table}[htbp]
-\caption{Pengaruh Skema Pembobotan \textit{Class Imbalance} Terhadap Kinerja Uji}
-\label{tab:weights}
-\centering
-\scriptsize
-\begin{tabular}{@{}llrrrrr@{}}
-\toprule
-\textbf{Kelas} & \textbf{Skema Bobot} & \textbf{$w_{\text{pos}}$} & \textbf{ACC (\%)} & \textbf{Rec (\%)} & \textbf{TSS} & \textbf{BSS} \\
-\midrule
-\multirow{4}{*}{$\geq$C}  & Unweighted CE         &  1,00 & 81,68 & 62,33 & 0,4871 & 0,2839 \\
-                          & Inverse-Balanced CE   &  3,63 & 83,08 & 75,92 & 0,6074 & 0,3892 \\
-                          & Power-Balanced CE     &  2,31 & 80,91 & 79,45 & 0,6072 & 0,3906 \\
-                          & Power-Bal. Focal+GWN  &  2,31 & 81,37 & 78,95 & \textbf{0,6091} & 0,3897 \\
-\midrule
-\multirow{4}{*}{$\geq$M}  & Unweighted CE         &  1,00 & 87,11 & 82,16 & 0,6942 & 0,2863 \\
-                          & Inverse-Balanced CE   & 15,00 & 90,15 & 86,07 & \textbf{0,7634} & 0,2894 \\
-                          & Power-Balanced CE     &  9,16 & 90,78 & 82,47 & 0,7349 & \textbf{0,3079} \\
-                          & Power-Bal. Focal+GWN  &  4,06 & 90,36 & 80,59 & 0,7124 & 0,2528 \\
-\midrule
-\multirow{4}{*}{$\geq$M5} & Unweighted CE         &  1,00 & 98,47 & 52,78 & 0,5143 & -0,0131 \\
-                          & Inverse-Balanced CE   & 15,00 & 98,74 & 38,33 & 0,3732 & 0,0731 \\
-                          & Power-Balanced CE     & 15,00 & 98,74 & 38,33 & 0,3732 & 0,0731 \\
-                          & Power-Bal. Focal+GWN  & 10,62 & 98,08 & 60,00 & \textbf{0,5823} & \textbf{0,1001} \\
-\bottomrule
-\end{tabular}
-\end{table}
+\subsection{Keterbatasan dan Keterlacakan Penelitian}
+Hasil utama menggunakan satu seed dan satu pembagian data; pengulangan lintas-seed atau validasi kelompok diperlukan sebelum menyatakan signifikansi selisih kecil. Data validasi digunakan kembali untuk pemilihan checkpoint, kalibrasi, dan ambang. Anggaran training antarkonfigurasi berbeda. Jendela waktu yang berdekatan juga berkorelasi, sehingga jumlah baris tidak mewakili jumlah kejadian independen. Karena itu, tidak dilakukan klaim signifikansi statistik maupun keunggulan universal untuk selisih kecil antarkonfigurasi.
 
-\begin{figure}[htbp]
-\centerline{\includegraphics[width=\columnwidth]{figures/nb03_fig9_perbandingan_kinerja_bobot_imbalance.png}}
-\caption{Perbandingan TSS dan BSS antar skema pembobotan \textit{class imbalance} pada kelas $\geq$C, $\geq$M, dan $\geq$M5.0.}
-\label{fig:weights}
-\end{figure}
+Artefak Notebook 01 menyimpan tabel eksplorasi, tetapi rekaman eksekusinya tidak lengkap dan sel setup memuat galat impor \texttt{src}; hasil tersebut dilaporkan sebagai keluaran arsip dengan keterbatasan keterlacakan. Notebook 03 menyediakan rangkaian keluaran utama yang lengkap. Arsip ZIP hasil tidak menyertakan checkpoint model, parameter kalibrator, atau prediksi per sampel, sehingga verifikasi ulang dari paket tersebut terbatas pada tabel dan confusion matrix agregat. Penyimpanan artefak tersebut akan memperkuat reproduktibilitas penelitian sendiri.
 
-Terlihat tiga temuan utama: (1) pada $\geq$C, seluruh metode berbobot melonjakkan TSS sekitar +0,12 dari 0,4871 ke $\sim$0,6091; (2) pada $\geq$M, \textit{Inverse-Balanced CE} mencapai puncak \textbf{TSS = 0,7634} (\textbf{96,39\%} dari Liu et al. \cite{liu2019lstm} dan \textbf{91,0\%} dari Abduallah et al. \cite{abduallah2023solarflarenet}); (3) pada kelas paling ekstrem $\geq$M5.0, bobot keras $w_{\text{pos}}=15$ tanpa augmentasi membuat gradien tidak stabil (TSS turun ke 0,3732), sedangkan kombinasi \textit{Power-Balanced Focal Loss} + GWN memberikan lonjakan tertinggi ke \textbf{TSS = 0,5823} dan \textbf{BSS = 0,1001}.
-
-\subsection{Eksperimen 2: Transformasi Fitur Non-Linear}
-\label{sec:exp_transform}
-Transformasi non-linear secara drastis mereduksi \textit{skewness} parameter SHARP: \texttt{ABSNJZH} turun dari 3,633 (\textit{Min-Max}) menjadi 1,250 (\textit{Signed Log1p}) dan 0,003 (\textit{Yeo-Johnson}), sementara \textit{outlier} \textit{boxplot} pada \texttt{TOTUSJZ} menyusut dari 9,89\% menjadi 0,29\%. Dampak terhadap kinerja model disajikan pada Tabel~\ref{tab:nonlinear} dan Fig.~\ref{fig:nonlinear}.
-
-\begin{table}[htbp]
-\caption{Perbandingan Transformasi Fitur Pra-pemrosesan Terhadap Kinerja Uji}
-\label{tab:nonlinear}
-\centering
-\scriptsize
-\begin{tabular}{@{}llrrrrr@{}}
-\toprule
-\textbf{Kelas} & \textbf{Transformasi} & \textbf{ACC (\%)} & \textbf{BACC (\%)} & \textbf{Rec (\%)} & \textbf{TSS} & \textbf{BSS (Cal)} \\
-\midrule
-\multirow{3}{*}{$\geq$C}  & Min-Max Linear     & 83,18 & 80,05 & 74,92 & 0,6010 & 0,3685 \\
-                          & Signed Log1p       & 81,37 & 80,46 & 78,95 & \textbf{0,6091} & \textbf{0,3897} \\
-                          & Yeo-Johnson        & 79,58 & 80,26 & 81,38 & 0,6052 & 0,3850 \\
-\midrule
-\multirow{3}{*}{$\geq$M}  & Min-Max Linear     & 89,22 & 87,27 & 85,21 & 0,7455 & 0,2907 \\
-                          & Signed Log1p       & 90,36 & 85,62 & 80,59 & 0,7124 & 0,2528 \\
-                          & Yeo-Johnson        & 89,23 & 87,32 & 85,29 & \textbf{0,7464} & \textbf{0,3285} \\
-\midrule
-\multirow{3}{*}{$\geq$M5} & Min-Max Linear     & 98,87 & 73,98 & 48,89 & 0,4796 & \textbf{0,1154} \\
-                          & Signed Log1p       & 98,08 & 79,12 & 60,00 & 0,5823 & 0,1001 \\
-                          & Yeo-Johnson        & 97,95 & 79,33 & 60,56 & \textbf{0,5865} & 0,0661 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[htbp]
-\centerline{\includegraphics[width=\columnwidth]{figures/nb03_fig10_perbandingan_model_transformasi_nonlinear.png}}
-\caption{Perbandingan TSS dan BSS antara \textit{Min-Max} linear, \textit{Signed Log1p}, dan \textit{Yeo-Johnson} pada ketiga kelas \textit{flare}.}
-\label{fig:nonlinear}
-\end{figure}
-
-Pada kelas $\geq$M5.0, baik \textit{Signed Log1p} (+0,1027 TSS) maupun \textit{Yeo-Johnson} (+0,1069 TSS) memberikan peningkatan tajam dibanding \textit{Min-Max} linear (0,4796 $\rightarrow$ 0,5865) karena kedua transformasi memperluas resolusi rentang nilai magnetik kuat tempat terjadinya \textit{flare} besar. Pada kelas $\geq$M, \textit{Yeo-Johnson} juga unggul baik pada TSS (0,7464) maupun BSS terkalibrasi (0,3285).
-
-\subsection{Analisis Penyebab Selisih Terhadap Paper Referensi}
-Meskipun capaian pada dataset NJIT sudah mendekati atau melampaui rujukan Liu et al. \cite{liu2019lstm} (99,53\% TSS pada $\geq$C dan 96,39\% TSS pada $\geq$M dengan \textit{Inverse-Balanced CE}), masih terdapat selisih terhadap angka TSS pada Tabel~1 Abduallah et al. \cite{abduallah2023solarflarenet} (0,818--0,839). Terdapat tiga faktor ilmiah utama penyebab selisih tersebut:
-\begin{enumerate}
-\item \textbf{Resolusi Temporal dan Cakupan Data}: Paper \textit{SolarFlareNet} (2023) menarik data mentah langsung dari server JSOC periode \textbf{Mei 2010--Desember 2022} dengan kadens \textbf{12 menit} ($\sim$463 ribu sampel untuk 24 jam), sedangkan dataset publik NJIT \cite{liu2019lstm} mencakup periode \textbf{Mei 2010--Mei 2018} pada kadens \textbf{1 jam} (155.739 sampel). Jendela $m=10$ pada kadens 12 menit merekam dinamika cepat 2 jam terakhir menjelang \textit{flare}, sementara pada kadens 1 jam merekam 10 jam terakhir dengan resolusi evolusi magnetik lebih kasar.
-\item \textbf{Skema Pemisahan Data (\textit{Chronological Split} vs \textit{10-Fold CV})}: Abduallah et al. menggunakan \textit{10-fold cross-validation} acak berbasis AR di sepanjang siklus surya, sedangkan dataset NJIT menggunakan partisi tetap di mana data uji berada pada fase menurun \textit{Solar Cycle 24} yang memiliki rasio positif jauh lebih rendah (hanya 180 sampel positif $\geq$M5.0 pada data uji, rasio 247:1).
-\item \textbf{Keterbatasan Sampel Positif Ekstrem}: Hanya tersedia 633 sampel latih positif pada kelas $\geq$M5.0, sehingga variasi pola magnetik sebelum \textit{flare} besar sangat terbatas dan rentan mengalami \textit{distribution shift} terhadap AR baru di data uji.
-\end{enumerate}
+Paper SolarFlareNet menggunakan dataset, kadens, horizon, dan protokol validasi yang berbeda \cite{abduallah2023solarflarenet}. Penelitian ini membatasi klaim pada studi adaptasi 24 jam di NJIT 2019. Jalur 10-fold dan horizon lain yang tersedia dalam Notebook 02 merupakan pengembangan implementasi yang belum memiliki hasil tersimpan. Tidak ada hasil untuk jalur tersebut yang ditambahkan pada laporan ini.
 
 \section{Kesimpulan}
-Penelitian ini berhasil mereimplementasikan arsitektur \textit{SolarFlareNet} beserta kalibrasi probabilistik \textit{Isotonic Regression} dan studi ablasinya menggunakan PyTorch pada dataset publik NJIT. Kalibrasi \textit{Isotonic Regression} terbukti konsisten menurunkan \textit{Brier Score} dan meningkatkan \textit{Brier Skill Score} di seluruh kelas \textit{flare}. Eksperimen tambahan membuktikan bahwa penanganan \textit{class imbalance} dan distribusi fitur sangat menentukan keberhasilan prediksi \textit{flare}: skema \textit{Inverse-Balanced CE} mendorong TSS kelas $\geq$M hingga 0,7634 (96,39\% rujukan Liu et al. \cite{liu2019lstm}), \textit{Power-Balanced Focal Loss} + GWN mencapai TSS 0,6091 pada $\geq$C (99,53\% rujukan) dan 0,5823 pada $\geq$M5.0, sedangkan transformasi \textit{Yeo-Johnson} menghasilkan TSS 0,7464 ($\geq$M) dan 0,5865 ($\geq$M5.0) sekaligus mereduksi \textit{outlier} fitur secara signifikan.
+Penelitian ini mengevaluasi sejumlah konfigurasi penanganan ketimpangan kelas dan prapemrosesan fitur pada adaptasi SolarFlareNet untuk prediksi flare 24 jam, dengan tiga tugas klasifikasi biner: \kelasC, \kelasM, dan \kelasMF. Eksplorasi arsitektur dan fitur pada tahap pendahuluan mendukung pemilihan rancangan evaluasi, tetapi tidak menunjukkan bahwa penambahan fitur atau kompleksitas model selalu meningkatkan TSS. Temuan utama berikut dibatasi pada artefak hasil dan protokol pengujian yang tersedia.
+
+Untuk RQ1, konfigurasi penanganan ketimpangan kelas dengan TSS tertinggi dalam studi pembobotan berbeda pada setiap tugas. Power-Balanced Focal Loss dengan augmentasi GWN dan Signed Log1p memperoleh TSS 0,6091 pada \kelasC\ dan 0,5823 pada \kelasMF; Inverse-Balanced Cross-Entropy menghasilkan 0,7634 pada \kelasM. Dengan demikian, tidak terdapat satu konfigurasi pembobotan yang mendominasi ketiga tugas berdasarkan TSS. Perbandingan ini mencakup perbedaan fungsi rugi, augmentasi, dan anggaran pelatihan, sehingga tidak dapat digunakan untuk mengisolasi pengaruh bobot kelas semata.
+
+Untuk RQ2, hasil perbandingan \emph{pipeline} prapemrosesan menunjukkan bahwa Signed Log1p--Min-Max memiliki TSS tertinggi pada \kelasC\ (0,6091), sedangkan Yeo-Johnson--Min-Max memperoleh TSS tertinggi pada \kelasM\ (0,7464) dan \kelasMF\ (0,5865) di antara tiga transformasi yang diuji. Selisih TSS Yeo-Johnson dan Min-Max pada \kelasM\ hanya 0,0009 dan belum menunjukkan keunggulan yang stabil. Pada \kelasMF, Yeo-Johnson menghasilkan TSS lebih tinggi daripada Min-Max (0,5865 dibanding 0,4796), tetapi precision lebih rendah (11,40\% dibanding 17,50\%) dan BSS lebih rendah (0,0661 dibanding 0,1154). Oleh karena itu, pemilihan transformasi tidak cukup didasarkan pada TSS saja.
+
+Untuk RQ3, kalibrasi isotonic pada konfigurasi utama menurunkan Brier Score dari 0,1356 ke 0,0959 pada \kelasC, dari 0,0561 ke 0,0208 pada \kelasM, serta dari 0,0165 ke 0,0036 pada \kelasMF. BSS setelah kalibrasi masing-masing sebesar 0,3897, 0,2528, dan 0,1001, lebih tinggi dibandingkan sebelum kalibrasi. Namun, perbandingan transformasi menunjukkan bahwa TSS lebih tinggi tidak selalu diikuti precision atau BSS yang lebih tinggi. Pada \kelasMF, akurasi konfigurasi utama sebesar 98,08\% juga perlu dibaca bersama recall 60,00\% dan precision 12,08\%, mengingat ketimpangan kelas yang sangat besar.
+
+Secara keseluruhan, hasil menunjukkan perlunya mengevaluasi adaptasi SolarFlareNet berdasarkan tujuan deteksi dan kualitas probabilitas secara bersamaan. Kesimpulan ini dibatasi oleh satu seed, satu pembagian data, pengaturan pelatihan antarkonfigurasi yang tidak sepenuhnya seragam, serta keterbatasan penyimpanan artefak model. Penelitian lanjutan perlu menyamakan protokol perbandingan, melakukan pengulangan lintas-seed, memisahkan data pemilihan model dan kalibrasi bila memungkinkan, serta menyimpan checkpoint, kalibrator, dan prediksi per sampel untuk memperkuat keterulangan dan analisis ketidakpastian hasil.
 
 \section*{Video Link at YouTube}
-% GANTI DENGAN TAUTAN VIDEO PENJELASAN PRESENTASI KELOMPOK DI YOUTUBE
-Tautan video penjelasan presentasi kelompok dapat diakses pada: \url{https://youtu.be/ISI-LINK-VIDEO-YOUTUBE-KELOMPOK-ANDA}
-
+\KeteranganVideo
 \section*{Acknowledgment}
-Penulis mengucapkan terima kasih kepada Dosen Pengampu mata kuliah Pembelajaran Mendalam (IF25-40401) Program Studi Teknik Informatika, Institut Teknologi Sumatera atas bimbingan dan arahan selama pelaksanaan tugas besar ini, serta kepada \textit{Institute for Space Weather Sciences}, New Jersey Institute of Technology (NJIT) atas penyediaan dataset publik parameter magnetik SHARP.
-
+Penulis mengucapkan terima kasih kepada dosen pengampu Pembelajaran Mendalam, Institut Teknologi Sumatera, serta penyedia dataset NJIT. Paper dan perangkat metode yang menjadi landasan penelitian dicantumkan dalam daftar pustaka.
+% Pemisah kolom terakhir; periksa ulang bila panjang naskah berubah.
+\IEEEtriggeratref{7}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
-
-% ============================================================================
-% PERNYATAAN ORISINALITAS (SESUAI HALAMAN TERAKHIR TEMPLATE ACUAN)
-% ============================================================================
-\vspace{1.2\baselineskip}
-\begin{center}
-\textbf{PERNYATAAN}
-\end{center}
-Dengan ini kami menyatakan bahwa makalah yang kami tulis ini adalah tulisan kami sendiri, bukan saduran, atau terjemahan dari makalah orang lain, dan bukan plagiasi.
-
+\vspace{0.6\baselineskip}
+\begin{center}\textbf{PERNYATAAN}\end{center}
+Dengan ini kami menyatakan bahwa makalah ini merupakan penulisan penelitian yang kami lakukan berdasarkan pekerjaan pada repository kelompok. Teori, metode acuan, dan sumber data yang digunakan telah dirujuk, serta hasil dan keterbatasan penelitian disajikan sesuai artefak yang tersedia.
 \begin{flushright}
-Lampung Selatan, 14 Desember 2026\\
-Ttd\\[2.5\baselineskip]
+Lampung Selatan, \TanggalPernyataan\\
+Ttd\\[1.2\baselineskip]
 Dzaky Pramadhani (123140208)\\
-M. Farisi (123140152)\\
-Nama Anggota 3 (NIM3)\\
-Nama Anggota 4 (NIM4)\\
-Nama Anggota 5 (NIM5)\\
+Ali Akbar (123140162)\\
+M Farisi Suyitno (123140152)\\
+Awi Septian Prasetyo (123140201)\\
+Muhammad Bimastiar (123140211)
 \end{flushright}
-
 \end{document}
