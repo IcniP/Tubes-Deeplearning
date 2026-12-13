@@ -1,3 +1,8 @@
+% Verified against primary papers/publisher pages and publisher-deposited DOI metadata.
+% Prepared 2026-12-12. Existing citation keys are preserved.
+% For Focal Loss, IEEE DOI pagination is used (2999--3007).
+% The CVF open-access version uses 2980--2988; see theory_reference_notes.md.
+
 @article{abduallah2023solarflarenet,
   author  = {Abduallah, Yasser and Wang, Jason T. L. and Wang, Haimin and Xu, Yan},
   title   = {Operational prediction of solar flares using a transformer-based framework},
@@ -6,29 +11,32 @@
   volume  = {13},
   number  = {1},
   pages   = {13665},
-  doi     = {10.1038/s41598-023-40884-1}
+  doi     = {10.1038/s41598-023-40884-1},
+  url     = {https://www.nature.com/articles/s41598-023-40884-1}
 }
 
 @article{liu2019lstm,
   author  = {Liu, Hao and Liu, Chang and Wang, Jason T. L. and Wang, Haimin},
-  title   = {Predicting Solar Flares Using a Long Short-Term Memory Network},
+  title   = {Predicting Solar Flares Using a Long Short-term Memory Network},
   journal = {The Astrophysical Journal},
   year    = {2019},
   volume  = {877},
   number  = {2},
   pages   = {121},
-  doi     = {10.3847/1538-4357/ab1b3c}
+  doi     = {10.3847/1538-4357/ab1b3c},
+  url     = {https://doi.org/10.3847/1538-4357/ab1b3c}
 }
 
 @article{bobra2014sharp,
   author  = {Bobra, M. G. and Sun, X. and Hoeksema, J. T. and Turmon, M. and Liu, Y. and Hayashi, K. and Barnes, G. and Leka, K. D.},
-  title   = {The Helioseismic and Magnetic Imager ({HMI}) Vector Magnetic Field Pipeline: {SHARPs} -- Space-Weather {HMI} Active Region Patches},
+  title   = {The Helioseismic and Magnetic Imager ({HMI}) Vector Magnetic Field Pipeline: {SHARPs}---Space-Weather {HMI} Active Region Patches},
   journal = {Solar Physics},
   year    = {2014},
   volume  = {289},
   number  = {9},
   pages   = {3549--3578},
-  doi     = {10.1007/s11207-014-0529-3}
+  doi     = {10.1007/s11207-014-0529-3},
+  url     = {https://link.springer.com/article/10.1007/s11207-014-0529-3}
 }
 
 @article{bobra2015solar,
@@ -39,24 +47,29 @@
   volume  = {798},
   number  = {2},
   pages   = {135},
-  doi     = {10.1088/0004-637X/798/2/135}
+  doi     = {10.1088/0004-637X/798/2/135},
+  url     = {https://doi.org/10.1088/0004-637X/798/2/135}
 }
 
 @inproceedings{vaswani2017attention,
   author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
   title     = {Attention Is All You Need},
-  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  booktitle = {Advances in Neural Information Processing Systems},
   year      = {2017},
-  volume    = {30}
+  volume    = {30},
+  publisher = {Curran Associates, Inc.},
+  url       = {https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html}
 }
 
 @inproceedings{lin2017focal,
   author    = {Lin, Tsung-Yi and Goyal, Priya and Girshick, Ross and He, Kaiming and Doll{\'a}r, Piotr},
   title     = {Focal Loss for Dense Object Detection},
-  booktitle = {Proceedings of the IEEE International Conference on Computer Vision (ICCV)},
+  booktitle = {2017 IEEE International Conference on Computer Vision (ICCV)},
   year      = {2017},
-  pages     = {2980--2988},
-  doi       = {10.1109/ICCV.2017.324}
+  pages     = {2999--3007},
+  publisher = {IEEE},
+  doi       = {10.1109/ICCV.2017.324},
+  url       = {https://doi.org/10.1109/ICCV.2017.324}
 }
 
 @article{yeo2000new,
@@ -67,7 +80,8 @@
   volume  = {87},
   number  = {4},
   pages   = {954--959},
-  doi     = {10.1093/biomet/87.4.954}
+  doi     = {10.1093/biomet/87.4.954},
+  url     = {https://academic.oup.com/biomet/article-abstract/87/4/954/232908}
 }
 
 @inproceedings{zadrozny2002transforming,
@@ -76,5 +90,26 @@
   booktitle = {Proceedings of the Eighth ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
   year      = {2002},
   pages     = {694--699},
-  doi       = {10.1145/775047.775151}
+  publisher = {ACM},
+  doi       = {10.1145/775047.775151},
+  url       = {https://doi.org/10.1145/775047.775151}
+}
+
+% Optional: use this key when citing the actual download endpoint separately
+% from the scientific description of the dataset in liu2019lstm.
+@misc{njit2019dataset,
+  author       = {Liu, Hao and Liu, Chang and Wang, Jason T. L. and Wang, Haimin},
+  title        = {Predicting Solar Flares Using a Long Short-term Memory Network: Datasets and Source Code},
+  howpublished = {Institute for Space Weather Sciences, New Jersey Institute of Technology},
+  url          = {https://web.njit.edu/~wangj/LSTMpredict/},
+  note         = {Accessed December 12, 2026}
+}
+
+@misc{repository2026,
+  author = {{Dzaky Pramadhani} and {Ali Akbar} and {M Farisi Suyitno} and {Awi Septian Prasetyo} and {Muhammad Bimastiar}},
+  title = {Tubes-Deeplearning: kode, notebook, dan hasil penelitian prediksi solar flare},
+  year = {2026},
+  howpublished = {Repository GitHub},
+  url = {https://github.com/IcniP/Tubes-Deeplearning},
+  note = {Snapshot commit f2ce154, diakses 12 Desember 2026}
 }
