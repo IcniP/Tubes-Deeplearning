@@ -1,0 +1,4 @@
+Configuration,Max_epochs,Early_stop_patience,LR_patience
+Utama (signed-log),200,16,5
+Pembanding CE,80,10,4
+Min-Max / Yeo-Johnson,120,12,4
