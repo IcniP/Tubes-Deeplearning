@@ -1,0 +1,28 @@
+\begin{table}[!htbp]
+\caption{Ilustrasi bobot kelas berdasarkan distribusi mentah}
+\label{tab:app_bobot_teoretis}
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Kelas & Skema & Negatif & Positif & Neg:Pos & $w_0$ & $w_1$ \\
+\midrule
+\kelasC & Tanpa bobot & 66\,311 & 18\,266 & 3,63 & 1,000 & 1,000 \\
+\kelasC & Power-balanced & 66\,311 & 18\,266 & 3,63 & 1,000 & 2,312 \\
+\kelasC & Effective number & 66\,311 & 18\,266 & 3,63 & 1,000 & 1,000 \\
+\kelasC & Inverse-balanced & 66\,311 & 18\,266 & 3,63 & 1,000 & 3,630 \\
+\kelasM & Tanpa bobot & 81\,867 & 2\,710 & 30,21 & 1,000 & 1,000 \\
+\kelasM & Power-balanced & 81\,867 & 2\,710 & 30,21 & 1,000 & 9,164 \\
+\kelasM & Effective number & 81\,867 & 2\,710 & 30,21 & 1,000 & 1,347 \\
+\kelasM & Inverse-balanced & 81\,867 & 2\,710 & 30,21 & 1,000 & 20,000 \\
+\kelasMF & Tanpa bobot & 83\,944 & 633 & 132,61 & 1,000 & 1,000 \\
+\kelasMF & Power-balanced & 83\,944 & 633 & 132,61 & 1,000 & 20,000 \\
+\kelasMF & Effective number & 83\,944 & 633 & 132,61 & 1,000 & 3,685 \\
+\kelasMF & Inverse-balanced & 83\,944 & 633 & 132,61 & 1,000 & 20,000 \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.35em}
+\begin{minipage}{0.98\linewidth}\footnotesize Sumber: CSV NB03 T2, sel 15. Batas bobot ilustrasi 20; pelatihan membatasi bobot 15 dan menghitungnya setelah augmentasi. Effective number hanya dihitung dan divisualisasikan, tanpa hasil training tersimpan.\end{minipage}
+\end{table}

@@ -1,0 +1,43 @@
+\begin{table}[!htbp]
+\caption{Konfigurasi rinci studi lanjutan dan perubahan antarkelompok pelatihan}
+\label{tab:app_hyperparameter_nb03}
+\centering\small
+\renewcommand{\arraystretch}{1.11}
+\begin{tabularx}{0.97\linewidth}{@{}p{0.35\linewidth}X@{}}
+\toprule
+Parameter & Nilai yang digunakan\\
+\midrule
+Fitur dan delta & \texttt{njit\_top\_k}; delta aktif; 14/22/20 fitur dasar\\
+Window / batas gap delta & 10 pengamatan / 1,5 jam\\
+Embedding / head / blok & 32 / 4 / 4\\
+Aktivasi / dropout & GELU / 0,25\\
+Pooling & Gabungan hidden state terakhir dan rerata temporal\\
+GWN offline & Std 0,05 dari std fitur; target positif:negatif 0,20; pengali positif maks. 3,5\\
+Bobot power / batas bobot & Eksponen 0,65 / batas 15 pada training\\
+Bobot effective number & $\beta=0{,}9995$; hanya inspeksi bobot, tidak dilatih\\
+Focal / label smoothing & $\gamma=1{,}5$ / 0,02\\
+Optimizer / weight decay & AdamW / $5\times10^{-4}$\\
+Batch / seed & 256 / 42\\
+Learning rate awal / minimum & $1{,}2\times10^{-3}$ / $10^{-5}$\\
+Warmup / minimum epoch & 3 / 12\\
+Faktor penurunan learning rate & 0,5\\
+Maksimum epoch U / W / T & 200 / 80 / 120\\
+Early stopping patience U / W / T & 16 / 10 / 12\\
+LR scheduler patience U / W / T & 5 / 4 / 4\\
+Ambang perbaikan skor & $10^{-4}$\\
+Rollback saat LR turun & Bobot model dikembalikan ke state terbaik\\
+Noise training online & Gaussian std 0,015, timestep nonpadding, seluruh kelas\\
+Gradient clipping & Norm maksimum 1\\
+Skor seleksi epoch & $s=0{,}55\,TSS+0{,}20\,ACC+0{,}25\,AUC$ pada validation mentah\\
+Skor scheduler & EMA $e_t=0{,}4s_t+0{,}6e_{t-1}$\\
+Kalibrasi & Isotonic, fit pada probabilitas dan label validation\\
+Grid threshold & 171 nilai dari 0,05 sampai 0,90, langkah 0,005\\
+Objektif threshold & $0{,}75\,TSS+0{,}25\,ACC$ pada validation terkalibrasi\\
+Pemakaian hasil & Test memakai threshold terpilih pada probabilitas terkalibrasi\\
+\bottomrule
+\end{tabularx}
+\par\vspace{0.35em}
+\begin{minipage}{0.96\linewidth}\footnotesize
+Sumber: NB03 sel 9, 15, 16, 18, 21, dan 23. U = konfigurasi utama; W = studi CE; T = transformasi tambahan. Pada W, GWN offline dinonaktifkan dan loss diganti menjadi CE; noise online tetap aktif. Pada T, Min-Max dan Yeo--Johnson dilatih kembali, sedangkan signed log memakai ulang U. Tabel menjelaskan konfigurasi yang direpresentasikan keluaran tersimpan, bukan hasil pelatihan ulang.
+\end{minipage}
+\end{table}

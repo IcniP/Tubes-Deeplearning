@@ -1,0 +1,25 @@
+\begin{table}[!htbp]
+\caption{Seluruh hasil eksperimen transformasi fitur}
+\label{tab:app_transformasi_nb03}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Kelas & Transformasi & ACC (\%) & BACC (\%) & Rec. (\%) & Pres. (\%) & TSS & BS kal. & BSS kal. & Epoch \\
+\midrule
+\kelasC & Min-Max & 83,18 & 80,05 & 74,92 & 55,11 & 0,6010 & 0,0993 & 0,3685 & 15 \\
+\kelasC & Signed log + MM & 81,37 & 80,46 & 78,95 & 51,52 & 0,6091 & 0,0959 & 0,3897 & 3 \\
+\kelasC & Yeo--Johnson + MM & 79,58 & 80,26 & 81,38 & 48,65 & 0,6052 & 0,0967 & 0,3850 & 10 \\
+\kelasM & Min-Max & 89,22 & 87,27 & 85,21 & 19,04 & 0,7455 & 0,0197 & 0,2907 & 1 \\
+\kelasM & Signed log + MM & 90,36 & 85,62 & 80,59 & 20,23 & 0,7124 & 0,0208 & 0,2528 & 23 \\
+\kelasM & Yeo--Johnson + MM & 89,23 & 87,32 & 85,29 & 19,08 & 0,7464 & 0,0187 & 0,3285 & 1 \\
+\kelasMF & Min-Max & 98,87 & 73,98 & 48,89 & 17,50 & 0,4796 & 0,0035 & 0,1154 & 1 \\
+\kelasMF & Signed log + MM & 98,08 & 79,12 & 60,00 & 12,08 & 0,5823 & 0,0036 & 0,1001 & 4 \\
+\kelasMF & Yeo--Johnson + MM & 97,95 & 79,33 & 60,56 & 11,40 & 0,5865 & 0,0037 & 0,0661 & 11 \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.35em}
+\begin{minipage}{0.98\linewidth}\footnotesize Sumber: CSV NB03 T6 dan sel 23. Signed log memakai ulang model utama. Min-Max dan Yeo--Johnson dilatih sebagai enam konfigurasi tambahan; scheduler dan patience tidak identik dengan model utama.\end{minipage}
+\end{table}

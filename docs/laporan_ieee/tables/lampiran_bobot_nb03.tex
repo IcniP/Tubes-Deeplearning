@@ -1,0 +1,28 @@
+\begin{table}[!htbp]
+\caption{Seluruh hasil perbandingan skema bobot kelas}
+\label{tab:app_bobot_nb03}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Kelas & Konfigurasi & $w_1$ & ACC (\%) & BACC (\%) & Rec. (\%) & Pres. (\%) & TSS & BSS kal. \\
+\midrule
+\kelasC & Tanpa bobot + CE & 1,00 & 81,68 & 74,35 & 62,33 & 52,63 & 0,4871 & 0,2839 \\
+\kelasC & Inverse + CE & 3,63 & 83,08 & 80,37 & 75,92 & 54,85 & 0,6074 & 0,3892 \\
+\kelasC & Power + CE & 2,31 & 80,91 & 80,36 & 79,45 & 50,74 & 0,6072 & 0,3906 \\
+\kelasC & Power + focal + GWN & 2,31 & 81,37 & 80,46 & 78,95 & 51,52 & 0,6091 & 0,3897 \\
+\kelasM & Tanpa bobot + CE & 1,00 & 87,11 & 84,71 & 82,16 & 15,95 & 0,6942 & 0,2863 \\
+\kelasM & Inverse + CE & 15,00 & 90,15 & 88,17 & 86,07 & 20,65 & 0,7634 & 0,2894 \\
+\kelasM & Power + CE & 9,16 & 90,78 & 86,75 & 82,47 & 21,28 & 0,7349 & 0,3079 \\
+\kelasM & Power + focal + GWN & 4,06 & 90,36 & 85,62 & 80,59 & 20,23 & 0,7124 & 0,2528 \\
+\kelasMF & Tanpa bobot + CE & 1,00 & 98,47 & 75,72 & 52,78 & 13,69 & 0,5143 & -0,0131 \\
+\kelasMF & Inverse + CE & 15,00 & 98,74 & 68,66 & 38,33 & 13,24 & 0,3732 & 0,0731 \\
+\kelasMF & Power + CE & 15,00 & 98,74 & 68,66 & 38,33 & 13,24 & 0,3732 & 0,0731 \\
+\kelasMF & Power + focal + GWN & 10,62 & 98,08 & 79,12 & 60,00 & 12,08 & 0,5823 & 0,1001 \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.35em}
+\begin{minipage}{0.98\linewidth}\footnotesize Sumber: CSV NB03 T5 dan sel 21. Baris CE tidak memakai GWN offline; baris focal memakai ulang model utama. Noise online tetap aktif sesuai konfigurasi. Inverse dan power untuk M5 sama-sama dibatasi 15.\end{minipage}
+\end{table}
