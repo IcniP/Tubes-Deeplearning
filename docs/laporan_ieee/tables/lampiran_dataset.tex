@@ -1,0 +1,25 @@
+\begin{table}[!htbp]
+\caption{Distribusi lengkap data per tugas dan partisi}
+\label{tab:app_dataset}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Kelas & Partisi & $N$ & Positif & Negatif & Pos. (\%) & Neg:Pos & AR & NaN/Inf & Overlap \\
+\midrule
+\kelasC & Latih & 84\,577 & 18\,266 & 66\,311 & 21,60 & 3,63 & 690 & 0 / 0 & 0 \\
+\kelasC & Validasi & 26\,473 & 7\,055 & 19\,418 & 26,65 & 2,75 & 179 & 0 / 0 & 0 \\
+\kelasC & Uji & 44\,689 & 8\,732 & 35\,957 & 19,54 & 4,12 & 388 & 0 / 0 & 0 \\
+\kelasM & Latih & 84\,577 & 2\,710 & 81\,867 & 3,20 & 30,21 & 690 & 0 / 0 & 0 \\
+\kelasM & Validasi & 26\,473 & 1\,347 & 25\,126 & 5,09 & 18,65 & 179 & 0 / 0 & 0 \\
+\kelasM & Uji & 44\,689 & 1\,278 & 43\,411 & 2,86 & 33,97 & 388 & 0 / 0 & 0 \\
+\kelasMF & Latih & 84\,577 & 633 & 83\,944 & 0,75 & 132,61 & 690 & 0 / 0 & 0 \\
+\kelasMF & Validasi & 26\,473 & 292 & 26\,181 & 1,10 & 89,66 & 179 & 0 / 0 & 0 \\
+\kelasMF & Uji & 44\,689 & 180 & 44\,509 & 0,40 & 247,27 & 388 & 0 / 0 & 0 \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.35em}
+\begin{minipage}{0.98\linewidth}\footnotesize Sumber: CSV NB03 T0. Total per tugas 155\,739. Ketiga tugas memakai jumlah observasi yang sama dengan target berbeda. Pemeriksaan overlap NOAA tidak menguji semua kemungkinan kebocoran.\end{minipage}
+\end{table}
