@@ -1,0 +1,13 @@
+Kelas,Skema Bobot,Train Negatif,Train Positif,Rasio Neg:Pos,Bobot Negatif (w_0),Bobot Positif (w_1)
+>=C,unweighted,66311,18266,3.63,1.0,1.0
+>=C,power_balanced,66311,18266,3.63,1.0,2.312
+>=C,effective_number,66311,18266,3.63,1.0,1.0
+>=C,inverse_balanced,66311,18266,3.63,1.0,3.63
+>=M,unweighted,81867,2710,30.21,1.0,1.0
+>=M,power_balanced,81867,2710,30.21,1.0,9.164
+>=M,effective_number,81867,2710,30.21,1.0,1.347
+>=M,inverse_balanced,81867,2710,30.21,1.0,20.0
+>=M5,unweighted,83944,633,132.61,1.0,1.0
+>=M5,power_balanced,83944,633,132.61,1.0,20.0
+>=M5,effective_number,83944,633,132.61,1.0,3.685
+>=M5,inverse_balanced,83944,633,132.61,1.0,20.0
