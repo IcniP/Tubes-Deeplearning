@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.6)  14 DEC 2026 22:43
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.6)  14 DEC 2026 22:58
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -827,6 +827,12 @@ LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
 (Font)              scaled to size 6.0pt on input line 31.
  [8 <./figures/rq2_preprocessing_metrics.png>])
+<figures/ttd.png, id=220, 140.02313pt x 96.36pt>
+File: figures/ttd.png Graphic file (type png)
+<use figures/ttd.png>
+Package pdftex.def Info: figures/ttd.png  used on input line 199.
+(pdftex.def)             Requested size: 66.15273pt x 45.52458pt.
+
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -840,7 +846,7 @@ Before submitting the final camera ready copy, remember to:
 
 [9
 
-] (main.aux)
+ <./figures/ttd.png>] (main.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-11-26>
@@ -849,17 +855,17 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 28B2871E90A256CC2A3CB369F533F4BD;5067.
  ) 
 Here is how much of TeX's memory you used:
- 17880 strings out of 467231
- 284215 string characters out of 5400835
- 751032 words of memory out of 5000000
- 46715 multiletter control sequences out of 15000+600000
+ 17887 strings out of 467231
+ 284368 string characters out of 5400835
+ 751020 words of memory out of 5000000
+ 46722 multiletter control sequences out of 15000+600000
  792246 words of font info for 418 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  79i,10n,82p,1653b,626s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/niand/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/NewTXMI.pfb><C:/Users/niand/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/NewTXMI7.pfb><C:/Users/niand/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/txexs.pfb><C:/Users/niand/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/txmiaX.pfb><C:/Users/niand/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/txsys.pfb><C:/Users/niand/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/niand/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/niand/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/niand/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/niand/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb><C:/Users/niand/AppData/Local/Programs/MiKTeX/fonts/type1/public/newtx/ztmr.pfb>
-Output written on main.pdf (9 pages, 648230 bytes).
+Output written on main.pdf (9 pages, 654853 bytes).
 PDF statistics:
- 289 PDF objects out of 1000 (max. 8388607)
+ 291 PDF objects out of 1000 (max. 8388607)
  62 named destinations out of 1000 (max. 500000)
- 51400 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 51405 words of extra memory for PDF output out of 51595 (max. 10000000)
 

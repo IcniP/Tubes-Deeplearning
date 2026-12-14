@@ -512,6 +512,13 @@ INPUT C:\Users\niand\AppData\Local\Programs\MiKTeX\fonts\tfm\public\newtx\ntxexa
 INPUT C:\Users\niand\AppData\Local\Programs\MiKTeX\fonts\tfm\public\newtx\ntxexa.tfm
 INPUT C:\Users\niand\AppData\Local\Programs\MiKTeX\fonts\vf\adobe\times\ptmri8t.vf
 INPUT C:\Users\niand\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmri8r.tfm
+INPUT .\figures\ttd.png
+INPUT .\figures\ttd.png
+INPUT .\figures\ttd.png
+INPUT .\figures\ttd.png
+INPUT .\figures\ttd.png
+INPUT .\figures\ttd.png
+INPUT .\figures\ttd.png
 INPUT C:\Users\niand\AppData\Local\Programs\MiKTeX\fonts\vf\adobe\times\ptmb8t.vf
 INPUT C:\Users\niand\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmb8r.tfm
 INPUT main.aux

@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1797262453.68066 "main.aux" "main.bbl" "main" 1797263033.26522 0
+["bibtex main"] 1797263817.06977 "main.aux" "main.bbl" "main" 1797263906.7278 0
   "./IEEEtran.bst" 1797002046 60157 7c8250ecf02814ce6ddc0cdbb63df1dd ""
   "./references.bib" 1797262329 4950 4bddcb78a7a4ba4fae19e17856c8c172 ""
-  "main.aux" 1797263032 9357 9ef968d373b20a77a1ba682e67bbc612 "pdflatex"
+  "main.aux" 1797263905 9357 9ef968d373b20a77a1ba682e67bbc612 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1797263030.67587 "d:/WORK_ENV/SEMESTER 7/Deep learning/DEEPLEARNING TUBES/TUBES AKHIR/Tubes-Deeplearning/docs/laporan_ieee/main.tex" "main.pdf" "main" 1797263033.26584 0
+["pdflatex"] 1797263904.16982 "d:/WORK_ENV/SEMESTER 7/Deep learning/DEEPLEARNING TUBES/TUBES AKHIR/Tubes-Deeplearning/docs/laporan_ieee/main.tex" "main.pdf" "main" 1797263906.72841 0
   "C:/Users/niand/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1797002192 124346 55158e4ffab625ef9c37e66c4ee22ffe ""
   "C:/Users/niand/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1796564766 13426957 9f362e2611082da46fe0f24906d8a2d1 ""
   "C:/Users/niand/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc" 1458473887 4993 80dc9bab7f31fb78a000ccfed0e27cab ""
@@ -167,15 +167,16 @@
   "C:/Users/niand/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "C:/Users/niand/AppData/Local/Programs/MiKTeX/tex/latex/xkeyval/xkeyval.sty" 1656236919 4937 4ce600ce9bd4ec84d0250eb6892fcf4f ""
   "IEEEtran.cls" 1797002046 288304 5b2e4fa15b0f7eabb840ebf67df4c0f7 ""
-  "d:/WORK_ENV/SEMESTER 7/Deep learning/DEEPLEARNING TUBES/TUBES AKHIR/Tubes-Deeplearning/docs/laporan_ieee/main.tex" 1797262444 34022 59d444c57de7858c7f86917f0302714f ""
+  "d:/WORK_ENV/SEMESTER 7/Deep learning/DEEPLEARNING TUBES/TUBES AKHIR/Tubes-Deeplearning/docs/laporan_ieee/main.tex" 1797263713 34091 2bebf81d6ca6010707965cb3923512a9 ""
   "figures/rq1_class_weighting_metrics.png" 1797262329 205593 74bae0296681390d9f0154471863a653 ""
   "figures/rq2_preprocessing_metrics.png" 1797262329 164474 512c7ffbe96bbc9ce9683aef80c512ef ""
   "figures/rq3_isotonic_calibration.png" 1797262329 148094 3f09ac55ff63e1d82c0a92ba6ac157fe ""
-  "identitas.tex" 1797263029 666 c6326f89174e5a968be13502449c4d37 ""
-  "main.aux" 1797263032 9357 9ef968d373b20a77a1ba682e67bbc612 "pdflatex"
-  "main.bbl" 1797262453 5030 7c4e6b51b3e1b7e3d747fa0773f827d4 "bibtex main"
-  "main.out" 1797263032 5067 28b2871e90a256cc2a3cb369f533f4bd "pdflatex"
-  "main.tex" 1797262444 34022 59d444c57de7858c7f86917f0302714f ""
+  "figures/ttd.png" 1787129149 8758 7b81c47bf29b1efc158646881e75d1d1 ""
+  "identitas.tex" 1797263903 654 eaf04a209889150b20787a8a31272cb4 ""
+  "main.aux" 1797263905 9357 9ef968d373b20a77a1ba682e67bbc612 "pdflatex"
+  "main.bbl" 1797263817 5030 7c4e6b51b3e1b7e3d747fa0773f827d4 "bibtex main"
+  "main.out" 1797263905 5067 28b2871e90a256cc2a3cb369f533f4bd "pdflatex"
+  "main.tex" 1797263713 34091 2bebf81d6ca6010707965cb3923512a9 ""
   "paper_common.tex" 1797262329 1550 55f6c0518838887e8954c64cba0310ef ""
   "tables/ablation_main.tex" 1797262329 941 d49a4bf25838960790c8ef8c7c3b307b ""
   "tables/calibration_main.tex" 1797262329 835 a46e09eefeaa6f6c29682ad0bbbb6c09 ""
