@@ -24,13 +24,15 @@ tubes deep learning/
 │       └── 02_SolarFlareNet_Colab_L4_RunAndGo.ipynb                    # Arsip jalur implementasi tambahan (dataset 2023 + 10-Fold CV)
 ├── src/
 │   ├── __init__.py
-│   ├── config.py                     # Konfigurasi eksperimen tahap pendahuluan, SHARP-9, target metrik paper
-│   ├── dataset.py                    # Min-Max (Eq. 8), sequence m=10 + zero-padding, GWN augmentation
-│   ├── models.py                     # SolarFlareNet (Fig. 3), 4 varian Ablation (Table 6), SolarFlareNet+
-│   ├── metrics.py                    # Recall, Precision, ACC, BACC, TSS, BS, BSS, Isotonic Calibration
-│   └── trainer.py                    # Training loop (GPU AMP, Focal/CE Loss, Early Stopping Val TSS)
+│   ├── config.py                     # Konfigurasi ImbalanceModelConfig, SHARP, & target metrik paper
+│   ├── dataset.py                    # Akuisisi NJIT, transformasi non-linear, delta temporal, GWN terkendali
+│   ├── export.py                     # Ekspor, pemuatan ulang, dan inferensi model format .joblib
+│   ├── models.py                     # SolarFlareNet (NB03: GELU, residual LSTM, dual pooling), 4 varian Ablation, SolarFlareNet+
+│   ├── metrics.py                    # Bobot imbalance, Recall, Precision, ACC, BACC, TSS, BS, BSS, Isotonic Calibration
+│   └── trainer.py                    # Training loop NB03 (ClassWeightedFocalLoss, AMP, EMA plateau, orkestrator RQ1-RQ3)
 ├── results/                          # Output NB03 tersimpan: 8 tabel CSV & 12 grafik PNG (300 DPI)
 ├── docs/
+│   ├── Slide_Presentasi.pptx         # Slide presentasi sidang Tugas Besar
 │   └── laporan_ieee/                 # Laporan teknis IEEE (main.tex, main.pdf, identitas.tex, tables/, figures/, evidence/)
 ├── PAPER_TO_CODE.md                  # Peta lengkap paper -> kode (studi utama NB03 & tahap pendahuluan)
 ├── requirements.txt                  # Dependensi Python
@@ -104,9 +106,10 @@ pip install -r requirements.txt
 
 ---
 
-## Video Presentasi & Laporan IEEE
-- **Video Presentasi YouTube:** https://youtu.be/D01gt9CfbRE
-- **Laporan Teknis IEEE:** [docs/laporan_ieee/main.pdf](docs/laporan_ieee/main.pdf) (sumber LaTeX: [docs/laporan_ieee/main.tex](docs/laporan_ieee/main.tex))
+## Video Presentasi, Slide, & Laporan IEEE
+- **Video Presentasi YouTube (maks. 15 menit):** https://youtu.be/D01gt9CfbRE
+- **Slide Presentasi:** [docs/Slide_Presentasi.pptx](docs/Slide_Presentasi.pptx)
+- **Laporan Teknis IEEE (4–6 halaman):** [docs/laporan_ieee/main.pdf](docs/laporan_ieee/main.pdf) (sumber LaTeX: [docs/laporan_ieee/main.tex](docs/laporan_ieee/main.tex))
 - **Peta Paper ke Kode:** [PAPER_TO_CODE.md](PAPER_TO_CODE.md)
 
 ---
@@ -117,5 +120,6 @@ pip install -r requirements.txt
 - [x] Studi pembobotan ketimpangan kelas, transformasi non-linear, kalibrasi isotonic, & eksperimen pendahuluan (`notebooks/03_...`, `notebooks/arsip/01_...`)
 - [x] Hasil eksekusi Notebook 03 tersimpan di `results/` (8 tabel CSV + 12 grafik 300 DPI)
 - [x] Laporan teknis format IEEE di `docs/laporan_ieee/` (`main.tex` & `main.pdf`)
+- [x] Slide presentasi ([docs/Slide_Presentasi.pptx](docs/Slide_Presentasi.pptx))
 - [x] Video penjelasan YouTube: https://youtu.be/D01gt9CfbRE
-- [ ] Push final ke GitHub & buat release tag `v1.0`
+- [x] Push final ke GitHub & buat release tag `v1.0`
