@@ -42,24 +42,13 @@ tubes deep learning/
 
 ---
 
-## Cara Menjalankan di Google Colab (Direkomendasikan — GPU L4)
+## Cara Menjalankan di Google Colab 
 
-### Opsi A (Studi Utama — Direkomendasikan) — Notebook 03: Bobot Data Imbalance (*Class Weighting*), Transformasi Non-Linear, & Visualisasi Preprocessing
+### Notebook 03: Bobot Data Imbalance (*Class Weighting*), Transformasi Non-Linear, & Visualisasi Preprocessing
 [![Open In Colab (NB03 ClassWeight)](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/IcniP/Tubes-Deeplearning/blob/main/notebooks/03_SolarFlareNet_Imbalance_ClassWeight_and_Preprocessing.ipynb)
 
 1. Buka [notebooks/03_SolarFlareNet_Imbalance_ClassWeight_and_Preprocessing.ipynb](notebooks/03_SolarFlareNet_Imbalance_ClassWeight_and_Preprocessing.ipynb) di Google Colab atau VS Code Lokal (100% *self-contained*, tanpa ketergantungan folder `src/`).
 2. Otomatis mengunduh dataset resmi **`https://web.njit.edu/~wangj/LSTMpredict/`** (`C.zip`, `M.zip`, `M5.zip`), menampilkan **DataFrame & visualisasi Seaborn/Matplotlib** sebelum vs sesudah preprocessing, serta menjalankan 18 eksperimen **Bobot Kelas (*Class Weighting*)**, **Transformasi Non-Linear (`Min-Max`, `Signed Log1p`, `Yeo-Johnson`)**, dan **Kalibrasi Isotonic** pada adaptasi `SolarFlareNet`.
-
-### Opsi B (Arsip Jalur Dataset 2023) — Notebook Standalone *Run-and-Go*
-[![Open In Colab (L4 Run-and-Go)](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/IcniP/Tubes-Deeplearning/blob/main/notebooks/arsip/02_SolarFlareNet_Colab_L4_RunAndGo.ipynb)
-
-1. Buka [notebooks/arsip/02_SolarFlareNet_Colab_L4_RunAndGo.ipynb](notebooks/arsip/02_SolarFlareNet_Colab_L4_RunAndGo.ipynb) di Google Colab.
-2. Menyediakan jalur implementasi tambahan untuk **dataset resmi SolarFlareNet 2023 (12-menit, 2010–2022)** beserta filter kualitas halaman 6 paper dan **10-Fold AR-Grouped Cross-Validation** (arsip implementasi; belum dieksekusi sebagai hasil laporan).
-
-### Opsi C (Arsip Tahap Pendahuluan) — Notebook Modular (`src/`)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/IcniP/Tubes-Deeplearning/blob/main/notebooks/arsip/01_SolarFlareNet_Reimplementation_and_Experiments.ipynb)
-
-1. Buka [notebooks/arsip/01_SolarFlareNet_Reimplementation_and_Experiments.ipynb](notebooks/arsip/01_SolarFlareNet_Reimplementation_and_Experiments.ipynb) (mengimpor modul `src/` untuk eksplorasi pendahuluan baseline SHARP-9, studi ablasi `>=C`, Focal Loss, All-40, dan `SolarFlareNet+`).
 
 ---
 
